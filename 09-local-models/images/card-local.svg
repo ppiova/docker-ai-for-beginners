@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="563" viewBox="0 0 1040 563" role="img" aria-label="Lesson 09 · a local model works with its vendor blocked">
+  <rect width="1040" height="563" rx="12" fill="#0d1117"/>
+  <rect width="1040" height="44" rx="12" fill="#161b22"/>
+  <rect y="32" width="1040" height="12" fill="#161b22"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f57"/>
+  <circle cx="44" cy="22" r="6" fill="#febc2e"/>
+  <circle cx="64" cy="22" r="6" fill="#28c840"/>
+  <text x="520" y="27" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9fb0c0">Lesson 09 · a local model works with its vendor blocked</text>
+  <text x="28" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">sbx exec helpdesk-local -- printenv ANTHROPIC_BASE_URL ANTHROPIC_MODEL ANTHROPIC_API_KEY</text>
+  <text x="28" y="114" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">http://host.docker.internal:17434</text>
+  <text x="28" y="140" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">qwen3.5:0.8b</text>
+  <text x="28" y="166" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">llmman</text>
+  <text x="28" y="192" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># the model is on your host, and the key is a filler word</text>
+  <text x="28" y="231" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="231" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">sbx policy deny network --sandbox helpdesk-local api.anthropic.com</text>
+  <text x="28" y="257" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">Added rule 33fb5110-6ae1-49e9-a005-1ffc71405453 to policy local</text>
+  <text x="28" y="283" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">(scope: sandbox:helpdesk-local): api.anthropic.com [tcp,udp]</text>
+  <text x="28" y="309" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># the vendor's host is closed for this sandbox</text>
+  <text x="28" y="348" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="348" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git status --short</text>
+  <text x="28" y="374" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve"> M sample-app/app/main.py</text>
+  <text x="28" y="400" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve"> M sample-app/tests/test_main.py</text>
+  <text x="28" y="426" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># a local model did the task anyway (qwen3.5:4b, 17 minutes, no GPU)</text>
+  <text x="28" y="465" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="465" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">docker compose -f sample-app/compose.yaml run --rm --build tests</text>
+  <text x="28" y="491" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#7ee0a1" xml:space="preserve">5 passed in 0.65s</text>
+  <text x="28" y="547" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6e7b88">Captured on Windows 11 with sbx 0.55.0, December 2, 2026. Claude Code on a local model, 8 CPU threads</text>
+</svg>

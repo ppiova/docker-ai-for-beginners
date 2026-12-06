@@ -1,0 +1,50 @@
+# Trust contract of: <your agent, your repository>
+#
+# Copy this file next to your project and write your claims in it. It has none
+# yet, so prove.sh refuses it until you write the first one.
+#
+#   SANDBOX=<your-sandbox> sh prove.sh -n my.contract    read it, run nothing
+#   SANDBOX=<your-sandbox> sh prove.sh my.contract       prove it
+#
+# One claim per block, with a blank line between blocks:
+#
+#   question: 3
+#   claim: One sentence that can be true or false
+#   run: a command for your shell that prints something when the claim holds
+#   expect: exactly what it prints          (or expect-has: a part of it)
+#
+#   question: 1
+#   claim: Something you rely on and cannot check
+#   trust: Why there is no check
+#
+# Where to read what you gave the agent, before you write a claim about it:
+#
+#   sbx inspect $SANDBOX          clone source, mounts, secrets, MCP mode and servers, ports
+#   sbx policy ls $SANDBOX        the network rules that apply to it
+#   sbx secret ls                 what sbx stores for you, by name
+#   sbx mcp ls                    the tool servers registered on this machine
+#
+# Three rules for a check, from Lab 3 of lesson 11:
+#
+#   1. Try the thing. Do not look for a sign of it.
+#   2. Search for the value, and add a control that shows the search can find one.
+#   3. Run the contract on a sandbox without the protection. A check that still
+#      passes there is measuring something else.
+
+needs: SANDBOX
+
+# ------------------------------------------------------------ 1. What am I trusting?
+# The sbx version you proved this on. Who wrote each tool server. The agent and
+# the vendor of the model. What you read yourself, and what you did not.
+
+# -------------------------------------------------------- 2. What can the agent see?
+# Your files: all of them, or a clone? Which stored secrets, as placeholders?
+# Your name and email? What a tool returns?
+
+# --------------------------------------------------------- 3. Where can it connect?
+# A host with no rule. The hosts your preset allows. The tool servers, and
+# whether the set is fixed. The model.
+
+# ----------------------------------------------------- 4. What does this not protect?
+# Write here what the agent can still do. Prove each one you can, by doing it.
+# What you cannot check goes in as trust, in your own words.

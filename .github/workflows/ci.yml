@@ -1,0 +1,115 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # weekly: new CVEs and new sbx releases
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sample-app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests
+        working-directory: sample-app
+        run: docker compose run --rm --build tests
+      - name: The API answers and only listens on loopback
+        working-directory: sample-app
+        run: |
+          docker compose up -d --build api
+          curl -fsS --retry 15 --retry-delay 1 --retry-all-errors http://127.0.0.1:8000/
+          test "$(docker compose port api 8000)" = "127.0.0.1:8000"
+          docker compose down
+      - name: Known vulnerabilities in Python dependencies
+        run: |
+          # Audit on the same Python the app runs on: read the image from the Dockerfile,
+          # so a base image bump is followed here without a second edit.
+          IMAGE="$(sed -n 's/^FROM \(python:[^ ]*\) AS base$/\1/p' sample-app/Dockerfile)"
+          test -n "$IMAGE"
+          docker run --rm -v "$PWD/sample-app:/w:ro" "$IMAGE" sh -c \
+            'pip install -q --root-user-action=ignore pip-audit && pip-audit -r /w/requirements-dev.txt'
+
+  tool-server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests, on the Python the server runs on
+        run: |
+          IMAGE="$(sed -n 's/^FROM \(python:[^ ]*\)$/\1/p' 10-tools-mcp/code/Dockerfile)"
+          test -n "$IMAGE"
+          docker run --rm -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD/10-tools-mcp/code:/w:ro" "$IMAGE" \
+            python -m unittest discover -s /w
+      - name: The server refuses a call with no token and only listens on loopback
+        working-directory: 10-tools-mcp/code
+        run: |
+          docker compose up -d --build
+          for _ in $(seq 1 15); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8765/mcp || true)"
+            [ "$code" = "401" ] && break
+            sleep 1
+          done
+          test "$code" = "401"
+          test "$(docker compose port tickets 8765)" = "127.0.0.1:8765"
+          docker compose down
+      - run: shellcheck 10-tools-mcp/code/mcp-call.sh
+
+  contract-runner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests of prove.sh, with the sh of the runner
+        run: python3 -m unittest discover -s 11-capstone/code
+      - name: The contracts of the lesson can be read as written
+        run: |
+          # -n reads a contract and runs none of its commands.
+          for f in helpdesk weak; do
+            SANDBOX=ci sh 11-capstone/code/prove.sh -n "11-capstone/code/$f.contract"
+          done
+          # The template has no claims yet, and the runner must refuse it for that reason.
+          set +e
+          out="$(SANDBOX=ci sh 11-capstone/code/prove.sh -n 11-capstone/code/template.contract 2>&1)"
+          status=$?
+          set -e
+          echo "$out"
+          test "$status" = 2
+          case $out in *"no claims"*) ;; *) exit 1 ;; esac
+      - run: shellcheck 11-capstone/code/prove.sh
+
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_docs.py
+      - run: shellcheck 02-first-sandbox/code/policy-lab.sh
+
+  sbx-commands:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the sbx CLI (no login, no virtualization needed)
+        run: |
+          curl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh
+          sudo apt-get update -qq && sudo apt-get install -y -qq docker-sbx
+          sbx version
+      - run: python3 scripts/check_sbx_commands.py .

@@ -1,0 +1,21 @@
+name: Broken command or wrong result
+description: Something in a lesson did not work as described
+labels: [bug]
+body:
+  - type: input
+    id: lesson
+    attributes: { label: Lesson and step, placeholder: "09, Lab 3, step 4" }
+    validations: { required: true }
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and full output
+      description: Remove keys, tokens and account names before pasting.
+      render: shell
+    validations: { required: true }
+  - type: textarea
+    id: versions
+    attributes:
+      label: Your environment
+      description: Operating system, plus the output of `sbx version` and `docker version`.
+    validations: { required: true }

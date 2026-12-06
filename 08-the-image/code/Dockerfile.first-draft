@@ -1,0 +1,14 @@
+# syntax=docker/dockerfile:1
+
+# A first draft: the kind of Dockerfile you get when the only goal is "make it run".
+# It works. Lesson 08 measures what it ships.
+#
+# Build it from the repository root:
+#   docker build -f 08-the-image/code/Dockerfile.first-draft -t helpdesk:first-draft sample-app
+
+FROM python:3.15
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements-dev.txt
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

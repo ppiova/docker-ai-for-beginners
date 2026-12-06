@@ -1,0 +1,27 @@
+# Docker Sandboxes environment file (experimental: `sbx env`)
+# Used in Lesson 04 · Lab 2.
+#
+# Describes the HelpDesk Assistant dev sandbox so anyone gets the same agent,
+# environment and ports with one command. Run these from the repository root:
+#
+#   sbx env plan   # preview what will happen (changes nothing)
+#   sbx env run    # create the sandbox if needed and attach to the agent
+#   sbx env rm     # remove it
+#
+# Environment files can run commands on your host. Compare this file with the
+# published version before running it: an agent started with `sbx run` or
+# `sbx create` on this repository can edit it (see lesson 04).
+
+schemaVersion: "1"
+name: helpdesk-env
+agent: codex   # or: claude, opencode
+
+# "." mounts the directory that contains this file (the repository root).
+workspace: .
+
+env:
+  APP_ENV: development
+
+ports:
+  - sandbox: 8000   # the API inside the sandbox (docker compose in sample-app/)
+    host: 8080      # http://localhost:8080 on your machine

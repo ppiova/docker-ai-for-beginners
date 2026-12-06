@@ -1,0 +1,23 @@
+# Docker Sandboxes environment file for the CLOUD (experimental: `sbx --cloud env`)
+# Used in Lesson 06 · Lab 4. Run a copy from OUTSIDE the repository: environment
+# files can run commands on your host, and a local sandbox can write to this folder.
+#
+#   sbx --cloud env plan   ~/helpdesk-cloud.sbxenv.yaml
+#   sbx --cloud env create --ttl 2h --on-timeout delete ~/helpdesk-cloud.sbxenv.yaml
+#   sbx --cloud env run    ~/helpdesk-cloud.sbxenv.yaml
+#   sbx --cloud env rm     ~/helpdesk-cloud.sbxenv.yaml
+#
+# Cloud sandboxes can't mount host folders: no `workspace` or `ports` here.
+# Copy files in with `sbx --cloud cp` or clone a repository inside the sandbox.
+
+schemaVersion: "1"
+name: helpdesk-cloud-env
+agent: codex   # or: claude, opencode
+
+env:
+  APP_ENV: cloud
+
+sandboxOptions:
+  # Must match a cloud size: micro 1/2g, small 2/4g, medium 4/8g, large 8/16g, xl 16/32g
+  cpus: 2
+  memory: 4g

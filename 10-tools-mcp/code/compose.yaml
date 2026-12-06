@@ -1,0 +1,15 @@
+services:
+  tickets:
+    build: .
+    ports:
+      # Loopback only: the server is for this machine, not for your network.
+      - "127.0.0.1:8765:8765"
+    environment:
+      # Lab values, public on purpose, so the lesson needs no account.
+      # A real token never goes in a file like this one.
+      HELPDESK_READ_TOKEN: lab-read-only
+      HELPDESK_WRITE_TOKEN: lab-read-write
+    # The locked-down run of lesson 08: no writes, no capabilities.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

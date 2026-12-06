@@ -3,7 +3,7 @@
 **English** | [Español](README.es.md)
 
 <p align="center">
-  <img src="images/cover.svg" alt="Lesson 11 cover: Capstone, Your Trust Contract. Write what you believe about an agent as claims with checks, and prove them." width="100%">
+  <img src="images/cover.svg" alt="Cover of lesson 11, Capstone: Your Trust Contract. Write what you believe about an agent as claims with checks, prove them, and break them on purpose." width="100%">
 </p>
 
 > ~40 minutes, and Lab 5 is optional and slow · `sbx` CLI 0.55 or later, signed in · Docker running · Lessons [04](../04-review-its-work/) and [10](../10-tools-mcp/) done, and lesson 10 cleaned up · No API key and no account

@@ -96,12 +96,6 @@ Arriba del preset agregás reglas **allow** y **deny**, globales o por sandbox. 
 
 ### Lab 1 · Tu primer sandbox (sin API key)
 
-Acá es donde termina el lab:
-
-<p align="center">
-  <img src="../images/card-policy.es.svg" alt="Sesión de terminal de la lección 02: el sandbox tiene su propio kernel, un pedido a example.com se bloquea, una regla lo permite solo para ese sandbox, y el mismo pedido después devuelve 200." width="100%">
-</p>
-
 Arrancamos con el agente `shell`: un sandbox con una terminal Bash y sin agente de IA. Ideal para ver el aislamiento con tus propios ojos.
 
 **1.** Inicializá tu política de red con el preset **Balanced**:
@@ -205,6 +199,12 @@ sbx exec policy-demo -- sh -c "curl -s -o /dev/null -w '%{http_code}\n' https://
 Added rule 0c860f88-1dbf-4e31-b3a6-1c88cf0e3c84 to policy local (scope: sandbox:policy-demo): example.com [tcp]
 200
 ```
+
+Los pasos 3 a 6 en una imagen:
+
+<p align="center">
+  <img src="../images/card-policy.es.svg" alt="Sesión de terminal de la lección 02: el sandbox tiene su propio kernel, un pedido a example.com se bloquea, una regla lo permite solo para ese sandbox, y el mismo pedido después devuelve 200." width="100%">
+</p>
 
 **7.** Bloqueá un destino, aunque el preset lo permita. El deny gana:
 

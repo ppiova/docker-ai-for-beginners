@@ -47,7 +47,7 @@ And every lesson README follows the same sections:
 
 - **Diagrams** are Mermaid, written in the lesson.
 - **Terminal cards** (`card-*.svg`, in `images/` or a lesson's `images/`) are generated: edit [`scripts/make_cards.py`](scripts/make_cards.py) and run it. They show real output only, with where and when it ran in the caption.
-- **Lesson covers, the course map, the how-it-works picture and the social preview** are generated too: edit [`scripts/make_images.py`](scripts/make_images.py) and run it. Each picture has an English and a Spanish file (`.es.svg`), and every `<img>` has alt text in the language of its page.
+- **Lesson covers, the course map, the how-it-works picture and the social preview** are generated too: edit [`scripts/make_images.py`](scripts/make_images.py) and run it. Each picture except the social preview has an English and a Spanish file (`.es.svg`), and every `<img>` has alt text in the language of its page.
 - **Screenshots** are for graphical steps only. Text that a learner may want to copy stays as text.
 
 ## Testing the sample app

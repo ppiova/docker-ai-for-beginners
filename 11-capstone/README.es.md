@@ -3,7 +3,7 @@
 [English](README.md) | **Español**
 
 <p align="center">
-  <img src="images/cover.es.svg" alt="Portada de la lección 11: Capstone, tu contrato de confianza. Escribir lo que creés sobre un agente como afirmaciones con comprobaciones, y probarlas." width="100%">
+  <img src="images/cover.es.svg" alt="Portada de la lección 11, Capstone: tu contrato de confianza. Escribir lo que creés sobre un agente como afirmaciones con comprobaciones, probarlas y romperlas a propósito." width="100%">
 </p>
 
 > ~40 minutos, y el lab 5 es opcional y lento · CLI `sbx` 0.55 o posterior, con sesión iniciada · Docker corriendo · Las lecciones [04](../04-review-its-work/README.es.md) y [10](../10-tools-mcp/README.es.md) hechas, y la 10 limpia · Sin API key y sin cuenta

@@ -35,7 +35,7 @@ It needs no API key and no agent account. If you have never used `sbx`, choose a
 The agent runs in its own microVM. It shares one folder with you, and everything it sends goes through a proxy on your machine that applies your rules:
 
 <p align="center">
-  <img src="images/how-it-works.svg" alt="How a sandbox works. On your machine: your project folder, the only one it shares; a proxy with your network policy that checks every request and adds the key for the hosts you allow; and your real keys, which never enter the sandbox. In the sandbox, its own microVM: the coding agent, free to use sudo, packages and Docker, and its own Docker. The internet gets only what the policy allows. What this does not protect: the files in the shared folder, and what an allowed key can do." width="100%">
+  <img src="images/how-it-works.svg" alt="How a sandbox works. On your machine: your project folder, the only one it shares; a proxy with your network policy that checks every request and adds your key only on requests to the agent's provider; and your real keys, which never enter the sandbox. In the sandbox, its own microVM: the coding agent, free to use sudo, packages and Docker, and its own Docker. The internet gets only what the policy allows. What this does not protect: the shared folder, your data on allowed sites, and what an allowed key can do." width="100%">
 </p>
 
 ## The trust contract
@@ -50,7 +50,7 @@ Every lesson answers the same four questions, and gives you a command to check e
 ## Lessons
 
 <p align="center">
-  <img src="images/course-map.svg" alt="The course map: twelve lessons in order, colored by pillar, each with what it needs: 00 Setup, 01 Agents act, 02 Your first sandbox, 03 An agent at work, 04 Review its work, 05 Sandboxes with your editor, 06 Cloud sandboxes, 07 Your model in Azure, 08 The image, 09 Local models, 10 Tools with MCP, 11 Your trust contract." width="100%">
+  <img src="images/course-map.svg" alt="The course map: twelve lessons in order, colored by pillar, each with what it needs: 00 Setup, 01 Agents act, 02 Your first sandbox, 03 An agent at work, 04 Review its work, 05 Sandboxes with your editor, 06 Cloud Sandboxes, 07 Your model in Azure, 08 The image, 09 Local models, 10 Tools with MCP, 11 Your trust contract." width="100%">
 </p>
 
 | # | Lesson | You will | Needs |

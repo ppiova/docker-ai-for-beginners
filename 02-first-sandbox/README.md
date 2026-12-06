@@ -96,12 +96,6 @@ On top of the preset you add **allow** and **deny** rules, globally or per sandb
 
 ### Lab 1 · Your first sandbox (no API key needed)
 
-This is where the lab ends:
-
-<p align="center">
-  <img src="../images/card-policy.svg" alt="Terminal session from lesson 02: the sandbox has its own kernel, a request to example.com is blocked, a rule allows it for that sandbox only, and the same request then returns 200." width="100%">
-</p>
-
 We start with the `shell` agent: a sandbox with a Bash shell and no AI agent. Perfect to see the isolation with your own eyes.
 
 **1.** Initialize your network policy with the **Balanced** preset:
@@ -205,6 +199,12 @@ sbx exec policy-demo -- sh -c "curl -s -o /dev/null -w '%{http_code}\n' https://
 Added rule 0c860f88-1dbf-4e31-b3a6-1c88cf0e3c84 to policy local (scope: sandbox:policy-demo): example.com [tcp]
 200
 ```
+
+Steps 3 to 6 in one picture:
+
+<p align="center">
+  <img src="../images/card-policy.svg" alt="Terminal session from lesson 02: the sandbox has its own kernel, a request to example.com is blocked, a rule allows it for that sandbox only, and the same request then returns 200." width="100%">
+</p>
 
 **7.** Block a destination, even one the preset allows. Deny wins:
 

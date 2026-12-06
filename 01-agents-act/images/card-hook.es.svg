@@ -13,7 +13,7 @@
   <text x="48" y="153" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git status --short</text>
   <text x="28" y="179" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
   <text x="48" y="179" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git diff --stat</text>
-  <text x="28" y="205" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># los dos no imprimen nada: no hay nada que revisar</text>
+  <text x="28" y="205" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># ninguno de los dos imprime nada: no hay nada que revisar</text>
   <text x="28" y="244" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
   <text x="48" y="244" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git -c user.name=demo -c user.email=demo@example.com commit --allow-empty -m demo</text>
   <text x="28" y="270" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#ff8a80" xml:space="preserve">HOOK RAN ON YOUR MACHINE</text>

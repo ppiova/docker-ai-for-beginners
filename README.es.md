@@ -35,7 +35,7 @@ No necesita API key ni cuenta de ningún agente. Si nunca usaste `sbx`, elegí a
 El agente corre en su propia microVM. Comparte una carpeta con vos, y todo lo que manda pasa por un proxy en tu máquina que aplica tus reglas:
 
 <p align="center">
-  <img src="images/how-it-works.es.svg" alt="Cómo funciona un sandbox. En tu máquina: la carpeta de tu proyecto, la única que comparte; un proxy con tu política de red que revisa cada pedido y agrega la clave para los hosts permitidos; y tus claves reales, que nunca entran al sandbox. En el sandbox, su propia microVM: el agente de código, que usa sudo, paquetes y Docker, y su propio Docker. A internet llega solo lo que la política permite. Lo que esto no protege: los archivos de la carpeta compartida, y lo que puede hacer una clave permitida." width="100%">
+  <img src="images/how-it-works.es.svg" alt="Cómo funciona un sandbox. En tu máquina: la carpeta de tu proyecto, la única que comparte; un proxy con tu política de red que revisa cada pedido y agrega tu clave solo en los pedidos al proveedor del agente; y tus claves reales, que nunca entran al sandbox. En el sandbox, su propia microVM: el agente de código, que usa sudo, paquetes y Docker, y su propio Docker. A internet llega solo lo que la política permite. Lo que esto no protege: la carpeta compartida, tus datos en sitios permitidos, y lo que puede hacer una clave permitida." width="100%">
 </p>
 
 ## El contrato de confianza

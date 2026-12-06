@@ -136,7 +136,7 @@ HOOK = [
     ("gap", ""),
     ("cmd", "git status --short"),
     ("cmd", "git diff --stat"),
-    ("note", {"en": "both print nothing: there is nothing to review", "es": "los dos no imprimen nada: no hay nada que revisar"}),
+    ("note", {"en": "both print nothing: there is nothing to review", "es": "ninguno de los dos imprime nada: no hay nada que revisar"}),
     ("gap", ""),
     ("cmd", "git -c user.name=demo -c user.email=demo@example.com commit --allow-empty -m demo"),
     ("bad", "HOOK RAN ON YOUR MACHINE"),

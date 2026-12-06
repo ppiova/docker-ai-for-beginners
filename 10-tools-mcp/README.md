@@ -3,7 +3,7 @@
 **English** | [Español](README.es.md)
 
 <p align="center">
-  <img src="images/cover.svg" alt="Lesson 10 cover: Tools with MCP. Give an agent a tool without giving it the token." width="100%">
+  <img src="images/cover.svg" alt="Lesson 10 cover: Tools with MCP. Give an agent a tool without giving it the token, and choose which tools a sandbox gets." width="100%">
 </p>
 
 > ~45 minutes, and Lab 6 is optional and slow · `sbx` CLI 0.55 or later, signed in · Docker running · No API key and no account: the tool server is in this repository

@@ -3,7 +3,7 @@
 **English** | [Español](README.es.md)
 
 <p align="center">
-  <img src="images/cover.svg" alt="Lesson 01 cover: Agents Act. See, in five experiments, why a container is not enough." width="100%">
+  <img src="images/cover.svg" alt="Cover of lesson 01, Agents Act: Why a Container Is Not Enough. See, in five experiments, why a container is not enough." width="100%">
 </p>
 
 > ~20 minutes · Docker only · No API key, no `sbx`, no agent

@@ -3,7 +3,7 @@
 [English](README.md) | **Español**
 
 <p align="center">
-  <img src="images/cover.es.svg" alt="Portada de la lección 08: La imagen. Medir tres imágenes de la misma app, y leer un escaneo como una lista y no como un puntaje." width="100%">
+  <img src="images/cover.es.svg" alt="Portada de la lección 08: La imagen. Medir tres imágenes de la misma app, y leer un escaneo de vulnerabilidades como una lista y no como un puntaje." width="100%">
 </p>
 
 > ~40 minutos · Docker Desktop, o Docker Engine con la CLI de Scout · Una cuenta gratis de Docker, con sesión iniciada (`docker login`) · Sin `sbx`, sin API key

@@ -3,7 +3,7 @@
 [English](README.md) | **Español**
 
 <p align="center">
-  <img src="images/cover.es.svg" alt="Portada de la lección 01: Los agentes actúan. Ver, en cinco experimentos, por qué un contenedor no alcanza." width="100%">
+  <img src="images/cover.es.svg" alt="Portada de la lección 01, Los agentes actúan: por qué un contenedor no alcanza. Ver, en cinco experimentos, por qué un contenedor no alcanza." width="100%">
 </p>
 
 > ~20 minutos · Solo Docker · Sin API key, sin `sbx`, sin agente

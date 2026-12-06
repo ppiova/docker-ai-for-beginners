@@ -3,7 +3,7 @@
 [English](README.md) | **Español**
 
 <p align="center">
-  <img src="images/cover.es.svg" alt="Portada de la lección 10: Herramientas con MCP. Darle una herramienta a un agente sin darle el token." width="100%">
+  <img src="images/cover.es.svg" alt="Portada de la lección 10: Herramientas con MCP. Darle una herramienta a un agente sin darle el token, y elegir qué herramientas recibe un sandbox." width="100%">
 </p>
 
 > ~45 minutos, y el lab 6 es opcional y lento · CLI `sbx` 0.55 o posterior, con sesión iniciada · Docker corriendo · Sin API key y sin cuenta: el servidor de herramientas está en este repositorio

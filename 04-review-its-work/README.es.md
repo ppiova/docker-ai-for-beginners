@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 04: Revisar lo que hizo. Dejar a los agentes fuera de tu repositorio con clone mode." width="100%">
+</p>
+
 > ~25 minutos · CLI `sbx` · Una cuenta para el agente
 >
 > Corrida de verdad en Windows 11 con `sbx` 0.54.1: clone mode con el agente `shell` y con Claude Haiku 5.5 en Microsoft Foundry ([lección 07](../07-azure-foundry/README.es.md)), y `sbx env`. Todavía sin correr: una sesión interactiva, `sbx env run` conectado al agente y el modo directo con un agente real. Mirá [qué está probado](../docs/lab-validation.md).
@@ -86,6 +90,12 @@ Windows 11, `sbx` 0.54.1, 30 de noviembre de 2026, con el agente `shell` sobre r
 > Antes de empezar: [lección 03](../03-agent-at-work/README.es.md) hecha y `AGENT` definida. Corré todo desde la **raíz del repositorio**, en `main`.
 
 ### Lab 1 · Dos agentes, un repo: clone mode
+
+Acá es donde termina el lab:
+
+<p align="center">
+  <img src="images/card-clone.es.svg" alt="Sesión de terminal de la lección 04: el agente no puede escribir en tu repositorio, git fetch trae su rama solo cuando lo pedís, y la traés a una rama tuya." width="100%">
+</p>
 
 Direct mode es ideal para un agente. Para **trabajo en paralelo**, dale a cada agente un clon privado así nunca pisan tu working tree (ni se pisan entre ellos).
 

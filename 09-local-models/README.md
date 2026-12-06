@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 09 cover: Local Models. Run the agent on a model on your machine, and prove where the prompt went." width="100%">
+</p>
+
 > ~60 minutes, most of it waiting for the model · `sbx` CLI 0.55 or later · 1 GB of free disk, and 4 GB more for Lab 5 · No API key and no model account
 >
 > **Model selection in `sbx` is experimental**: the flags and the outputs can change. Run for real on Windows 11 with `sbx` 0.55.0 and **Claude Code** on December 2, 2026, on a machine with 8 CPU threads, 32 GB of memory and **no GPU**. The outputs below are from that run, trimmed where you see `...`. Your times will differ. With Codex only one prompt was run. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).

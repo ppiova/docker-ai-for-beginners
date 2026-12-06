@@ -2,9 +2,17 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 00 cover: Course Setup. Install the tools and run the sample app." width="100%">
+</p>
+
 Welcome! This lesson gets your machine ready and explains how the course works. It takes about 15 minutes.
 
 ## How this course works
+
+<p align="center">
+  <img src="../images/course-map.svg" alt="The course map: twelve lessons in order, colored by pillar, each with what it needs: 00 Setup, 01 Agents act, 02 Your first sandbox, 03 An agent at work, 04 Review its work, 05 Sandboxes with your editor, 06 Cloud Sandboxes, 07 Your model in Azure, 08 The image, 09 Local models, 10 Tools with MCP, 11 Your trust contract." width="100%">
+</p>
 
 - Each lesson lives in its own folder (`00-setup`, `01-agents-act`, ...).
 - Lessons start with **concepts**, then a **hands-on** section with commands you can copy and paste.

@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 01, Los agentes actúan: por qué un contenedor no alcanza. Ver, en cinco experimentos, por qué un contenedor no alcanza." width="100%">
+</p>
+
 > ~20 minutos · Solo Docker · Sin API key, sin `sbx`, sin agente
 
 ## Introducción
@@ -93,6 +97,10 @@ trust-demo-neighbor
 El contenedor ve **tus** contenedores. Con el mismo socket podría frenarlos, leer sus variables o levantar uno nuevo con cualquier carpeta de tu disco montada.
 
 ### Experimento 5 · Un cambio que Git no te muestra
+
+<p align="center">
+  <img src="images/card-hook.es.svg" alt="Sesión de terminal de la lección 01: un contenedor escribe un hook de Git, git status y git diff no imprimen nada, y el commit siguiente imprime HOOK RAN ON YOUR MACHINE." width="100%">
+</p>
 
 Este es el más importante. Creá un repositorio **descartable** y dejá que un contenedor escriba en él, como haría un agente:
 

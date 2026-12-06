@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 11, Capstone: tu contrato de confianza. Escribir lo que creés sobre un agente como afirmaciones con comprobaciones, probarlas y romperlas a propósito." width="100%">
+</p>
+
 > ~40 minutos, y el lab 5 es opcional y lento · CLI `sbx` 0.55 o posterior, con sesión iniciada · Docker corriendo · Las lecciones [04](../04-review-its-work/README.es.md) y [10](../10-tools-mcp/README.es.md) hechas, y la 10 limpia · Sin API key y sin cuenta
 >
 > Corrida de verdad en Windows 11 con `sbx` 0.55.0 el 3 de diciembre de 2026, desde Git Bash. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Los reportes dicen 4 de diciembre porque imprimen la hora en UTC. Los labs 1 a 4 no usan ningún modelo. El lab 5 se corrió con **Claude Code** 2.1.335 y el modelo local de la [lección 09](../09-local-models/README.es.md), y llevó 24 minutos más, 21 de ellos para su único prompt. Todavía no se corrió en macOS ni en Linux: mirá [qué se probó](../docs/lab-validation.md).

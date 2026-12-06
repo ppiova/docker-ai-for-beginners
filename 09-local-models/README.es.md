@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 09: Modelos locales. Correr el agente con un modelo en tu máquina, y probar a dónde fue el prompt." width="100%">
+</p>
+
 > ~60 minutos, casi todos esperando al modelo · CLI `sbx` 0.55 o posterior · 1 GB de disco libre, y 4 GB más para el Lab 5 · Sin API key y sin cuenta para el modelo
 >
 > **La selección de modelo en `sbx` es experimental**: los flags y las salidas pueden cambiar. Corrida de verdad en Windows 11 con `sbx` 0.55.0 y **Claude Code** el 2 de diciembre de 2026, en una máquina con 8 hilos de CPU, 32 GB de memoria y **sin GPU**. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Tus tiempos van a ser otros. Con Codex se corrió un solo prompt. Todavía no se corrió en macOS ni en Linux: mirá [qué está probado](../docs/lab-validation.md).

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="381" viewBox="0 0 1040 381" role="img" aria-label="Lección 08 · medí la imagen en vez de confiar en su nombre">
+  <rect width="1040" height="381" rx="12" fill="#0d1117"/>
+  <rect width="1040" height="44" rx="12" fill="#161b22"/>
+  <rect y="32" width="1040" height="12" fill="#161b22"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f57"/>
+  <circle cx="44" cy="22" r="6" fill="#febc2e"/>
+  <circle cx="64" cy="22" r="6" fill="#28c840"/>
+  <text x="520" y="27" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9fb0c0">Lección 08 · medí la imagen en vez de confiar en su nombre</text>
+  <text x="28" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">docker image ls helpdesk</text>
+  <text x="28" y="114" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA</text>
+  <text x="28" y="140" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">helpdesk:first-draft   678922895fe4       1.76GB          456MB</text>
+  <text x="28" y="166" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">helpdesk:hardened      2b8f2a1c9e4e        166MB         36.5MB</text>
+  <text x="28" y="192" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">helpdesk:slim          29f484c84aa2        241MB         57.3MB</text>
+  <text x="28" y="218" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># la misma app, de 1,76 GB a 166 MB</text>
+  <text x="28" y="257" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="257" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">docker run --rm helpdesk:hardened pip --version</text>
+  <text x="28" y="283" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#ff8a80" xml:space="preserve">pip 26.3 from /usr/lib/python3/dist-packages/pip (python 3.15)</text>
+  <text x="28" y="309" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># "endurecida", y pip sigue ahí: comprobá, no supongas</text>
+  <text x="28" y="365" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6e7b88">Capturado en Windows 11 con Docker Desktop 4.78, el 2 de diciembre de 2026</text>
+</svg>

@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 03 cover: An Agent at Work. Let an agent work with keys it can't read, and review before you trust." width="100%">
+</p>
+
 > ~30 minutes · `sbx` CLI · A coding-agent account
 >
 > Run on November 30, 2026 with **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced), and on December 6, 2026 with **Codex** 0.174.0 (`sbx` 0.55.0): the task, the review and Lab 3. OpenCode has **not** been run: see [what has been tested](../docs/lab-validation.md). No outputs are shown for steps nobody has run.

@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 07: Tu modelo en Azure, sin claves. Correr el agente con un modelo en Microsoft Foundry, con Entra ID y sin API key." width="100%">
+</p>
+
 > ~45 minutos · *Opcional* · CLI `sbx` 0.54+ · Azure CLI · Una suscripción **paga** de Azure con un deployment de Claude en Microsoft Foundry
 >
 > Corrida el 30 de noviembre de 2026 contra un recurso real de Foundry con las claves desactivadas (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). El Lab 4 corrió en modo no interactivo. La renovación del token y los desafíos **no** se corrieron: mirá [qué está probado](../docs/lab-validation.md).

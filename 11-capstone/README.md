@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Cover of lesson 11, Capstone: Your Trust Contract. Write what you believe about an agent as claims with checks, prove them, and break them on purpose." width="100%">
+</p>
+
 > ~40 minutes, and Lab 5 is optional and slow · `sbx` CLI 0.55 or later, signed in · Docker running · Lessons [04](../04-review-its-work/) and [10](../10-tools-mcp/) done, and lesson 10 cleaned up · No API key and no account
 >
 > Run for real on Windows 11 with `sbx` 0.55.0 on December 3, 2026, from Git Bash. The outputs below are from that run, trimmed where you see `...`. The reports say December 4 because they print the time in UTC. Labs 1 to 4 use no model at all. Lab 5 was run with **Claude Code** 2.1.335 on the local model of [lesson 09](../09-local-models/), and took 24 minutes more, 21 of them for its one prompt. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).

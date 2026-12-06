@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 04 cover: Review Its Work. Keep agents out of your repository with clone mode." width="100%">
+</p>
+
 > ~25 minutes · `sbx` CLI · A coding-agent account
 >
 > Run for real on Windows 11 with `sbx` 0.54.1: clone mode with the `shell` agent and with Claude Haiku 5.5 on Microsoft Foundry ([lesson 07](../07-azure-foundry/)), and `sbx env`. Not run yet: an interactive session, `sbx env run` attached to the agent, and direct mode with a real coding agent. See [what has been tested](../docs/lab-validation.md).
@@ -86,6 +90,12 @@ Windows 11, `sbx` 0.54.1, November 30, 2026, with the `shell` agent on throwaway
 > Before you start: [lesson 03](../03-agent-at-work/) done and `AGENT` set. Run everything from the **repository root**, on `main`.
 
 ### Lab 1 · Two agents, one repo: clone mode
+
+This is where the lab ends:
+
+<p align="center">
+  <img src="images/card-clone.svg" alt="Terminal session from lesson 04: the agent cannot write to your repository, git fetch brings its branch only when you ask, and you check it out on a branch of your own." width="100%">
+</p>
 
 Direct mode is great for one agent. For **parallel work**, give each agent a private clone so they never step on your working tree (or each other).
 

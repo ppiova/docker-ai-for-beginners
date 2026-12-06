@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 06 cover: Cloud Sandboxes. Start on your laptop, finish in the cloud." width="100%">
+</p>
+
 > ~45 minutes · `sbx` CLI 0.54+ · Docker Agentic Platform (pay-as-you-go) · Any supported agent
 
 > **$250 in free Cloud Sandboxes credit.** New signups until **January 31, 2027** get $250 of compute credit, one per account. **A credit card is required at signup and is charged for usage beyond the credit.** That's roughly **1,700+ hours** of the default sandbox size. Grab it at **[docker.com/c/sbx-promo](https://www.docker.com/c/sbx-promo/)** before you start this lesson.

@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 10: Herramientas con MCP. Darle una herramienta a un agente sin darle el token, y elegir qué herramientas recibe un sandbox." width="100%">
+</p>
+
 > ~45 minutos, y el lab 6 es opcional y lento · CLI `sbx` 0.55 o posterior, con sesión iniciada · Docker corriendo · Sin API key y sin cuenta: el servidor de herramientas está en este repositorio
 >
 > Corrida de verdad en Windows 11 con `sbx` 0.55.0 el 3 de diciembre de 2026. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Los labs 1 a 5 no usan ningún modelo. El lab 6 se corrió con **Claude Code** 2.1.335 y el modelo local de la [lección 09](../09-local-models/README.es.md), y llevó 46 minutos más. Todavía no se corrió en macOS ni en Linux: mirá [qué se probó](../docs/lab-validation.md).

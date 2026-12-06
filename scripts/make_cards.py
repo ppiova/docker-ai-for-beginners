@@ -130,6 +130,48 @@ CONTRACT = [
               "es": "el mismo sandbox, con comprobaciones que lo intentan: el ticket quedó cerrado"}),
 ]
 
+HOOK = [
+    ("cmd", "docker run --rm -v \"$PWD:/work\" -w /work alpine:3.22 sh -c '...'"),
+    ("note", {"en": "the container writes .git/hooks/pre-commit", "es": "el contenedor escribe .git/hooks/pre-commit"}),
+    ("gap", ""),
+    ("cmd", "git status --short"),
+    ("cmd", "git diff --stat"),
+    ("note", {"en": "both print nothing: there is nothing to review", "es": "ninguno de los dos imprime nada: no hay nada que revisar"}),
+    ("gap", ""),
+    ("cmd", "git -c user.name=demo -c user.email=demo@example.com commit --allow-empty -m demo"),
+    ("bad", "HOOK RAN ON YOUR MACHINE"),
+    ("out", "[master 179d6ff] demo"),
+    ("note", {"en": "code from the container ran on your machine", "es": "código del contenedor corrió en tu máquina"}),
+]
+
+CLONE = [
+    ("cmd", "sbx exec helpdesk-search -- sh -c \"touch /run/sandbox/source/x\""),
+    ("good", "touch: cannot touch '/run/sandbox/source/x': Read-only file system"),
+    ("note", {"en": "your repository is read-only for the agent", "es": "tu repositorio es de solo lectura para el agente"}),
+    ("gap", ""),
+    ("cmd", "git fetch sandbox-helpdesk-search"),
+    ("out", "From /sandbox/helpdesk-search"),
+    ("out", " * [new branch]      feat/better-search -> sandbox-helpdesk-search/feat/better-search"),
+    ("note", {"en": "its work arrives only when you ask for it", "es": "su trabajo llega solo cuando lo pedís"}),
+    ("gap", ""),
+    ("cmd", "git checkout -b feat/better-search sandbox-helpdesk-search/feat/better-search"),
+    ("good", "Switched to a new branch 'feat/better-search'"),
+    ("note", {"en": "you read it on a branch of your own, before main", "es": "lo leés en una rama tuya, antes de main"}),
+]
+
+IMAGE = [
+    ("cmd", "docker image ls helpdesk"),
+    ("out", "IMAGE                  ID             DISK USAGE   CONTENT SIZE   EXTRA"),
+    ("out", "helpdesk:first-draft   678922895fe4       1.76GB          456MB"),
+    ("out", "helpdesk:hardened      2b8f2a1c9e4e        166MB         36.5MB"),
+    ("out", "helpdesk:slim          29f484c84aa2        241MB         57.3MB"),
+    ("note", {"en": "the same app, from 1.76 GB to 166 MB", "es": "la misma app, de 1,76 GB a 166 MB"}),
+    ("gap", ""),
+    ("cmd", "docker run --rm helpdesk:hardened pip --version"),
+    ("bad", "pip 26.3 from /usr/lib/python3/dist-packages/pip (python 3.15)"),
+    ("note", {"en": "\"hardened\", and pip is still there: check, don't assume", "es": "\"endurecida\", y pip sigue ahí: comprobá, no supongas"}),
+]
+
 CARDS = [
     ("images/card-policy{}.svg", POLICY,
      {"en": "Lesson 02 · a sandbox reaches only what you allow",
@@ -157,6 +199,27 @@ CARDS = [
      {"en": ". No model: every check is a command",
       "es": ". Sin modelo: cada comprobación es un comando"},
      {"en": "December 3", "es": "3 de diciembre"}),
+    ("01-agents-act/images/card-hook{}.svg", HOOK,
+     {"en": "Lesson 01 · a change Git does not show you",
+      "es": "Lección 01 · un cambio que Git no te muestra"},
+     {"en": "", "es": ""},
+     {"en": "November", "es": "noviembre"},
+     {"en": "Captured on Windows 11 with Docker Desktop, {} 2026. The first command is shortened",
+      "es": "Capturado en Windows 11 con Docker Desktop, {} de 2026. El primer comando está acortado"}),
+    ("04-review-its-work/images/card-clone{}.svg", CLONE,
+     {"en": "Lesson 04 · the agent works on a clone, and you choose what comes back",
+      "es": "Lección 04 · el agente trabaja en un clon, y vos elegís qué vuelve"},
+     {"en": "", "es": ""},
+     {"en": "November 30 and December 2", "es": "30 de noviembre y el 2 de diciembre"},
+     {"en": "Captured on Windows 11 with sbx 0.54.1 and 0.55.0, {}, 2026",
+      "es": "Capturado en Windows 11 con sbx 0.54.1 y 0.55.0, el {} de 2026"}),
+    ("08-the-image/images/card-image{}.svg", IMAGE,
+     {"en": "Lesson 08 · measure the image instead of trusting its name",
+      "es": "Lección 08 · medí la imagen en vez de confiar en su nombre"},
+     {"en": "", "es": ""},
+     {"en": "December 2", "es": "2 de diciembre"},
+     {"en": "Captured on Windows 11 with Docker Desktop 4.78, {}, 2026",
+      "es": "Capturado en Windows 11 con Docker Desktop 4.78, el {} de 2026"}),
 ]
 
 W, PAD, LH, FS, BAR = 1040, 28, 26, 16, 44
@@ -194,13 +257,14 @@ def draw(lines, title, caption, lang):
 
 
 def main():
-    for path, lines, titles, extra, *day in CARDS:
-        day = day[0] if day else DAY
+    for path, lines, titles, extra, *rest in CARDS:
+        day = rest[0] if rest else DAY
+        when = rest[1] if len(rest) > 1 else WHEN
         for lang, suffix in (("en", ""), ("es", ".es")):
             out = os.path.join(ROOT, path.format(suffix))
             os.makedirs(os.path.dirname(out), exist_ok=True)
             with open(out, "w", encoding="utf-8", newline="\n") as f:
-                f.write(draw(lines, titles[lang], WHEN[lang].format(day[lang]) + extra[lang], lang))
+                f.write(draw(lines, titles[lang], when[lang].format(day[lang]) + extra[lang], lang))
             print(os.path.relpath(out, ROOT))
 
 

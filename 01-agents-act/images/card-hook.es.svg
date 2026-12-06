@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="394" viewBox="0 0 1040 394" role="img" aria-label="Lección 01 · un cambio que Git no te muestra">
+  <rect width="1040" height="394" rx="12" fill="#0d1117"/>
+  <rect width="1040" height="44" rx="12" fill="#161b22"/>
+  <rect y="32" width="1040" height="12" fill="#161b22"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f57"/>
+  <circle cx="44" cy="22" r="6" fill="#febc2e"/>
+  <circle cx="64" cy="22" r="6" fill="#28c840"/>
+  <text x="520" y="27" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9fb0c0">Lección 01 · un cambio que Git no te muestra</text>
+  <text x="28" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">docker run --rm -v "$PWD:/work" -w /work alpine:3.22 sh -c '...'</text>
+  <text x="28" y="114" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># el contenedor escribe .git/hooks/pre-commit</text>
+  <text x="28" y="153" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="153" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git status --short</text>
+  <text x="28" y="179" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="179" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git diff --stat</text>
+  <text x="28" y="205" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># ninguno de los dos imprime nada: no hay nada que revisar</text>
+  <text x="28" y="244" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="244" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git -c user.name=demo -c user.email=demo@example.com commit --allow-empty -m demo</text>
+  <text x="28" y="270" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#ff8a80" xml:space="preserve">HOOK RAN ON YOUR MACHINE</text>
+  <text x="28" y="296" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">[master 179d6ff] demo</text>
+  <text x="28" y="322" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># código del contenedor corrió en tu máquina</text>
+  <text x="28" y="378" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6e7b88">Capturado en Windows 11 con Docker Desktop, noviembre de 2026. El primer comando está acortado</text>
+</svg>

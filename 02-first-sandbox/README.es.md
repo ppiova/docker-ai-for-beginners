@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 02: Tu primer sandbox. Mirar adentro de una microVM y controlar su red." width="100%">
+</p>
+
 > ~25 minutos · CLI `sbx` · Docker corriendo (paso 4) · Sin API key
 >
 > Corrida de verdad en Windows 11 con `sbx` 0.54.1 (30 de noviembre de 2026) y de nuevo con 0.55.0 (2 de diciembre de 2026). Las salidas son de la segunda corrida, recortadas donde ves `...` y con rutas acortadas. Falta en macOS y Linux: mirá [qué está probado](../docs/lab-validation.md).
@@ -195,6 +199,12 @@ sbx exec policy-demo -- sh -c "curl -s -o /dev/null -w '%{http_code}\n' https://
 Added rule 0c860f88-1dbf-4e31-b3a6-1c88cf0e3c84 to policy local (scope: sandbox:policy-demo): example.com [tcp]
 200
 ```
+
+Los pasos 3 a 6 en una imagen:
+
+<p align="center">
+  <img src="../images/card-policy.es.svg" alt="Sesión de terminal de la lección 02: el sandbox tiene su propio kernel, un pedido a example.com se bloquea, una regla lo permite solo para ese sandbox, y el mismo pedido después devuelve 200." width="100%">
+</p>
 
 **7.** Bloqueá un destino, aunque el preset lo permita. El deny gana:
 

@@ -1,0 +1,86 @@
+<p align="center">
+  <img src="images/banner.svg" alt="Docker AI for Beginners" width="100%">
+</p>
+
+# Docker AI for Beginners
+
+**Dale autonomía a un agente de código. Después comprobá qué puede y qué no puede hacer.**
+
+[![CI](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml/badge.svg)](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml) [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE) [![sbx 0.54 o posterior](https://img.shields.io/badge/sbx-0.54%2B-1f6feb.svg)](00-setup/README.es.md) [![Qué está probado](https://img.shields.io/badge/labs-mir%C3%A1%20qu%C3%A9%20se%20corri%C3%B3-2da44e.svg)](docs/lab-validation.md)
+
+[English](README.md) | **Español**
+
+Los agentes de código eligen qué ejecutar, qué leer y qué cambiar. Aprobar cada comando les quita sentido; no aprobar ninguno es un riesgo. Este curso enseña la tercera opción: poner al agente dentro de un límite y verificar ese límite vos mismo.
+
+<p align="center">
+  <img src="images/card-policy.es.svg" alt="Sesión de terminal de la lección 02: un pedido del sandbox a example.com queda bloqueado, una regla lo permite solo para ese sandbox, y el mismo pedido devuelve 200." width="100%">
+</p>
+
+> ⚠️ **Versión inicial.** Las lecciones 00 a 11 están escritas. Las lecciones 01 a 04 y 07 a 11 se corrieron de verdad en Windows; la 04 y la 07 contra un recurso real de Microsoft Foundry. La 05 se corrió en parte, y la 06 **no** se corrió. Mirá [qué está probado](docs/lab-validation.md).
+
+## Miralo en cinco minutos
+
+Con [`sbx` instalado y con sesión iniciada](00-setup/README.es.md), este script crea un sandbox sin IA adentro, te muestra su límite y sus reglas de red, y lo borra al final:
+
+```bash
+git clone https://github.com/ppiova/docker-ai-for-beginners.git
+cd docker-ai-for-beginners
+./02-first-sandbox/code/policy-lab.sh
+```
+
+No necesita API key ni cuenta de ningún agente. Si nunca usaste `sbx`, elegí antes un preset de red con `sbx policy init balanced`. En Windows corrélo desde Git Bash, o usá `02-first-sandbox\code\policy-lab.ps1` en PowerShell. La [lección 02](02-first-sandbox/README.es.md) hace lo mismo, paso a paso.
+
+## El contrato de confianza
+
+Cada lección responde las mismas cuatro preguntas y te da un comando para comprobar cada respuesta:
+
+1. ¿En qué confío?
+2. ¿Qué ve el agente?
+3. ¿A dónde se conecta?
+4. **¿Qué *no* protege esto?**
+
+## Lecciones
+
+| # | Lección | Vas a | Necesita |
+|---|---|---|---|
+| 00 | [Preparación](00-setup/README.es.md) | Instalar las herramientas y correr la app de ejemplo | Docker |
+| 01 | [Los agentes actúan](01-agents-act/README.es.md) | Ver, en cinco experimentos, por qué un contenedor no alcanza | Docker |
+| | **Runtime confiable** | | |
+| 02 | [Tu primer sandbox](02-first-sandbox/README.es.md) | Mirar adentro de una microVM y controlar su red | `sbx` |
+| 03 | [Un agente trabajando](03-agent-at-work/README.es.md) | Dejar que un agente trabaje con claves que no puede leer, y revisar antes de confiar | `sbx`, cuenta del agente |
+| 04 | [Revisar lo que hizo](04-review-its-work/README.es.md) | Dejar a los agentes fuera de tu repositorio con clone mode | `sbx`, cuenta del agente |
+| 05 | [Sandboxes con tu editor](05-your-editor/README.es.md) *(experimental)* | Usar Zed, VS Code + Cline o Aider con un sandbox | `sbx`, un editor, una API key |
+| 06 | [Cloud Sandboxes](06-cloud/README.es.md) *(opcional)* | Empezar en tu laptop y terminar en la nube | Un servicio **pago**: piden tarjeta |
+| | **Ecosistema confiable** | | |
+| 07 | [Tu modelo en Azure, sin claves](07-azure-foundry/README.es.md) *(opcional)* | Correr el agente con un modelo en Microsoft Foundry, con Entra ID y sin API key | Una suscripción **paga** de Azure |
+| | **Supply chain confiable** | | |
+| 08 | [La imagen](08-the-image/README.es.md) | Medir tres imágenes de la misma app, y leer un escaneo de vulnerabilidades como una lista y no como un puntaje | Docker, una cuenta gratis de Docker |
+| | **Ecosistema confiable** | | |
+| 09 | [Modelos locales](09-local-models/README.es.md) *(experimental)* | Correr el agente con un modelo en tu máquina, y probar a dónde fue el prompt | `sbx`, 5 GB de disco, sin API key |
+| 10 | [Herramientas con MCP](10-tools-mcp/README.es.md) | Darle una herramienta a un agente sin darle el token, y elegir qué herramientas recibe un sandbox | `sbx`, Docker, sin API key |
+| | **Los tres pilares** | | |
+| 11 | [Capstone: tu contrato de confianza](11-capstone/README.es.md) | Escribir lo que creés sobre un agente como afirmaciones con comprobaciones, probarlas y romperlas a propósito | `sbx`, Docker, sin API key |
+
+Los tres pilares salen de [cómo describe Docker](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/) la confianza para agentes. Lo que puede venir después está en el [roadmap](ROADMAP.md).
+
+Seguilas en orden. Todas comparten un ejemplo, el [HelpDesk Assistant](sample-app/), una API chica en Python que los agentes mejoran desde adentro de sandboxes.
+
+## ¿Es para vos?
+
+- Usás, o querés usar, agentes de código, y te manejás con la terminal y Git.
+- No hace falta saber Docker en profundidad. Si los contenedores son nuevos para vos, hacé antes el [Get Started oficial](https://docs.docker.com/get-started/).
+- Elegís tu agente: las lecciones 03 y 04 funcionan con Claude Code, Codex u OpenCode.
+
+## Recursos
+
+- [Documentación de Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) y [releases](https://github.com/docker/sbx-releases)
+- [Docker for Local AI Development (LinkedIn Learning)](https://www.linkedin.com/learning/docker-for-local-ai-app-development-build-lightweight-containerized-ai-applications)
+- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) y [MCP for Beginners](https://github.com/microsoft/mcp-for-beginners) de Microsoft, que inspiraron el formato de este curso
+
+## Contribuir
+
+¿Un comando no anda? Mirá [CONTRIBUTING.md](CONTRIBUTING.md). Lo más útil en este momento son resultados de máquinas reales.
+
+## Licencia
+
+[MIT](LICENSE). Docker y el logo de Docker son marcas comerciales o marcas registradas de Docker, Inc. en Estados Unidos y/o en otros países. Este es un proyecto independiente de la comunidad. No está afiliado, patrocinado ni avalado por Docker, Inc.

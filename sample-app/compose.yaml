@@ -1,0 +1,16 @@
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    ports:
+      # Loopback by default. Inside a sandbox use API_BIND=0.0.0.0 so `sbx port` can reach it.
+      - "${API_BIND:-127.0.0.1}:8000:8000"
+
+  # Run the test suite in a container:
+  #   docker compose run --rm tests
+  tests:
+    build:
+      context: .
+      target: test
+    profiles: ["test"]

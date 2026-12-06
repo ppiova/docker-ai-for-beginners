@@ -1,0 +1,38 @@
+[
+  {
+    "id": "reset-password",
+    "category": "account",
+    "question": "How do I reset my password?",
+    "answer": "Go to Settings > Security and click 'Reset password'. You will receive an email with a link that is valid for 30 minutes."
+  },
+  {
+    "id": "change-email",
+    "category": "account",
+    "question": "How can I change the email address on my account?",
+    "answer": "Open Settings > Profile, edit the email field and confirm the change from your new inbox."
+  },
+  {
+    "id": "refund-policy",
+    "category": "billing",
+    "question": "What is your refund policy?",
+    "answer": "You can request a full refund within 14 days of purchase from Billing > Invoices > Request refund."
+  },
+  {
+    "id": "invoice-download",
+    "category": "billing",
+    "question": "Where can I download my invoices?",
+    "answer": "All invoices are available as PDF under Billing > Invoices."
+  },
+  {
+    "id": "export-data",
+    "category": "data",
+    "question": "Can I export all my data?",
+    "answer": "Yes. Go to Settings > Data and click 'Export'. We email you a ZIP file with all your data in JSON format."
+  },
+  {
+    "id": "api-rate-limits",
+    "category": "developers",
+    "question": "What are the API rate limits?",
+    "answer": "The public API allows 100 requests per minute per token. Responses include X-RateLimit-* headers."
+  }
+]

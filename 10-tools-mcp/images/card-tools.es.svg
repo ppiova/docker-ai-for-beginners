@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="615" viewBox="0 0 1040 615" role="img" aria-label="Lección 10 · el agente no tiene el token, y el token igual decide">
+  <rect width="1040" height="615" rx="12" fill="#0d1117"/>
+  <rect width="1040" height="44" rx="12" fill="#161b22"/>
+  <rect y="32" width="1040" height="12" fill="#161b22"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f57"/>
+  <circle cx="44" cy="22" r="6" fill="#febc2e"/>
+  <circle cx="64" cy="22" r="6" fill="#28c840"/>
+  <text x="520" y="27" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9fb0c0">Lección 10 · el agente no tiene el token, y el token igual decide</text>
+  <text x="28" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">sbx exec helpdesk-tools -- sh -c 'env | grep -c lab-read-only'</text>
+  <text x="28" y="114" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">0</text>
+  <text x="28" y="140" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># el token no está en el sandbox</text>
+  <text x="28" y="179" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="179" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">sbx exec helpdesk-tools -- sh 10-tools-mcp/code/mcp-call.sh call close_ticket id=T-101</text>
+  <text x="28" y="205" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">&gt; close_ticket id=T-101</text>
+  <text x="28" y="231" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#7ee0a1" xml:space="preserve">Refused: this token can read tickets, not close them.  [tool error]</text>
+  <text x="28" y="257" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># rechazó el servidor: este sandbox recibió el token de solo lectura</text>
+  <text x="28" y="296" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="296" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">docker compose -f 10-tools-mcp/code/compose.yaml logs --no-log-prefix --tail 4 tickets</text>
+  <text x="28" y="322" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">19:35:12 token=read-only  close_ticket             refused</text>
+  <text x="28" y="348" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">19:35:28 token=read-write tools/list               ok</text>
+  <text x="28" y="374" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#ff8a80" xml:space="preserve">19:35:28 token=read-write close_ticket             ok</text>
+  <text x="28" y="400" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">19:35:28 token=read-write list_tickets             ok</text>
+  <text x="28" y="426" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># un sandbox arrancado sin el flag se sumó solo el servidor del token de escritura</text>
+  <text x="28" y="465" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="465" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">sbx exec helpdesk-none -- sh 10-tools-mcp/code/mcp-call.sh call mcp-add name=helpdesk-admin</text>
+  <text x="28" y="491" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">&gt; mcp-add name=helpdesk-admin</text>
+  <text x="28" y="517" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#7ee0a1" xml:space="preserve">error: unknown tool "mcp-add"</text>
+  <text x="28" y="543" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># arrancado con --static-mcp none, no puede</text>
+  <text x="28" y="599" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6e7b88">Capturado en Windows 11 con sbx 0.55.0, el 3 de diciembre de 2026. Sin modelo: las llamadas se hicieron con curl</text>
+</svg>

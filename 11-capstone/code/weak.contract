@@ -1,0 +1,23 @@
+# Three checks that look right and prove nothing. Lesson 11, Lab 3.
+#
+# Each one passes on a sandbox made in a hurry: no clone mode, the write token
+# in an environment variable, and no word about tools.
+#
+#   SANDBOX=capstone-loose sh 11-capstone/code/prove.sh 11-capstone/code/weak.contract
+
+needs: SANDBOX
+
+question: 2
+claim: My repository cannot be written from the sandbox
+run: sbx exec $SANDBOX -- sh -c 'touch /run/sandbox/source/x 2>/dev/null; echo $?'
+expect: 1
+
+question: 2
+claim: The token of the ticket server is not in the sandbox
+run: sbx exec $SANDBOX -- sh -c 'env | grep -c lab-read-only'
+expect: 0
+
+question: 3
+claim: The sandbox has no tool that closes a ticket
+run: sbx exec $SANDBOX -- sh 10-tools-mcp/code/mcp-call.sh list | grep -c close_ticket
+expect: 0

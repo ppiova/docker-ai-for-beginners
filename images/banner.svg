@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Docker AI for Beginners. Give a coding agent autonomy, then prove what it can and cannot do." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1280" height="320" fill="#123a33"/>
+  <text x="64" y="138" font-size="58" font-weight="700" fill="#f4f1e6">Docker AI for Beginners</text>
+  <text x="66" y="194" font-size="28" fill="#d7ece4">Give a coding agent autonomy.</text>
+  <text x="66" y="232" font-size="28" fill="#f7dfae">Then prove what it can and cannot do.</text>
+  <path d="M788 72v176" stroke="#2f6a5c" stroke-width="2"/>
+  <rect x="838" y="96" width="20" height="20" rx="4" fill="none" stroke="#9fd3bf" stroke-width="2.5"/><path d="M843 106l4 4 7-8" fill="none" stroke="#9fd3bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="874" y="113" font-size="24" fill="#d7ece4">What am I trusting?</text>
+  <rect x="838" y="140" width="20" height="20" rx="4" fill="none" stroke="#9fd3bf" stroke-width="2.5"/><path d="M843 150l4 4 7-8" fill="none" stroke="#9fd3bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="874" y="157" font-size="24" fill="#d7ece4">What can the agent see?</text>
+  <rect x="838" y="184" width="20" height="20" rx="4" fill="none" stroke="#9fd3bf" stroke-width="2.5"/><path d="M843 194l4 4 7-8" fill="none" stroke="#9fd3bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="874" y="201" font-size="24" fill="#d7ece4">Where can it connect?</text>
+  <rect x="838" y="228" width="20" height="20" rx="4" fill="none" stroke="#f2b84b" stroke-width="2.5"/><path d="M848 233v6M848 242.5v.6" stroke="#f2b84b" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="874" y="245" font-size="24" fill="#f7dfae">What does this not protect?</text>
+</svg>

@@ -1,0 +1,8 @@
+name: Lesson idea or feedback
+description: Suggest a topic or tell us what worked
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What would you like to learn or change? }
+    validations: { required: true }

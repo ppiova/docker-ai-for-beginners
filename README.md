@@ -69,7 +69,7 @@ Follow them in order. All lessons share one example, the [HelpDesk Assistant](sa
 
 - You use, or want to use, coding agents, and you are comfortable with a terminal and Git.
 - You don't need to know Docker in depth. If containers are new to you, do the [official Get Started](https://docs.docker.com/get-started/) first.
-- You can choose your agent: lessons 03 and 04 were run with Claude Code, and are written for Codex and OpenCode too, which have not been run yet.
+- You can choose your agent: lesson 03 was run with Claude Code and Codex, lesson 04 with Claude Code. OpenCode has not been run yet.
 
 ## Resources
 

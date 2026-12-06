@@ -69,7 +69,7 @@ Seguilas en orden. Todas comparten un ejemplo, el [HelpDesk Assistant](sample-ap
 
 - Usás, o querés usar, agentes de código, y te manejás con la terminal y Git.
 - No hace falta saber Docker en profundidad. Si los contenedores son nuevos para vos, hacé antes el [Get Started oficial](https://docs.docker.com/get-started/).
-- Elegís tu agente: las lecciones 03 y 04 se corrieron con Claude Code, y están escritas también para Codex y OpenCode, que todavía no se corrieron.
+- Elegís tu agente: la lección 03 se corrió con Claude Code y con Codex, la 04 con Claude Code. OpenCode todavía no se corrió.
 
 ## Recursos
 

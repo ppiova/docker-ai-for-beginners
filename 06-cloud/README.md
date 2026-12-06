@@ -285,10 +285,13 @@ sbx --cloud env run    ~/helpdesk-cloud.sbxenv.yaml
 sbx --cloud ls                         # what's still running?
 sbx --cloud stop helpdesk-cloud        # pause: no compute charge while stopped
 sbx --cloud rm helpdesk-cloud          # delete for good
+sbx --cloud stop <cloud-sandbox-name>
 sbx --cloud rm <cloud-sandbox-name>
 sbx stop helpdesk-mobile helpdesk-back   # sbx rm refuses a running local sandbox
 sbx rm helpdesk-mobile helpdesk-back
 sbx --cloud env rm ~/helpdesk-cloud.sbxenv.yaml
+sbx --cloud secret rm openai           # the credential stored in Lab 1
+rm changes.patch && git switch main     # the patch and the branch of Lab 2
 ```
 
 Then check your usage and remaining credit in the Console: [Usage & billing](https://agentic-platform.docker.com/usage) (it can take up to 48 h to update).

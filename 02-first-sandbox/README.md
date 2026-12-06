@@ -2,7 +2,7 @@
 
 **English** | [Español](README.es.md)
 
-> ~25 minutes · `sbx` CLI · No API key
+> ~25 minutes · `sbx` CLI · Docker running (step 4) · No API key
 >
 > Run for real on Windows 11 with `sbx` 0.54.1 (November 30, 2026) and again with 0.55.0 (December 2, 2026). The outputs below are from the second run, trimmed where you see `...` and with paths shortened. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 

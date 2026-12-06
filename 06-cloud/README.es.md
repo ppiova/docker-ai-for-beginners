@@ -285,10 +285,13 @@ sbx --cloud env run    ~/helpdesk-cloud.sbxenv.yaml
 sbx --cloud ls                         # ¿qué sigue corriendo?
 sbx --cloud stop helpdesk-cloud        # pausar: sin costo de cómputo mientras está frenado
 sbx --cloud rm helpdesk-cloud          # borrar definitivamente
+sbx --cloud stop <nombre-del-sandbox-en-la-nube>
 sbx --cloud rm <nombre-del-sandbox-en-la-nube>
 sbx stop helpdesk-mobile helpdesk-back   # sbx rm rechaza un sandbox local que sigue corriendo
 sbx rm helpdesk-mobile helpdesk-back
 sbx --cloud env rm ~/helpdesk-cloud.sbxenv.yaml
+sbx --cloud secret rm openai           # la credencial guardada en el lab 1
+rm changes.patch && git switch main     # el patch y la rama del lab 2
 ```
 
 Después revisá tu consumo y el crédito restante en la consola: [Usage & billing](https://agentic-platform.docker.com/usage) (puede tardar hasta 48 h en actualizarse).

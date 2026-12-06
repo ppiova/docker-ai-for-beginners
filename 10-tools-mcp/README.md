@@ -83,7 +83,7 @@ A server is registered once, for your whole host. Which sandboxes get it depends
 |---|---|
 | `--static-mcp helpdesk` | The tools of the servers you named, and no way to add more |
 | `--static-mcp none` | No server, and no way to add one |
-| Without the flag | No server at the start, and two tools of the gateway, `mcp-find` and `mcp-add`, to attach **any** registered server by itself |
+| Without the flag | No server at the start, and three more tools of the gateway, among them `mcp-find` and `mcp-add`, to attach **any** registered server by itself |
 
 The last row is the default. Every sandbox of the earlier lessons was started that way.
 
@@ -313,7 +313,7 @@ The server saw the read-only token on every call. `sbx` added it on the way.
 **4.** Can the sandbox skip the gateway and talk to the server?
 
 ```bash
-sbx exec helpdesk-tools -- curl -s -o /dev/null -w "%{http_code}\n" http://host.docker.internal:8765/mcp
+sbx exec helpdesk-tools -- sh -c 'curl -s -o /dev/null -w "%{http_code}\n" http://host.docker.internal:8765/mcp'
 ```
 
 ```text
@@ -472,7 +472,7 @@ sbx inspect helpdesk-plain
 
 ```bash
 sbx policy deny network --sandbox helpdesk-plain "**"
-sbx exec helpdesk-plain -- curl -s -o /dev/null -w "%{http_code}\n" https://example.com
+sbx exec helpdesk-plain -- sh -c 'curl -s -o /dev/null -w "%{http_code}\n" https://example.com'
 sbx exec helpdesk-plain -- sh 10-tools-mcp/code/mcp-call.sh call close_ticket id=T-102
 ```
 
@@ -533,7 +533,7 @@ Only the gateway's own two tools are left, and `mcp-add` is not one of them. A s
 
 Labs 1 to 5 used no model, so what you saw is what any program in the sandbox can do. Now put an agent there. To keep this lesson free of API keys we used the local model of [lesson 09](../09-local-models/), `qwen3.5:4b`. Do that lesson first: it says what `--model` does and what it leaves on your disk.
 
-It is slow. On our machine, with no GPU, the two prompts below took 20 and 26 minutes. With the agent account of [lesson 03](../03-agent-at-work/) you can leave out the first command and `--model qwen3.5:4b`. We did not run it that way.
+It is slow. On our machine, with no GPU, the two prompts below took 20 and 26 minutes. With the agent account of [lesson 03](../03-agent-at-work/) you can leave out the first command and `--model qwen3.5:4b`. With a Claude subscription, also add `--deny-network mcp-proxy.anthropic.com`, as in lesson 03: without it the sandbox gets the connectors of your account besides this one server. We did not run it that way.
 
 **1.** Start an agent that gets the read-only server and no other:
 

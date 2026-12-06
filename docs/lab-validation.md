@@ -95,7 +95,7 @@ Environment notes: Windows reported the *Windows Hypervisor Platform* feature as
 
 | What | How | Result |
 |---|---|---|
-| Every `sbx` command and flag in the lessons, the scripts and the contracts of lesson 11 | [`scripts/check_sbx_commands.py`](../scripts/check_sbx_commands.py) against `sbx` v0.54.1 (Ubuntu 24.04 container, no login) and v0.55.0 (Windows 11, and an Ubuntu 24.04 container with no login) | All exist. One flag is checked only where `sbx` is signed in: `sbx run --model`, from lesson 09. Without a sign-in, as in CI, the help does not list it, and the script reports it as not checked |
+| Every `sbx` command and flag in the lessons, the scripts and the contracts of lesson 11 | [`scripts/check_sbx_commands.py`](../scripts/check_sbx_commands.py) against `sbx` v0.55.0 (Windows 11, and an Ubuntu 24.04 container with no login). An earlier version of the lessons was also checked against v0.54.1 | All exist. One flag is checked only where `sbx` is signed in: `sbx run --model`, from lesson 09. Without a sign-in, as in CI, the help does not list it, and the script reports it as not checked |
 | Root [`sbxenv.yaml`](../sbxenv.yaml) | `sbx env plan`, v0.54.1 and v0.55.0 | Accepted |
 | Relative links, anchors, EN/ES command parity | [`scripts/check_docs.py`](../scripts/check_docs.py) | 0 problems |
 | `policy-lab.sh` and `policy-lab.ps1` | A stub `sbx` (bash, PowerShell 5.1 and 7): no removal of a sandbox they did not create | Pass |

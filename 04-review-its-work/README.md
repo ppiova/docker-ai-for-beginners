@@ -4,7 +4,7 @@
 
 > ~25 minutes · `sbx` CLI · A coding-agent account
 >
-> Run for real on Windows 11 with `sbx` 0.54.1: clone mode with the `shell` agent and with Claude Haiku 5.5 on Microsoft Foundry ([lesson 07](../07-azure-foundry/)), and `sbx env`. Only the interactive session was not run: see [what has been tested](../docs/lab-validation.md).
+> Run for real on Windows 11 with `sbx` 0.54.1: clone mode with the `shell` agent and with Claude Haiku 5.5 on Microsoft Foundry ([lesson 07](../07-azure-foundry/)), and `sbx env`. Not run yet: an interactive session, `sbx env run` attached to the agent, and direct mode with a real coding agent. See [what has been tested](../docs/lab-validation.md).
 >
 > The outputs in the labs are from a later run on `sbx` 0.55.0 (December 2, 2026) with the `shell` agent: we made the commit by hand inside the sandbox instead of asking an agent, so the diff you see is ours. Output is trimmed where you see `...` and paths are shortened.
 
@@ -184,6 +184,8 @@ ports:
   - sandbox: 8000
     host: 8080
 ```
+
+This file starts Codex. For another agent, change the `agent:` line: then the check below shows that line as changed, and nothing else should be. A file like this cannot add the `--deny-network` rule of lesson 03, so with a Claude subscription the sandbox gets the connectors of your account.
 
 > ⚠️ **Don't run an environment file an agent could have edited.** It can run commands on your host. We measured two things. Run through `sbx env` (below), `sbxenv.yaml` is mounted **read-only**: from inside, appending to it, `sudo`, renaming its parent and deleting all failed, while another file in the same folder was writable. But a sandbox started with a plain `sbx create` or `sbx run` on the repository (the way lesson 03 works) **can** write to it. A subfolder is worse, because the folder can be renamed. So keep it in the repository root, compare it with the published version first, and read the plan before approving.
 

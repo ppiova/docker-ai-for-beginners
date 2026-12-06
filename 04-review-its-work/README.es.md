@@ -4,7 +4,7 @@
 
 > ~25 minutos · CLI `sbx` · Una cuenta para el agente
 >
-> Corrida de verdad en Windows 11 con `sbx` 0.54.1: clone mode con el agente `shell` y con Claude Haiku 5.5 en Microsoft Foundry ([lección 07](../07-azure-foundry/README.es.md)), y `sbx env`. Solo quedó sin correr la sesión interactiva: mirá [qué está probado](../docs/lab-validation.md).
+> Corrida de verdad en Windows 11 con `sbx` 0.54.1: clone mode con el agente `shell` y con Claude Haiku 5.5 en Microsoft Foundry ([lección 07](../07-azure-foundry/README.es.md)), y `sbx env`. Todavía sin correr: una sesión interactiva, `sbx env run` conectado al agente y el modo directo con un agente real. Mirá [qué está probado](../docs/lab-validation.md).
 >
 > Las salidas de los labs son de una corrida posterior en `sbx` 0.55.0 (2 de diciembre de 2026) con el agente `shell`: el commit lo hicimos a mano dentro del sandbox en vez de pedírselo a un agente, así que el diff que ves es nuestro. Las salidas están recortadas donde ves `...` y las rutas, acortadas.
 
@@ -184,6 +184,8 @@ ports:
   - sandbox: 8000
     host: 8080
 ```
+
+Este archivo arranca Codex. Para otro agente, cambiá la línea `agent:`: entonces la comprobación de abajo muestra esa línea como cambiada, y ninguna otra debería estarlo. Un archivo así no puede agregar la regla `--deny-network` de la lección 03, así que con una suscripción de Claude el sandbox recibe los conectores de tu cuenta.
 
 > ⚠️ **No corras un archivo de entorno que un agente pudo haber editado.** Puede correr comandos en tu host. Medimos dos cosas. Corrido con `sbx env` (abajo), `sbxenv.yaml` se monta de **solo lectura**: desde adentro, agregarle texto, `sudo`, renombrar su carpeta y borrarlo fallaron, mientras que otro archivo de la misma carpeta sí se podía escribir. Pero un sandbox arrancado con un `sbx create` o `sbx run` común sobre el repositorio (como trabaja la lección 03) **sí** puede escribirlo. Una subcarpeta es peor, porque se puede renombrar. Así que mantenelo en la raíz del repositorio, comparalo con la versión publicada primero, y leé el plan antes de aprobar.
 

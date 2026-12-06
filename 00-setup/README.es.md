@@ -26,8 +26,8 @@ Según el módulo vas a necesitar distintas herramientas. Instalá lo que necesi
 
 | Herramienta | Para qué | Instalación |
 |---|---|---|
-| **Docker Desktop** (o Docker Engine en Linux) | Lección 01 y la app de ejemplo | [docs.docker.com/get-docker](https://docs.docker.com/get-docker/) |
-| **CLI `sbx`** (Docker Sandboxes) | Lecciones 02–06 | Ver abajo |
+| **Docker Desktop** (o Docker Engine en Linux) | Lecciones 01, 02, 08, 10 y 11, y la app de ejemplo | [docs.docker.com/get-docker](https://docs.docker.com/get-docker/) |
+| **CLI `sbx`** (Docker Sandboxes) | Lecciones 02 a 07 y 09 a 11 | Ver abajo |
 | **Git** | Todo | [git-scm.com](https://git-scm.com/) |
 | **Python 3** (opcional) | Calculadora de costos de la lección 06 | [python.org](https://www.python.org/downloads/) |
 | **Un editor** | Todo. La lección 05 cubre Zed y VS Code | [zed.dev](https://zed.dev/) · [code.visualstudio.com](https://code.visualstudio.com/) |
@@ -72,7 +72,7 @@ curl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh
 sudo apt install docker-sbx
 ```
 
-Las lecciones apuntan a **`sbx` 0.54 o posterior**. Si actualizaste desde una versión anterior, volvé a correr `sbx setup ssh`.
+Las lecciones apuntan a **`sbx` 0.55 o posterior**, la versión de las últimas corridas. Si actualizaste desde una versión anterior, volvé a correr `sbx setup ssh`.
 
 > Windows: los labs usan sintaxis de bash. Usá Git Bash para los comandos de varias líneas, o escribilos en una sola línea en PowerShell. El script de la lección 02 también viene en `.ps1`.
 
@@ -93,7 +93,7 @@ sbx login
 
 El código y el nombre son los tuyos; reemplazamos los nuestros.
 
-> ¿Estás dentro de una VM? Los sandboxes locales necesitan **virtualización anidada**. Si no podés habilitarla, igual podés hacer la lección 01 y la 06 (Cloud Sandboxes).
+> ¿Estás dentro de una VM? Los sandboxes locales necesitan **virtualización anidada**. Si no podés habilitarla, igual podés hacer las lecciones 01 y 08, y la 06 (Cloud Sandboxes).
 
 ## 3. Cuentas y API keys
 

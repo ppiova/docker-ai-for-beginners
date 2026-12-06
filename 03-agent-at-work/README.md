@@ -4,7 +4,7 @@
 
 > ~30 minutes · `sbx` CLI · A coding-agent account
 >
-> Run on November 30, 2026 with **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced). With **Codex** only the credential check and Lab 3 were run (December 1 and 2, 2026, `sbx` 0.55.0), not the task. OpenCode has **not** been run: see [what has been tested](../docs/lab-validation.md). No outputs are shown for steps nobody has run.
+> Run on November 30, 2026 with **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced). With **Codex** only the credential check was run (December 1 and 2, 2026, `sbx` 0.55.0), not the task. Lab 3 was also run by hand in a `shell` sandbox. OpenCode has **not** been run: see [what has been tested](../docs/lab-validation.md). No outputs are shown for steps nobody has run.
 
 ## Introduction
 
@@ -69,13 +69,13 @@ What worked is a rule on the host, which the agent cannot remove: deny `mcp-prox
 
 ### Lab 1 · Give your agent credentials, the safe way
 
-Choose an agent. The course works the same with any of them:
+Choose an agent. We ran the task with Claude Code. With Codex and OpenCode it has not been run yet:
 
 ```bash
-AGENT=codex      # or: claude, opencode
+AGENT=claude     # or: codex, opencode
 ```
 
-In PowerShell: `$AGENT = "codex"`. Keep the same terminal, or set it again.
+In PowerShell: `$AGENT = "claude"`. Keep the same terminal, or set it again.
 
 | Agent | Credential |
 |---|---|
@@ -274,6 +274,7 @@ A `(global)` row means that the next sandbox starts with your account. Remove it
 
 ```bash
 sbx secret rm anthropic
+sbx secret rm openai      # if you stored it for Codex
 ```
 
 ---

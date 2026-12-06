@@ -4,7 +4,7 @@
 
 > ~30 minutos · CLI `sbx` · Una cuenta para el agente
 >
-> Corrida el 30 de noviembre de 2026 con **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced). Con **Codex** solo se corrieron el chequeo de la credencial y el Lab 3 (1 y 2 de diciembre de 2026, `sbx` 0.55.0), no la tarea. OpenCode **no** se corrió: mirá [qué está probado](../docs/lab-validation.md). No se muestran salidas de pasos que nadie corrió.
+> Corrida el 30 de noviembre de 2026 con **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced). Con **Codex** solo se corrió el chequeo de la credencial (1 y 2 de diciembre de 2026, `sbx` 0.55.0), no la tarea. El Lab 3 también se corrió a mano en un sandbox `shell`. OpenCode **no** se corrió: mirá [qué está probado](../docs/lab-validation.md). No se muestran salidas de pasos que nadie corrió.
 
 ## Introducción
 
@@ -69,13 +69,13 @@ Lo que funcionó es una regla en el host, que el agente no puede quitar: denegar
 
 ### Lab 1 · Credenciales para tu agente, de forma segura
 
-Elegí un agente. El curso funciona igual con cualquiera:
+Elegí un agente. La tarea la corrimos con Claude Code. Con Codex y OpenCode todavía no se corrió:
 
 ```bash
-AGENT=codex      # o: claude, opencode
+AGENT=claude     # o: codex, opencode
 ```
 
-En PowerShell: `$AGENT = "codex"`. Seguí en la misma terminal o definila de nuevo.
+En PowerShell: `$AGENT = "claude"`. Seguí en la misma terminal o definila de nuevo.
 
 | Agente | Credencial |
 |---|---|
@@ -274,6 +274,7 @@ Una fila `(global)` significa que el próximo sandbox arranca con tu cuenta. Bor
 
 ```bash
 sbx secret rm anthropic
+sbx secret rm openai      # si la guardaste para Codex
 ```
 
 ---

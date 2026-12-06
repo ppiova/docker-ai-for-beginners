@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 03: Un agente trabajando. Dejar que un agente trabaje con claves que no puede leer, y revisar antes de confiar." width="100%">
+</p>
+
 > ~30 minutos · CLI `sbx` · Una cuenta para el agente
 >
 > Corrida el 30 de noviembre de 2026 con **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced), y el 6 de diciembre de 2026 con **Codex** 0.174.0 (`sbx` 0.55.0): la tarea, la revisión y el Lab 3. OpenCode **no** se corrió: mirá [qué está probado](../docs/lab-validation.md). No se muestran salidas de pasos que nadie corrió.

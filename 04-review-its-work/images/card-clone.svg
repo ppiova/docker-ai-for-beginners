@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" aria-label="Lesson 04 · the agent works on a clone, and you choose what comes back">
+  <rect width="1040" height="420" rx="12" fill="#0d1117"/>
+  <rect width="1040" height="44" rx="12" fill="#161b22"/>
+  <rect y="32" width="1040" height="12" fill="#161b22"/>
+  <circle cx="24" cy="22" r="6" fill="#ff5f57"/>
+  <circle cx="44" cy="22" r="6" fill="#febc2e"/>
+  <circle cx="64" cy="22" r="6" fill="#28c840"/>
+  <text x="520" y="27" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9fb0c0">Lesson 04 · the agent works on a clone, and you choose what comes back</text>
+  <text x="28" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">sbx exec helpdesk-search -- sh -c "touch /run/sandbox/source/x"</text>
+  <text x="28" y="114" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#7ee0a1" xml:space="preserve">touch: cannot touch '/run/sandbox/source/x': Read-only file system</text>
+  <text x="28" y="140" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># your repository is read-only for the agent</text>
+  <text x="28" y="179" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="179" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git fetch sandbox-helpdesk-search</text>
+  <text x="28" y="205" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">From /sandbox/helpdesk-search</text>
+  <text x="28" y="231" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve"> * [new branch]      feat/better-search -&gt; sandbox-helpdesk-search/feat/better-search</text>
+  <text x="28" y="257" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># its work arrives only when you ask for it</text>
+  <text x="28" y="296" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
+  <text x="48" y="296" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git checkout -b feat/better-search sandbox-helpdesk-search/feat/better-search</text>
+  <text x="28" y="322" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#7ee0a1" xml:space="preserve">Switched to a new branch 'feat/better-search'</text>
+  <text x="28" y="348" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># you read it on a branch of your own, before main</text>
+  <text x="28" y="404" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6e7b88">Captured on Windows 11 with sbx 0.54.1 and 0.55.0, November 30 and December 2, 2026</text>
+</svg>

@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 01 cover: Agents Act. See, in five experiments, why a container is not enough." width="100%">
+</p>
+
 > ~20 minutes · Docker only · No API key, no `sbx`, no agent
 
 ## Introduction
@@ -93,6 +97,10 @@ trust-demo-neighbor
 The container sees **your** containers. With the same socket it could stop them, read their variables, or start a new one with any folder of your disk mounted.
 
 ### Experiment 5 · A change that Git does not show you
+
+<p align="center">
+  <img src="images/card-hook.svg" alt="Terminal session from lesson 01: a container writes a Git hook, git status and git diff print nothing, and the next commit prints HOOK RAN ON YOUR MACHINE." width="100%">
+</p>
 
 This is the most important one. Create a **throwaway** repository and let a container write to it, as an agent would:
 

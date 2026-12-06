@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 08 cover: The Image. Measure three images of the same app, and read a scan as a list instead of a score." width="100%">
+</p>
+
 > ~40 minutes · Docker Desktop, or Docker Engine with the Scout CLI · A free Docker account, signed in (`docker login`) · No `sbx`, no API key
 >
 > Run for real on Windows 11 with Docker Desktop 4.78 (Engine 29.5.3, Scout CLI 1.21.0) on December 2, 2026. The outputs below are from that run, trimmed where you see `...`. **Scan results change every day**: your numbers will differ, and the way to read them will not. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
@@ -169,6 +173,12 @@ docker run --rm helpdesk:slim sh -c 'for t in sh pip apt-get; do command -v $t; 
 A shell, a Python package installer and a system package installer. The app uses none of them.
 
 ### Lab 3 · A hardened base
+
+This is where the lab ends:
+
+<p align="center">
+  <img src="images/card-image.svg" alt="Terminal session from lesson 08: the same app as three images, from 1.76 GB to 166 MB, and the hardened image still answers pip --version." width="100%">
+</p>
 
 **1.** Read [`code/Dockerfile.hardened`](code/Dockerfile.hardened). The build stage uses the `-dev` image, which has a shell and can install packages. The runtime stage gets only the result:
 

@@ -30,6 +30,14 @@ cd docker-ai-for-beginners
 
 No necesita API key ni cuenta de ningún agente. Si nunca usaste `sbx`, elegí antes un preset de red con `sbx policy init balanced`. En Windows corrélo desde Git Bash, o usá `02-first-sandbox\code\policy-lab.ps1` en PowerShell (si dice que la ejecución de scripts está deshabilitada, corré `powershell -ExecutionPolicy Bypass -File .\02-first-sandbox\code\policy-lab.ps1`). La [lección 02](02-first-sandbox/README.es.md) hace lo mismo, paso a paso.
 
+## Cómo funciona
+
+El agente corre en su propia microVM. Comparte una carpeta con vos, y todo lo que manda pasa por un proxy en tu máquina que aplica tus reglas:
+
+<p align="center">
+  <img src="images/how-it-works.es.svg" alt="Cómo funciona un sandbox. En tu máquina: la carpeta de tu proyecto, la única que comparte; un proxy con tu política de red que revisa cada pedido y agrega la clave para los hosts permitidos; y tus claves reales, que nunca entran al sandbox. En el sandbox, su propia microVM: el agente de código, que usa sudo, paquetes y Docker, y su propio Docker. A internet llega solo lo que la política permite. Lo que esto no protege: los archivos de la carpeta compartida, y lo que puede hacer una clave permitida." width="100%">
+</p>
+
 ## El contrato de confianza
 
 Cada lección responde las mismas cuatro preguntas y te da un comando para comprobar cada respuesta:
@@ -40,6 +48,10 @@ Cada lección responde las mismas cuatro preguntas y te da un comando para compr
 4. **¿Qué *no* protege esto?**
 
 ## Lecciones
+
+<p align="center">
+  <img src="images/course-map.es.svg" alt="El mapa del curso: doce lecciones en orden, con el color de su pilar y lo que necesita cada una: 00 Preparación, 01 Los agentes actúan, 02 Tu primer sandbox, 03 Un agente trabajando, 04 Revisar lo que hizo, 05 Sandboxes con tu editor, 06 Cloud Sandboxes, 07 Tu modelo en Azure, 08 La imagen, 09 Modelos locales, 10 Herramientas con MCP, 11 Tu contrato de confianza." width="100%">
+</p>
 
 | # | Lección | Vas a | Necesita |
 |---|---|---|---|

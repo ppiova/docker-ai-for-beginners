@@ -2,9 +2,17 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 00: Preparación del curso. Instalar las herramientas y correr la app de ejemplo." width="100%">
+</p>
+
 ¡Bienvenido! En esta lección preparás tu máquina y vemos cómo funciona el curso. Lleva unos 15 minutos.
 
 ## Cómo funciona el curso
+
+<p align="center">
+  <img src="../images/course-map.es.svg" alt="El mapa del curso: doce lecciones en orden, con el color de su pilar y lo que necesita cada una: 00 Preparación, 01 Los agentes actúan, 02 Tu primer sandbox, 03 Un agente trabajando, 04 Revisar lo que hizo, 05 Sandboxes con tu editor, 06 Cloud Sandboxes, 07 Tu modelo en Azure, 08 La imagen, 09 Modelos locales, 10 Herramientas con MCP, 11 Tu contrato de confianza." width="100%">
+</p>
 
 - Cada lección está en su propia carpeta (`00-setup`, `01-agents-act`, ...).
 - Las lecciones arrancan con **conceptos** y siguen con una parte **práctica** con comandos para copiar y pegar.

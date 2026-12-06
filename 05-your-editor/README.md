@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 05 cover: Sandboxes with Your Editor. Use Zed, VS Code + Cline or Aider with a sandbox." width="100%">
+</p>
+
 > ~40 minutes · *Experimental* · `sbx` CLI + your editor · Zed Agent, Cline, Aider
 
 ## Introduction

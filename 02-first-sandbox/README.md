@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 02 cover: Your First Sandbox. Look inside a microVM and control its network." width="100%">
+</p>
+
 > ~25 minutes · `sbx` CLI · Docker running (step 4) · No API key
 >
 > Run for real on Windows 11 with `sbx` 0.54.1 (November 30, 2026) and again with 0.55.0 (December 2, 2026). The outputs below are from the second run, trimmed where you see `...` and with paths shortened. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
@@ -91,6 +95,12 @@ On top of the preset you add **allow** and **deny** rules, globally or per sandb
 ## Hands-on
 
 ### Lab 1 · Your first sandbox (no API key needed)
+
+This is where the lab ends:
+
+<p align="center">
+  <img src="../images/card-policy.svg" alt="Terminal session from lesson 02: the sandbox has its own kernel, a request to example.com is blocked, a rule allows it for that sandbox only, and the same request then returns 200." width="100%">
+</p>
 
 We start with the `shell` agent: a sandbox with a Bash shell and no AI agent. Perfect to see the isolation with your own eyes.
 

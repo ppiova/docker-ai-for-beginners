@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<p align="center">
+  <img src="images/cover.svg" alt="Lesson 07 cover: Your Model in Azure, Without Keys. Run the agent on a model in Microsoft Foundry, with Entra ID and no API key." width="100%">
+</p>
+
 > ~45 minutes · *Optional* · `sbx` CLI 0.54+ · Azure CLI · A **paid** Azure subscription with a Claude deployment in Microsoft Foundry
 >
 > Run on November 30, 2026 against a real Foundry resource with keys disabled (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). Lab 4 ran non-interactively. Token renewal and the challenges have **not** been run: see [what has been tested](../docs/lab-validation.md).

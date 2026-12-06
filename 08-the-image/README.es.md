@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<p align="center">
+  <img src="images/cover.es.svg" alt="Portada de la lección 08: La imagen. Medir tres imágenes de la misma app, y leer un escaneo como una lista y no como un puntaje." width="100%">
+</p>
+
 > ~40 minutos · Docker Desktop, o Docker Engine con la CLI de Scout · Una cuenta gratis de Docker, con sesión iniciada (`docker login`) · Sin `sbx`, sin API key
 >
 > Corrida de verdad en Windows 11 con Docker Desktop 4.78 (Engine 29.5.3, CLI de Scout 1.21.0) el 2 de diciembre de 2026. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. **Los resultados de un escaneo cambian todos los días**: tus números van a ser otros, y la forma de leerlos no. Todavía no se corrió en macOS ni en Linux: mirá [qué está probado](../docs/lab-validation.md).
@@ -169,6 +173,12 @@ docker run --rm helpdesk:slim sh -c 'for t in sh pip apt-get; do command -v $t; 
 Un shell, un instalador de paquetes de Python y un instalador de paquetes del sistema. La app no usa ninguno.
 
 ### Lab 3 · Una base endurecida
+
+Acá es donde termina el lab:
+
+<p align="center">
+  <img src="images/card-image.es.svg" alt="Sesión de terminal de la lección 08: la misma app en tres imágenes, de 1,76 GB a 166 MB, y la imagen endurecida igual responde a pip --version." width="100%">
+</p>
 
 **1.** Leé [`code/Dockerfile.hardened`](code/Dockerfile.hardened). La etapa de build usa la imagen `-dev`, que tiene shell y puede instalar paquetes. La etapa de runtime recibe solo el resultado:
 

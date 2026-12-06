@@ -83,7 +83,7 @@ Un servidor se registra una vez, para todo tu host. Qué sandboxes lo reciben de
 |---|---|
 | `--static-mcp helpdesk` | Las herramientas de los servidores que nombraste, y ninguna forma de sumar más |
 | `--static-mcp none` | Ningún servidor, y ninguna forma de sumar uno |
-| Sin el flag | Ningún servidor al empezar, y dos herramientas del gateway, `mcp-find` y `mcp-add`, para sumarse **cualquier** servidor registrado por su cuenta |
+| Sin el flag | Ningún servidor al empezar, y tres herramientas más del gateway, entre ellas `mcp-find` y `mcp-add`, para sumarse **cualquier** servidor registrado por su cuenta |
 
 La última fila es el valor por defecto. Todos los sandboxes de las lecciones anteriores arrancaron así.
 
@@ -313,7 +313,7 @@ El servidor vio el token de solo lectura en cada llamada. `sbx` lo agregó en el
 **4.** ¿Puede el sandbox saltearse el gateway y hablar con el servidor?
 
 ```bash
-sbx exec helpdesk-tools -- curl -s -o /dev/null -w "%{http_code}\n" http://host.docker.internal:8765/mcp
+sbx exec helpdesk-tools -- sh -c 'curl -s -o /dev/null -w "%{http_code}\n" http://host.docker.internal:8765/mcp'
 ```
 
 ```text
@@ -472,7 +472,7 @@ sbx inspect helpdesk-plain
 
 ```bash
 sbx policy deny network --sandbox helpdesk-plain "**"
-sbx exec helpdesk-plain -- curl -s -o /dev/null -w "%{http_code}\n" https://example.com
+sbx exec helpdesk-plain -- sh -c 'curl -s -o /dev/null -w "%{http_code}\n" https://example.com'
 sbx exec helpdesk-plain -- sh 10-tools-mcp/code/mcp-call.sh call close_ticket id=T-102
 ```
 
@@ -533,7 +533,7 @@ Quedan solo las dos herramientas del propio gateway, y `mcp-add` no es una de el
 
 Los labs 1 a 5 no usaron ningún modelo, así que lo que viste es lo que puede hacer cualquier programa dentro del sandbox. Ahora poné un agente ahí. Para que esta lección no necesite API keys usamos el modelo local de la [lección 09](../09-local-models/README.es.md), `qwen3.5:4b`. Hacé primero esa lección: explica qué hace `--model` y qué deja en tu disco.
 
-Es lento. En nuestra máquina, sin GPU, los dos prompts de abajo tardaron 20 y 26 minutos. Con la cuenta de agente de la [lección 03](../03-agent-at-work/README.es.md) podés sacar el primer comando y `--model qwen3.5:4b`. No lo corrimos así.
+Es lento. En nuestra máquina, sin GPU, los dos prompts de abajo tardaron 20 y 26 minutos. Con la cuenta de agente de la [lección 03](../03-agent-at-work/README.es.md) podés sacar el primer comando y `--model qwen3.5:4b`. Con una suscripción de Claude, agregá también `--deny-network mcp-proxy.anthropic.com`, como en la lección 03: sin eso el sandbox recibe los conectores de tu cuenta además de este servidor. No lo corrimos así.
 
 **1.** Arrancá un agente que reciba el servidor de solo lectura y ningún otro:
 

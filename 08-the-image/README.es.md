@@ -257,7 +257,7 @@ Las nuestras, lado a lado:
 | `helpdesk:slim` | 167 | 0 | 6 | 4 | 29 |
 | `helpdesk:hardened` | 112 | **1** | **16** | 57 | 20 |
 
-El primer escalón es el que esperarías. El segundo no: **la imagen endurecida tiene más hallazgos críticos y altos que la slim**. Lo corrimos de nuevo con la CLI de Scout 1.30.0 y dio los mismos números. Así que hay que leer la lista.
+El primer escalón es el que esperarías. El segundo no: **la imagen endurecida tiene más hallazgos críticos y altos que la slim**. Lo corrimos de nuevo con la CLI de Scout 1.30.0 y dio los mismos números para la slim y la endurecida. Así que hay que leer la lista.
 
 **2.** Mirá qué paquetes los traen:
 
@@ -288,7 +288,7 @@ docker scout cves --only-severity critical,high --format only-packages --only-vu
 Lo que encontramos al seguir cada lista:
 
 - **Slim:** ninguno de los tres es una dependencia de la app. Son las copias que `pip` lleva dentro de sí mismo: el `vendor.txt` del propio `pip` en esa imagen lista exactamente `msgpack==1.1.2`, `urllib3==2.7.0` y `setuptools==70.3.0`. Los seis hallazgos están en una herramienta que la app, cuando corre, nunca usa.
-- **Endurecida:** el crítico y ocho de los altos están en `pip`, `setuptools` y `wheel`: herramientas de empaquetado, como el `pip` que encontró el paso 4 del Lab 3. El resto está en librerías del sistema.
+- **Endurecida:** el crítico y nueve de los dieciséis altos están en `pip`, `setuptools` y `wheel`: herramientas de empaquetado, como el `pip` que encontró el paso 4 del Lab 3. El resto está en librerías del sistema.
 - **La misma librería, dos calificaciones.** Las dos imágenes parten de SQLite `3.46.1-7+deb13u2` (la endurecida le agrega su propio sufijo). Para el mismo CVE el reporte dice *baja* en el paquete de Debian y *alta* en el endurecido. Las dos parten de OpenSSL `3.5.9-1~deb13u1`, y los dos hallazgos altos de OpenSSL no aparecen en el reporte de la slim. Los paquetes vienen de dos publicadores, cada uno con su propia lista de avisos.
 
 Ese último punto es el concepto 4. Las dos columnas de números no miden lo mismo, así que "16 contra 6" no te dice cuál imagen es más segura.

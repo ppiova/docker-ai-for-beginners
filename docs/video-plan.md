@@ -16,6 +16,10 @@ Not started. One short video (8–12 min) per lesson, recorded only after its le
 | 05 | "Keep your editor. Sandbox the execution." | Where each piece runs |
 | 06 | "Close the laptop. It keeps working." | Detach, TTL, and the public URL warning |
 | 07 | "No API key, and the agent never sees the token." | Denying `api.anthropic.com` while the agent keeps working |
+| 08 | "The hardened image had more critical findings than the slim one." | Reading the scan as a list, package by package |
+| 09 | "The model runs on my laptop. Did the prompt stay here?" | Lab 4: the policy log and the prompt history on the host |
+| 10 | "A rule that denied every host did not stop the tool call." | Lab 5: a sandbox with no `--static-mcp` attaches the write token |
+| 11 | "Write what you believe about your agent, then break it." | The weak contract passing on a sandbox with no protection |
 
 ## Recording checklist
 

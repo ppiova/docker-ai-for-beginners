@@ -4,7 +4,7 @@
 
 > ~30 minutes · `sbx` CLI · A coding-agent account
 >
-> Run on November 30, 2026 with **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced). With **Codex** only the credential check and Lab 3 were run (December 1 and 2, 2026, `sbx` 0.55.0), not the task. OpenCode has **not** been run: see [what has been tested](../docs/lab-validation.md). No outputs are shown for steps nobody has run.
+> Run on November 30, 2026 with **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced), and on December 6, 2026 with **Codex** 0.174.0 (`sbx` 0.55.0): the task, the review and Lab 3. OpenCode has **not** been run: see [what has been tested](../docs/lab-validation.md). No outputs are shown for steps nobody has run.
 
 ## Introduction
 
@@ -69,13 +69,13 @@ What worked is a rule on the host, which the agent cannot remove: deny `mcp-prox
 
 ### Lab 1 · Give your agent credentials, the safe way
 
-Choose an agent. The course works the same with any of them:
+Choose an agent. We ran the task with Claude Code and with Codex. With OpenCode it has not been run yet:
 
 ```bash
-AGENT=codex      # or: claude, opencode
+AGENT=claude     # or: codex, opencode
 ```
 
-In PowerShell: `$AGENT = "codex"`. Keep the same terminal, or set it again.
+In PowerShell: `$AGENT = "claude"`. Keep the same terminal, or set it again.
 
 | Agent | Credential |
 |---|---|
@@ -182,7 +182,7 @@ sbx exec helpdesk -- printenv OPENAI_API_KEY
 proxy-managed
 ```
 
-The same marker is in `~/.codex/auth.json`. In our run (Codex 0.172.0 with an API key, `sbx` 0.55.0) the policy log showed Codex reaching `chatgpt.com` and `github.com` when it started, before its first call to `api.openai.com`. We did not look into what it sends there, and the task itself did not run: our OpenAI account had no quota.
+The same marker is in `~/.codex/auth.json`. In our runs (Codex 0.172.0 and 0.174.0 with an API key, `sbx` 0.55.0) the policy log showed Codex reaching `chatgpt.com` when it started, before its first call to `api.openai.com`, and also `github.com` and `ab.chatgpt.com`. We did not look into what it sends there.
 
 Now give the agent the task in [`code/AGENT_TASK.md`](code/AGENT_TASK.md). Copy and paste it into the agent. In short: add `/health` and `/faqs` endpoints, write tests, and **run the tests with Docker inside the sandbox**.
 
@@ -211,12 +211,13 @@ git diff
 
 ```bash
 docker ps          # on your host: nothing from the agent
-sbx exec helpdesk docker ps -a    # inside the sandbox: there they are
+sbx exec helpdesk docker ps -a    # inside the sandbox: its containers, if it kept any
+sbx exec helpdesk docker images   # and the images it built
 ```
 
 > **This is the key insight of the lesson.** The agent had full autonomy (sudo, Docker, package installs), and the packages, images and containers stayed off your host. The files in your workspace did change, which is why you reviewed them in step 4.
 >
-> In our run Claude Code added both endpoints and four tests, 8 tests passed (we ran them again ourselves), only three files in `sample-app/` changed, and `docker build` did not need any extra certificate. Your agent may do it differently.
+> In our run Claude Code added both endpoints and four tests, 8 tests passed (we ran them again ourselves), only three files in `sample-app/` changed, and `docker build` did not need any extra certificate. Codex did the same in 42 seconds: both endpoints, four tests, two files changed, and 8 passed again when we ran them. It ran the tests with `docker compose run --rm`, so `docker ps -a` showed nothing and `docker images` showed the image. Your agent may do it differently.
 
 <details>
 <summary>Troubleshooting: <code>docker build</code> inside the sandbox fails with <i>self-signed certificate in certificate chain</i></summary>
@@ -274,6 +275,7 @@ A `(global)` row means that the next sandbox starts with your account. Remove it
 
 ```bash
 sbx secret rm anthropic
+sbx secret rm openai      # if you stored it for Codex
 ```
 
 ---

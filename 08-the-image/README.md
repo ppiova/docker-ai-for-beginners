@@ -257,7 +257,7 @@ Ours, side by side:
 | `helpdesk:slim` | 167 | 0 | 6 | 4 | 29 |
 | `helpdesk:hardened` | 112 | **1** | **16** | 57 | 20 |
 
-The first step down is what you would expect. The second is not: **the hardened image has more critical and high findings than the slim one**. We ran it again with Scout CLI 1.30.0 and got the same numbers. So read the list.
+The first step down is what you would expect. The second is not: **the hardened image has more critical and high findings than the slim one**. We ran it again with Scout CLI 1.30.0 and got the same numbers for the slim and the hardened images. So read the list.
 
 **2.** See which packages carry them:
 
@@ -288,7 +288,7 @@ docker scout cves --only-severity critical,high --format only-packages --only-vu
 What we found when we followed each list:
 
 - **Slim:** none of the three is a dependency of the app. They are the copies that `pip` carries inside itself: `pip`'s own `vendor.txt` in that image lists exactly `msgpack==1.1.2`, `urllib3==2.7.0` and `setuptools==70.3.0`. All six findings are in a tool the running app never uses.
-- **Hardened:** the critical one and eight of the highs are in `pip`, `setuptools` and `wheel`: packaging tools, like the `pip` that step 4 of Lab 3 found. The rest are in system libraries.
+- **Hardened:** the critical one and nine of the sixteen highs are in `pip`, `setuptools` and `wheel`: packaging tools, like the `pip` that step 4 of Lab 3 found. The rest are in system libraries.
 - **Same library, two ratings.** Both images are built from SQLite `3.46.1-7+deb13u2` (the hardened one adds its own suffix). For the same CVE the report says *low* on the Debian package and *high* on the hardened one. Both are built from OpenSSL `3.5.9-1~deb13u1`, and the two OpenSSL highs do not appear in the slim report at all. The packages come from two publishers, each with its own list of advisories.
 
 That last point is concept 4. The two columns of numbers do not measure the same thing, so "16 against 6" does not tell you which image is safer.

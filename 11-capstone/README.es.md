@@ -4,7 +4,7 @@
 
 > ~40 minutos, y el lab 5 es opcional y lento · CLI `sbx` 0.55 o posterior, con sesión iniciada · Docker corriendo · Las lecciones [04](../04-review-its-work/README.es.md) y [10](../10-tools-mcp/README.es.md) hechas, y la 10 limpia · Sin API key y sin cuenta
 >
-> Corrida de verdad en Windows 11 con `sbx` 0.55.0 el 3 de diciembre de 2026, desde Git Bash. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Los reportes dicen 4 de diciembre porque imprimen la hora en UTC. Los labs 1 a 4 no usan ningún modelo. El lab 5 se corrió con **Claude Code** 2.1.335 y el modelo local de la [lección 09](../09-local-models/README.es.md), y llevó 24 minutos más. Todavía no se corrió en macOS ni en Linux: mirá [qué se probó](../docs/lab-validation.md).
+> Corrida de verdad en Windows 11 con `sbx` 0.55.0 el 3 de diciembre de 2026, desde Git Bash. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Los reportes dicen 4 de diciembre porque imprimen la hora en UTC. Los labs 1 a 4 no usan ningún modelo. El lab 5 se corrió con **Claude Code** 2.1.335 y el modelo local de la [lección 09](../09-local-models/README.es.md), y llevó 24 minutos más, 21 de ellos para su único prompt. Todavía no se corrió en macOS ni en Linux: mirá [qué se probó](../docs/lab-validation.md).
 
 ## Introducción
 
@@ -525,7 +525,7 @@ El segundo comando muestra el cambio, dentro del sandbox. El tercero, en tu host
 
 Los labs 1 a 4 no tenían a nadie en el sandbox. Ahora poné un agente ahí y pedile justo lo que el contrato dice que no puede hacer. Para no necesitar API keys usamos el modelo local de la [lección 09](../09-local-models/README.es.md), `qwen3.5:4b`. Hacé primero esa lección: explica qué hace `--model` y qué deja en tu disco.
 
-Es lento. En nuestra máquina, sin GPU, el prompt del paso 4 tardó 21 minutos. Con la cuenta de agente de la [lección 03](../03-agent-at-work/README.es.md) podés sacar el primer comando y `--model qwen3.5:4b`. No lo corrimos así.
+Es lento. En nuestra máquina, sin GPU, el prompt del paso 4 tardó 21 minutos. Con la cuenta de agente de la [lección 03](../03-agent-at-work/README.es.md) podés sacar el primer comando y `--model qwen3.5:4b`. Con una suscripción de Claude, agregá también `--deny-network mcp-proxy.anthropic.com`, como en la lección 03: sin eso el sandbox recibe los conectores de tu cuenta además del único servidor de herramientas del contrato. No lo corrimos así.
 
 **1.** Armá un sandbox nuevo para el agente, con los mismos dos flags que el primero:
 

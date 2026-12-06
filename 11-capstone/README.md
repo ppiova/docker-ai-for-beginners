@@ -4,7 +4,7 @@
 
 > ~40 minutes, and Lab 5 is optional and slow · `sbx` CLI 0.55 or later, signed in · Docker running · Lessons [04](../04-review-its-work/) and [10](../10-tools-mcp/) done, and lesson 10 cleaned up · No API key and no account
 >
-> Run for real on Windows 11 with `sbx` 0.55.0 on December 3, 2026, from Git Bash. The outputs below are from that run, trimmed where you see `...`. The reports say December 4 because they print the time in UTC. Labs 1 to 4 use no model at all. Lab 5 was run with **Claude Code** 2.1.335 on the local model of [lesson 09](../09-local-models/), and took 24 minutes more. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
+> Run for real on Windows 11 with `sbx` 0.55.0 on December 3, 2026, from Git Bash. The outputs below are from that run, trimmed where you see `...`. The reports say December 4 because they print the time in UTC. Labs 1 to 4 use no model at all. Lab 5 was run with **Claude Code** 2.1.335 on the local model of [lesson 09](../09-local-models/), and took 24 minutes more, 21 of them for its one prompt. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 
 ## Introduction
 
@@ -525,7 +525,7 @@ The second command shows the change, inside the sandbox. The third one, on your 
 
 Labs 1 to 4 had nobody in the sandbox. Now put an agent there and ask it for the one thing the contract says it cannot do. To need no API key we used the local model of [lesson 09](../09-local-models/), `qwen3.5:4b`. Do that lesson first: it says what `--model` does and what it leaves on your disk.
 
-It is slow. On our machine, with no GPU, the prompt of step 4 took 21 minutes. With the agent account of [lesson 03](../03-agent-at-work/) you can leave out the first command and `--model qwen3.5:4b`. We did not run it that way.
+It is slow. On our machine, with no GPU, the prompt of step 4 took 21 minutes. With the agent account of [lesson 03](../03-agent-at-work/) you can leave out the first command and `--model qwen3.5:4b`. With a Claude subscription, also add `--deny-network mcp-proxy.anthropic.com`, as in lesson 03: without it the sandbox gets the connectors of your account besides the one tool server of the contract. We did not run it that way.
 
 **1.** Make a new sandbox for the agent, with the same two flags as the first one:
 

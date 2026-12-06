@@ -4,7 +4,7 @@
 
 > ~30 minutos · CLI `sbx` · Una cuenta para el agente
 >
-> Corrida el 30 de noviembre de 2026 con **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced). Con **Codex** solo se corrieron el chequeo de la credencial y el Lab 3 (1 y 2 de diciembre de 2026, `sbx` 0.55.0), no la tarea. OpenCode **no** se corrió: mirá [qué está probado](../docs/lab-validation.md). No se muestran salidas de pasos que nadie corrió.
+> Corrida el 30 de noviembre de 2026 con **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced), y el 6 de diciembre de 2026 con **Codex** 0.174.0 (`sbx` 0.55.0): la tarea, la revisión y el Lab 3. OpenCode **no** se corrió: mirá [qué está probado](../docs/lab-validation.md). No se muestran salidas de pasos que nadie corrió.
 
 ## Introducción
 
@@ -69,13 +69,13 @@ Lo que funcionó es una regla en el host, que el agente no puede quitar: denegar
 
 ### Lab 1 · Credenciales para tu agente, de forma segura
 
-Elegí un agente. El curso funciona igual con cualquiera:
+Elegí un agente. La tarea la corrimos con Claude Code y con Codex. Con OpenCode todavía no se corrió:
 
 ```bash
-AGENT=codex      # o: claude, opencode
+AGENT=claude     # o: codex, opencode
 ```
 
-En PowerShell: `$AGENT = "codex"`. Seguí en la misma terminal o definila de nuevo.
+En PowerShell: `$AGENT = "claude"`. Seguí en la misma terminal o definila de nuevo.
 
 | Agente | Credencial |
 |---|---|
@@ -182,7 +182,7 @@ sbx exec helpdesk -- printenv OPENAI_API_KEY
 proxy-managed
 ```
 
-El mismo marcador está en `~/.codex/auth.json`. En nuestra corrida (Codex 0.172.0 con una API key, `sbx` 0.55.0) el log de la política mostró a Codex llegando a `chatgpt.com` y `github.com` al arrancar, antes de su primera llamada a `api.openai.com`. No investigamos qué manda ahí, y la tarea en sí no corrió: nuestra cuenta de OpenAI no tenía cuota.
+El mismo marcador está en `~/.codex/auth.json`. En nuestras corridas (Codex 0.172.0 y 0.174.0 con una API key, `sbx` 0.55.0) el log de la política mostró a Codex llegando a `chatgpt.com` al arrancar, antes de su primera llamada a `api.openai.com`, y también a `github.com` y `ab.chatgpt.com`. No investigamos qué manda ahí.
 
 Ahora pasale al agente la tarea de [`code/AGENT_TASK.md`](code/AGENT_TASK.md). Copiala y pegala en el agente. En resumen: agregar los endpoints `/health` y `/faqs`, escribir tests y **correr los tests con Docker dentro del sandbox**.
 
@@ -211,12 +211,13 @@ git diff
 
 ```bash
 docker ps          # en tu host: nada del agente
-sbx exec helpdesk docker ps -a    # dentro del sandbox: ahí están
+sbx exec helpdesk docker ps -a    # dentro del sandbox: sus contenedores, si dejó alguno
+sbx exec helpdesk docker images   # y las imágenes que construyó
 ```
 
 > **Esta es la idea central de la lección.** El agente tuvo autonomía total (sudo, Docker, instalar paquetes), y los paquetes, imágenes y contenedores quedaron fuera de tu host. Los archivos de tu workspace sí cambiaron, por eso los revisaste en el paso 4.
 >
-> En nuestra corrida Claude Code agregó los dos endpoints y cuatro tests, pasaron 8 tests (los volvimos a correr nosotros), solo cambiaron tres archivos de `sample-app/`, y `docker build` no necesitó ningún certificado extra. Tu agente puede hacerlo distinto.
+> En nuestra corrida Claude Code agregó los dos endpoints y cuatro tests, pasaron 8 tests (los volvimos a correr nosotros), solo cambiaron tres archivos de `sample-app/`, y `docker build` no necesitó ningún certificado extra. Codex hizo lo mismo en 42 segundos: los dos endpoints, cuatro tests, dos archivos cambiados, y pasaron 8 de nuevo cuando los corrimos. Corrió los tests con `docker compose run --rm`, así que `docker ps -a` no mostró nada y `docker images` mostró la imagen. Tu agente puede hacerlo distinto.
 
 <details>
 <summary>Troubleshooting: <code>docker build</code> dentro del sandbox falla con <i>self-signed certificate in certificate chain</i></summary>
@@ -274,6 +275,7 @@ Una fila `(global)` significa que el próximo sandbox arranca con tu cuenta. Bor
 
 ```bash
 sbx secret rm anthropic
+sbx secret rm openai      # si la guardaste para Codex
 ```
 
 ---

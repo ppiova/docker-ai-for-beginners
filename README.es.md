@@ -6,7 +6,7 @@
 
 **Dale autonomía a un agente de código. Después comprobá qué puede y qué no puede hacer.**
 
-[![CI](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml/badge.svg)](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml) [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE) [![sbx 0.54 o posterior](https://img.shields.io/badge/sbx-0.54%2B-1f6feb.svg)](00-setup/README.es.md) [![Qué está probado](https://img.shields.io/badge/labs-mir%C3%A1%20qu%C3%A9%20se%20corri%C3%B3-2da44e.svg)](docs/lab-validation.md)
+[![CI](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml/badge.svg)](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml) [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE) [![sbx 0.55 o posterior](https://img.shields.io/badge/sbx-0.55%2B-1f6feb.svg)](00-setup/README.es.md) [![Qué está probado](https://img.shields.io/badge/labs-mir%C3%A1%20qu%C3%A9%20se%20corri%C3%B3-2da44e.svg)](docs/lab-validation.md)
 
 [English](README.md) | **Español**
 
@@ -28,7 +28,7 @@ cd docker-ai-for-beginners
 ./02-first-sandbox/code/policy-lab.sh
 ```
 
-No necesita API key ni cuenta de ningún agente. Si nunca usaste `sbx`, elegí antes un preset de red con `sbx policy init balanced`. En Windows corrélo desde Git Bash, o usá `02-first-sandbox\code\policy-lab.ps1` en PowerShell. La [lección 02](02-first-sandbox/README.es.md) hace lo mismo, paso a paso.
+No necesita API key ni cuenta de ningún agente. Si nunca usaste `sbx`, elegí antes un preset de red con `sbx policy init balanced`. En Windows corrélo desde Git Bash, o usá `02-first-sandbox\code\policy-lab.ps1` en PowerShell (si dice que la ejecución de scripts está deshabilitada, corré `powershell -ExecutionPolicy Bypass -File .\02-first-sandbox\code\policy-lab.ps1`). La [lección 02](02-first-sandbox/README.es.md) hace lo mismo, paso a paso.
 
 ## El contrato de confianza
 
@@ -46,7 +46,7 @@ Cada lección responde las mismas cuatro preguntas y te da un comando para compr
 | 00 | [Preparación](00-setup/README.es.md) | Instalar las herramientas y correr la app de ejemplo | Docker |
 | 01 | [Los agentes actúan](01-agents-act/README.es.md) | Ver, en cinco experimentos, por qué un contenedor no alcanza | Docker |
 | | **Runtime confiable** | | |
-| 02 | [Tu primer sandbox](02-first-sandbox/README.es.md) | Mirar adentro de una microVM y controlar su red | `sbx` |
+| 02 | [Tu primer sandbox](02-first-sandbox/README.es.md) | Mirar adentro de una microVM y controlar su red | `sbx`, Docker |
 | 03 | [Un agente trabajando](03-agent-at-work/README.es.md) | Dejar que un agente trabaje con claves que no puede leer, y revisar antes de confiar | `sbx`, cuenta del agente |
 | 04 | [Revisar lo que hizo](04-review-its-work/README.es.md) | Dejar a los agentes fuera de tu repositorio con clone mode | `sbx`, cuenta del agente |
 | 05 | [Sandboxes con tu editor](05-your-editor/README.es.md) *(experimental)* | Usar Zed, VS Code + Cline o Aider con un sandbox | `sbx`, un editor, una API key |
@@ -69,7 +69,7 @@ Seguilas en orden. Todas comparten un ejemplo, el [HelpDesk Assistant](sample-ap
 
 - Usás, o querés usar, agentes de código, y te manejás con la terminal y Git.
 - No hace falta saber Docker en profundidad. Si los contenedores son nuevos para vos, hacé antes el [Get Started oficial](https://docs.docker.com/get-started/).
-- Elegís tu agente: las lecciones 03 y 04 funcionan con Claude Code, Codex u OpenCode.
+- Elegís tu agente: la lección 03 se corrió con Claude Code y con Codex, la 04 con Claude Code. OpenCode todavía no se corrió.
 
 ## Recursos
 

@@ -6,7 +6,7 @@
 
 **Give a coding agent autonomy. Then prove what it can and cannot do.**
 
-[![CI](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml/badge.svg)](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![sbx 0.54 or later](https://img.shields.io/badge/sbx-0.54%2B-1f6feb.svg)](00-setup/) [![What has been tested](https://img.shields.io/badge/labs-see%20what%20was%20run-2da44e.svg)](docs/lab-validation.md)
+[![CI](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml/badge.svg)](https://github.com/ppiova/docker-ai-for-beginners/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![sbx 0.55 or later](https://img.shields.io/badge/sbx-0.55%2B-1f6feb.svg)](00-setup/) [![What has been tested](https://img.shields.io/badge/labs-see%20what%20was%20run-2da44e.svg)](docs/lab-validation.md)
 
 **English** | [Español](README.es.md)
 
@@ -28,7 +28,7 @@ cd docker-ai-for-beginners
 ./02-first-sandbox/code/policy-lab.sh
 ```
 
-It needs no API key and no agent account. If you have never used `sbx`, choose a network preset first with `sbx policy init balanced`. On Windows run it from Git Bash, or use `02-first-sandbox\code\policy-lab.ps1` in PowerShell. [Lesson 02](02-first-sandbox/) does the same, step by step.
+It needs no API key and no agent account. If you have never used `sbx`, choose a network preset first with `sbx policy init balanced`. On Windows run it from Git Bash, or use `02-first-sandbox\code\policy-lab.ps1` in PowerShell (if it says running scripts is disabled, run `powershell -ExecutionPolicy Bypass -File .\02-first-sandbox\code\policy-lab.ps1`). [Lesson 02](02-first-sandbox/) does the same, step by step.
 
 ## The trust contract
 
@@ -46,7 +46,7 @@ Every lesson answers the same four questions, and gives you a command to check e
 | 00 | [Setup](00-setup/) | Install the tools and run the sample app | Docker |
 | 01 | [Agents Act](01-agents-act/) | See, in five experiments, why a container is not enough | Docker |
 | | **Trusted runtime** | | |
-| 02 | [Your First Sandbox](02-first-sandbox/) | Look inside a microVM and control its network | `sbx` |
+| 02 | [Your First Sandbox](02-first-sandbox/) | Look inside a microVM and control its network | `sbx`, Docker |
 | 03 | [An Agent at Work](03-agent-at-work/) | Let an agent work with keys it can't read, and review before you trust | `sbx`, an agent account |
 | 04 | [Review Its Work](04-review-its-work/) | Keep agents out of your repository with clone mode | `sbx`, an agent account |
 | 05 | [Sandboxes with Your Editor](05-your-editor/) *(experimental)* | Use Zed, VS Code + Cline or Aider with a sandbox | `sbx`, an editor, an API key |
@@ -69,7 +69,7 @@ Follow them in order. All lessons share one example, the [HelpDesk Assistant](sa
 
 - You use, or want to use, coding agents, and you are comfortable with a terminal and Git.
 - You don't need to know Docker in depth. If containers are new to you, do the [official Get Started](https://docs.docker.com/get-started/) first.
-- You can choose your agent: lessons 03 and 04 work with Claude Code, Codex or OpenCode.
+- You can choose your agent: lesson 03 was run with Claude Code and Codex, lesson 04 with Claude Code. OpenCode has not been run yet.
 
 ## Resources
 

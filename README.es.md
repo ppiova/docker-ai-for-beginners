@@ -81,6 +81,10 @@ Seguilas en orden. Todas comparten un ejemplo, el [HelpDesk Assistant](sample-ap
 
 ¿Un comando no anda? Mirá [CONTRIBUTING.md](CONTRIBUTING.md). Lo más útil en este momento son resultados de máquinas reales.
 
+## Autor
+
+Escrito por Pablo Piovano ([@ppiova](https://github.com/ppiova)), [Docker Captain](https://www.docker.com/contributors/pablo-piovano/).
+
 ## Licencia
 
 [MIT](LICENSE). Docker y el logo de Docker son marcas comerciales o marcas registradas de Docker, Inc. en Estados Unidos y/o en otros países. Este es un proyecto independiente de la comunidad. No está afiliado, patrocinado ni avalado por Docker, Inc.

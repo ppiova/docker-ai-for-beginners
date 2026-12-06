@@ -81,6 +81,10 @@ Follow them in order. All lessons share one example, the [HelpDesk Assistant](sa
 
 Found a broken command? See [CONTRIBUTING.md](CONTRIBUTING.md). Results from real machines are the most useful contribution right now.
 
+## Author
+
+Written by Pablo Piovano ([@ppiova](https://github.com/ppiova)), [Docker Captain](https://www.docker.com/contributors/pablo-piovano/).
+
 ## License
 
 [MIT](LICENSE). Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other countries. This is an independent community project. It is not affiliated with, sponsored by or endorsed by Docker, Inc.

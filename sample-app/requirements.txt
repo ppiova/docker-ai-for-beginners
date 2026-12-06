@@ -1,4 +1,4 @@
-fastapi==0.165.0
+fastapi==0.165.1
 uvicorn[standard]==0.55.0
 # FastAPI 0.165.0 asks for opentelemetry-api>=1.44.0, and 1.46.0 breaks every request
 # (get_logger() takes 1 positional argument). Remove this pin once FastAPI supports it.

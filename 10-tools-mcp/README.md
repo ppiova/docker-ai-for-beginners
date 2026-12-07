@@ -10,6 +10,8 @@
 >
 > Run for real on Windows 11 with `sbx` 0.55.0 on December 3, 2026. The outputs below are from that run, trimmed where you see `...`. Labs 1 to 5 use no model at all. Lab 6 was run with **Claude Code** 2.1.335 on the local model of [lesson 09](../09-local-models/), and took 46 minutes more. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 
+> **Only have 5 minutes?** Do [Lab 1](#lab-1--a-tool-server-and-its-token): start the tool server in a container, call it without a token to get `401`, and read its log. It needs only Docker. Stop it with `docker compose -f 10-tools-mcp/code/compose.yaml down`.
+
 ## Introduction
 
 Until now the agent worked with what is inside the sandbox: your files, a shell, and the network your policy allows. A tool is different. It is a function that runs somewhere else, with somebody's credential, and the agent asks for it by name. MCP, the Model Context Protocol, is the common way to offer tools to an agent: a ticket system, a database, a calendar.

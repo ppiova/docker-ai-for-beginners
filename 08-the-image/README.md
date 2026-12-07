@@ -10,6 +10,8 @@
 >
 > Run for real on Windows 11 with Docker Desktop 4.78 (Engine 29.5.3, Scout CLI 1.21.0) on December 2, 2026. The outputs below are from that run, trimmed where you see `...`. **Scan results change every day**: your numbers will differ, and the way to read them will not. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 
+> **Only have 5 minutes?** Do steps 1 and 2 of [Lab 2](#lab-2--stages-and-a-user): build the image this course ships and ask it who it runs as and what it carries. Then compare with the first draft's answer in [Lab 1](#lab-1--measure-the-first-draft), step 3: `root`. This part needs only Docker.
+
 ## Introduction
 
 In [lesson 03](../03-agent-at-work/) an agent built the HelpDesk image inside its sandbox. The sandbox goes away when you remove it. **The image stays**: it is what you push, and what other people run.

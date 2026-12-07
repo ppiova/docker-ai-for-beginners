@@ -10,6 +10,8 @@
 >
 > Corrida de verdad en Windows 11 con `sbx` 0.55.0 el 3 de diciembre de 2026, desde Git Bash. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Los reportes dicen 4 de diciembre porque imprimen la hora en UTC. Los labs 1 a 4 no usan ningún modelo. El lab 5 se corrió con **Claude Code** 2.1.335 y el modelo local de la [lección 09](../09-local-models/README.es.md), y llevó 24 minutos más, 21 de ellos para su único prompt. Todavía no se corrió en macOS ni en Linux: mirá [qué se probó](../docs/lab-validation.md).
 
+> **¿Tenés solo 5 minutos?** Leé los conceptos [1](#1-una-afirmación-una-comprobación-un-veredicto) y [2](#2-una-comprobación-es-un-intento-no-una-señal), y después la salida del [Lab 3](#lab-3--una-comprobación-que-no-puede-fallar), paso 2: un contrato débil prueba tres afirmaciones que son todas falsas para ese sandbox. Es la lección en una pantalla; los labs necesitan la lección 10 armada.
+
 ## Introducción
 
 Diez lecciones hicieron las mismas cuatro preguntas sobre una configuración que era nuestra. Cada respuesta vino con un comando, y lo corriste. Esta lección convierte esa tabla en un archivo que te queda: una lista de afirmaciones sobre un agente, cada una con una comprobación que puede fallar, y un script que las corre todas y te dice cuáles se sostuvieron.

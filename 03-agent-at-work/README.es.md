@@ -10,6 +10,8 @@
 >
 > Corrida el 30 de noviembre de 2026 con **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced), y el 6 de diciembre de 2026 con **Codex** 0.174.0 (`sbx` 0.55.0): la tarea, la revisión y el Lab 3. OpenCode **no** se corrió: mirá [qué está probado](../docs/lab-validation.md). No se muestran salidas de pasos que nadie corrió.
 
+> **¿Tenés solo 5 minutos?** Guardá la credencial de tu agente ([Lab 1](#lab-1--credenciales-para-tu-agente-de-forma-segura)) y hacé los pasos 1 y 2 del [Lab 2](#lab-2--dejá-que-un-agente-mejore-el-helpdesk-assistant): creá el sandbox y buscá tu clave adentro. Vas a encontrar un marcador, `proxy-managed`, no tu clave. Dale la tarea al agente cuando tengas los 30 minutos, o borrá el sandbox como en [Limpieza](#limpieza).
+
 ## Introducción
 
 Un agente de código es más útil cuando trabaja solo: instala paquetes, corre tests, arregla lo que se rompió y vuelve a intentar. Aprobar cada comando le quita sentido. Trabajar sin aprobaciones suele llamarse *YOLO mode*; este curso lo llama **modo autónomo**.

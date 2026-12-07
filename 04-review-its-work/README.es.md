@@ -12,6 +12,15 @@
 >
 > Las salidas de los labs son de una corrida posterior en `sbx` 0.55.0 (2 de diciembre de 2026) con el agente `shell`: el commit lo hicimos a mano dentro del sandbox en vez de pedírselo a un agente, así que el diff que ves es nuestro. Las salidas están recortadas donde ves `...` y las rutas, acortadas.
 
+> **¿Tenés solo 5 minutos?** No hace falta una cuenta de agente. Desde la raíz del repositorio, creá un sandbox en clone mode con el agente `shell` e intentá escribir en tu repositorio desde adentro:
+>
+> ```bash
+> sbx create --clone --name helpdesk-search shell .
+> sbx exec helpdesk-search -- sh -c "touch /run/sandbox/source/x"
+> ```
+>
+> El segundo comando falla con `Read-only file system`: el agente trabaja en su propio clon, y su trabajo te llega solo cuando corrés `git fetch` ([Lab 1](#lab-1--dos-agentes-un-repo-clone-mode)). Después borralo con `sbx stop helpdesk-search` y `sbx rm helpdesk-search`.
+
 ## Introducción
 
 El experimento 5 de la [lección 01](../01-agents-act/README.es.md) mostró código escrito en un contenedor que corrió en tu máquina. Una microVM no cambia eso: si compartís tu working tree con escritura, lo que el agente deje ahí te está esperando.

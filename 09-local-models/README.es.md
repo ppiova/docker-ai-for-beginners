@@ -10,6 +10,8 @@
 >
 > **La selección de modelo en `sbx` es experimental**: los flags y las salidas pueden cambiar. Corrida de verdad en Windows 11 con `sbx` 0.55.0 y **Claude Code** el 2 de diciembre de 2026, en una máquina con 8 hilos de CPU, 32 GB de memoria y **sin GPU**. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Tus tiempos van a ser otros. Con Codex se corrió un solo prompt. Todavía no se corrió en macOS ni en Linux: mirá [qué está probado](../docs/lab-validation.md).
 
+> **¿Tenés solo 5 minutos?** Los labs bajan un modelo y lo esperan. Leé el [concepto 3](#3-un-agente-manda-mucho-más-que-tu-prompt): un prompt de seis palabras le llegó al modelo como 17.600 tokens, y en una laptop sin GPU una respuesta de una palabra tardó 1 min 41 s. Después leé el [Lab 4](#lab-4--probá-a-dónde-fue-el-prompt), que prueba a dónde fue el prompt.
+
 ## Introducción
 
 En todas las lecciones hasta acá el modelo vivía en otro lado. Tu prompt viajaba a un proveedor, y también cada archivo que el agente decidía leer. La [lección 03](../03-agent-at-work/README.es.md) mantuvo la key lejos del agente. No mantuvo tu código en tu máquina.

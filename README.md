@@ -30,6 +30,8 @@ cd docker-ai-for-beginners
 
 It needs no API key and no agent account. If you have never used `sbx`, choose a network preset first with `sbx policy init balanced`. On Windows run it from Git Bash, or use `02-first-sandbox\code\policy-lab.ps1` in PowerShell (if it says running scripts is disabled, run `powershell -ExecutionPolicy Bypass -File .\02-first-sandbox\code\policy-lab.ps1`). [Lesson 02](02-first-sandbox/) does the same, step by step.
 
+Every lesson also starts with a five-minute path, for when you have only a few minutes.
+
 ## How it works
 
 The agent runs in its own microVM. It shares one folder with you, and everything it sends goes through a proxy on your machine that applies your rules:

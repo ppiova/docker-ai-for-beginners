@@ -10,6 +10,8 @@
 
 > **$250 in free Cloud Sandboxes credit.** New signups until **January 31, 2027** get $250 of compute credit, one per account. **A credit card is required at signup and is charged for usage beyond the credit.** That's roughly **1,700+ hours** of the default sandbox size. Grab it at **[docker.com/c/sbx-promo](https://www.docker.com/c/sbx-promo/)** before you start this lesson.
 
+> **Only have 5 minutes?** The labs need the paid account. Read [Local vs cloud at a glance](#1-local-vs-cloud-at-a-glance) and [Local or cloud?](#local-or-cloud) to decide whether you need it.
+
 ## Introduction
 
 Local sandboxes (lessons [02](../02-first-sandbox/) to [05](../05-your-editor/)) are free and great. But sometimes your laptop isn't the right place for an agent:

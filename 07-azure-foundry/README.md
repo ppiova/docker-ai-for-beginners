@@ -10,6 +10,8 @@
 >
 > Run on November 30, 2026 against a real Foundry resource with keys disabled (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). Lab 4 ran non-interactively. Token renewal and the challenges have **not** been run: see [what has been tested](../docs/lab-validation.md).
 
+> **Only have 5 minutes?** The labs need a paid Azure subscription. Read concepts [1](#1-the-token-stays-on-your-host) and [2](#2-the-trap-az-login-inside-the-sandbox): where the token lives, and the one command inside the sandbox that would undo it.
+
 ## Introduction
 
 In [lesson 03](../03-agent-at-work/) the agent could not read your token, but the login behind it was *you*: your name, your email and the connectors of your account came along.

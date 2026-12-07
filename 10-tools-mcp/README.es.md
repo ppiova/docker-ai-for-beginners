@@ -10,6 +10,8 @@
 >
 > Corrida de verdad en Windows 11 con `sbx` 0.55.0 el 3 de diciembre de 2026. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Los labs 1 a 5 no usan ningún modelo. El lab 6 se corrió con **Claude Code** 2.1.335 y el modelo local de la [lección 09](../09-local-models/README.es.md), y llevó 46 minutos más. Todavía no se corrió en macOS ni en Linux: mirá [qué se probó](../docs/lab-validation.md).
 
+> **¿Tenés solo 5 minutos?** Hacé el [Lab 1](#lab-1--un-servidor-de-herramientas-y-su-token): levantá el servidor de herramientas en un contenedor, llamalo sin token para recibir `401` y leé su log. Solo necesita Docker. Frenalo con `docker compose -f 10-tools-mcp/code/compose.yaml down`.
+
 ## Introducción
 
 Hasta acá el agente trabajó con lo que hay dentro del sandbox: tus archivos, una shell y la red que tu política permite. Una herramienta es otra cosa. Es una función que corre en otro lado, con la credencial de alguien, y el agente la pide por su nombre. MCP, el Model Context Protocol, es la forma común de ofrecerle herramientas a un agente: un sistema de tickets, una base de datos, un calendario.

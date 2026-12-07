@@ -12,6 +12,15 @@
 >
 > The outputs in the labs are from a later run on `sbx` 0.55.0 (December 2, 2026) with the `shell` agent: we made the commit by hand inside the sandbox instead of asking an agent, so the diff you see is ours. Output is trimmed where you see `...` and paths are shortened.
 
+> **Only have 5 minutes?** No agent account needed. From the repository root, create a clone-mode sandbox with the `shell` agent and try to write to your repository from inside it:
+>
+> ```bash
+> sbx create --clone --name helpdesk-search shell .
+> sbx exec helpdesk-search -- sh -c "touch /run/sandbox/source/x"
+> ```
+>
+> The second command fails with `Read-only file system`: the agent works on its own clone, and its work reaches you only when you run `git fetch` ([Lab 1](#lab-1--two-agents-one-repo-clone-mode)). Then remove it with `sbx stop helpdesk-search` and `sbx rm helpdesk-search`.
+
 ## Introduction
 
 Experiment 5 of [lesson 01](../01-agents-act/) showed code written in a container running on your machine. A microVM does not change that: if you share your working tree with write access, whatever the agent leaves there is waiting for you.

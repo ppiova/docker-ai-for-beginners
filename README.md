@@ -93,6 +93,8 @@ Follow them in order. All lessons share one example, the [HelpDesk Assistant](sa
 
 ## Contributing
 
+Stuck on a lab, or have a question? Ask in [Discussions](https://github.com/ppiova/docker-ai-for-beginners/discussions), in English or Spanish.
+
 Found a broken command? See [CONTRIBUTING.md](CONTRIBUTING.md). Results from real machines are the most useful contribution right now.
 
 ## Author

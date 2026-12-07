@@ -93,6 +93,8 @@ Seguilas en orden. Todas comparten un ejemplo, el [HelpDesk Assistant](sample-ap
 
 ## Contribuir
 
+¿Te trabaste en un lab o tenés una pregunta? Preguntá en [Discussions](https://github.com/ppiova/docker-ai-for-beginners/discussions), en español o en inglés.
+
 ¿Un comando no anda? Mirá [CONTRIBUTING.md](CONTRIBUTING.md). Lo más útil en este momento son resultados de máquinas reales.
 
 ## Autor

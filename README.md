@@ -106,7 +106,7 @@ Found a broken command? See [CONTRIBUTING.md](CONTRIBUTING.md). Results from rea
 
 ## Author
 
-Written by Pablo Piovano, [Docker Captain](https://www.docker.com/contributors/pablo-piovano/). Pablo has worked with Microsoft's Cloud Advocates on beginner AI curricula. Connect on [LinkedIn](https://www.linkedin.com/in/ppiova/) or follow [@ppiova](https://github.com/ppiova) on GitHub.
+Written by Pablo Piovano, [Docker Captain](https://www.docker.com/contributors/pablo-piovano/) and [Microsoft MVP](https://mvp.microsoft.com/en-US/mvp/profile/33e06bb6-ccb0-ec11-983f-000d3a1017e3). Connect on [LinkedIn](https://www.linkedin.com/in/ppiova/) or follow [@ppiova](https://github.com/ppiova) on GitHub.
 
 ## License
 

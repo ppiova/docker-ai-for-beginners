@@ -5,7 +5,7 @@ Thanks for helping make **Docker AI for Beginners** better!
 ## Ways to help
 
 - **Report a broken command.** Docker's AI tools ship fast and flags change. Open an issue with the lesson number, the command, your OS, and the output of `sbx version` / `docker version`.
-- **Tell us what worked (and what didn't).** Real-world feedback on Sandboxes, agents and editors is gold.
+- **Tell us what worked (and what didn't).** Real-world feedback on Sandboxes, agents and editors is gold. Share it in [Discussions](https://github.com/ppiova/docker-ai-for-beginners/discussions), where questions go too.
 - **Fix typos and improve explanations.** Small PRs are welcome.
 - **Translate.** Each lesson has `README.md` (English) and `README.es.md` (Spanish). New languages go next to them as `README.<lang>.md`.
 - **Propose a lesson.** Open an issue first so we can agree on scope.

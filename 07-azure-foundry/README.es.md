@@ -10,6 +10,8 @@
 >
 > Corrida el 30 de noviembre de 2026 contra un recurso real de Foundry con las claves desactivadas (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). El Lab 4 corrió en modo no interactivo. La renovación del token y los desafíos **no** se corrieron: mirá [qué está probado](../docs/lab-validation.md).
 
+> **¿Tenés solo 5 minutos?** Los labs necesitan una suscripción paga de Azure. Leé los conceptos [1](#1-el-token-queda-en-tu-host) y [2](#2-la-trampa-az-login-dentro-del-sandbox): dónde vive el token, y el único comando dentro del sandbox que lo desharía.
+
 ## Introducción
 
 En la [lección 03](../03-agent-at-work/README.es.md) el agente no podía leer tu token, pero el login detrás eras *vos*: con él vinieron tu nombre, tu email y los conectores de tu cuenta.

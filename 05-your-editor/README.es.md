@@ -8,6 +8,8 @@
 
 > ~40 minutos · *Experimental* · CLI `sbx` + tu editor · Zed Agent, Cline, Aider
 
+> **¿Tenés solo 5 minutos?** Hacé los pasos 2 a 4 del [Lab 0](#lab-0--prepará-un-sandbox-accesible-por-ssh): `sbx setup ssh`, un sandbox `shell` y `ssh helpdesk-ide.sbx`. Todos los editores de esta lección se conectan así. El paso 1 es para Cline: cuando llegues, hacelo y creá el sandbox de nuevo.
+
 ## Introducción
 
 En la [lección 03](../03-agent-at-work/README.es.md) corriste agentes en la terminal. Pero mucha gente vive en su editor, o tiene un agente favorito que no está en la lista de agentes integrados. La buena noticia: **no tenés que elegir entre tus herramientas y un sandbox.**

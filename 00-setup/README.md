@@ -8,6 +8,8 @@
 
 Welcome! This lesson gets your machine ready and explains how the course works. It takes about 15 minutes.
 
+> **Only have 5 minutes?** If Docker and `sbx` are already installed, run the three commands of [section 4](#4-check-everything-works), then the [five-minute script](../README.md#see-it-in-five-minutes) of the README. You are ready for lesson 01.
+
 ## How this course works
 
 <p align="center">

@@ -10,6 +10,8 @@
 
 > **USD 250 de crédito gratis en Cloud Sandboxes.** Las altas nuevas hasta el **31 de enero de 2027** reciben USD 250 de crédito de cómputo, uno por cuenta. **Piden tarjeta de crédito al registrarte y cobran lo que exceda el crédito.** Son aproximadamente **más de 1.700 horas** del tamaño de sandbox por defecto. Pedilo en **[docker.com/c/sbx-promo](https://www.docker.com/c/sbx-promo/)** antes de arrancar esta lección.
 
+> **¿Tenés solo 5 minutos?** Los labs necesitan la cuenta paga. Leé [Local vs nube de un vistazo](#1-local-vs-nube-de-un-vistazo) y [¿Local o nube?](#local-o-nube) para decidir si la necesitás.
+
 ## Introducción
 
 Los sandboxes locales (lecciones [02](../02-first-sandbox/README.es.md) a [05](../05-your-editor/README.es.md)) son gratis y buenísimos. Pero a veces tu laptop no es el mejor lugar para un agente:

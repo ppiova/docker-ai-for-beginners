@@ -10,6 +10,8 @@
 >
 > Run on November 30, 2026 with **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced), and on December 6, 2026 with **Codex** 0.174.0 (`sbx` 0.55.0): the task, the review and Lab 3. OpenCode has **not** been run: see [what has been tested](../docs/lab-validation.md). No outputs are shown for steps nobody has run.
 
+> **Only have 5 minutes?** Store your agent's credential ([Lab 1](#lab-1--give-your-agent-credentials-the-safe-way)), then do steps 1 and 2 of [Lab 2](#lab-2--let-an-agent-improve-the-helpdesk-assistant): create the sandbox and look for your key inside it. You will find a marker, `proxy-managed`, not your key. Give the agent its task when you have the full 30 minutes, or remove the sandbox as in [Clean up](#clean-up).
+
 ## Introduction
 
 A coding agent is most useful when it works on its own: it installs packages, runs tests, fixes what broke and tries again. Approving every command defeats the purpose. Running without approvals is often called *YOLO mode*; this course calls it **autonomous mode**.

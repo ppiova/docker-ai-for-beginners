@@ -8,6 +8,8 @@
 
 > ~20 minutos · Solo Docker · Sin API key, sin `sbx`, sin agente
 
+> **¿Tenés solo 5 minutos?** Hacé el [Experimento 5](#experimento-5--un-cambio-que-git-no-te-muestra). Solo necesita Docker y Git, lleva unos dos minutos, y muestra por qué existe este curso: un contenedor cambia tu repositorio, `git diff` no muestra nada, y tu próximo commit corre su código en tu máquina.
+
 ## Introducción
 
 Una carga de trabajo corre el código que le diste. Un agente de código **decide** qué ejecutar, qué leer y qué cambiar. Así lo dijo Docker al presentar su nueva dirección: ["agents aren't workloads. Agents are actors."](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/) (los agentes no son cargas de trabajo: actúan).

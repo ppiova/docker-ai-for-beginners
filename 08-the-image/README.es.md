@@ -10,6 +10,8 @@
 >
 > Corrida de verdad en Windows 11 con Docker Desktop 4.78 (Engine 29.5.3, CLI de Scout 1.21.0) el 2 de diciembre de 2026. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. **Los resultados de un escaneo cambian todos los días**: tus números van a ser otros, y la forma de leerlos no. Todavía no se corrió en macOS ni en Linux: mirá [qué está probado](../docs/lab-validation.md).
 
+> **¿Tenés solo 5 minutos?** Hacé los pasos 1 y 2 del [Lab 2](#lab-2--etapas-y-un-usuario): construí la imagen que trae el curso y preguntale con qué usuario corre y qué lleva. Después compará con la respuesta del primer borrador en el [Lab 1](#lab-1--medí-el-primer-borrador), paso 3: `root`. Esta parte solo necesita Docker.
+
 ## Introducción
 
 En la [lección 03](../03-agent-at-work/README.es.md) un agente construyó la imagen de HelpDesk dentro de su sandbox. El sandbox desaparece cuando lo borrás. **La imagen queda**: es lo que subís, y lo que otra gente corre.

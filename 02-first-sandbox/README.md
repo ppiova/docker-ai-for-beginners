@@ -10,6 +10,8 @@
 >
 > Run for real on Windows 11 with `sbx` 0.54.1 (November 30, 2026) and again with 0.55.0 (December 2, 2026). The outputs below are from the second run, trimmed where you see `...` and with paths shortened. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 
+> **Only have 5 minutes?** From the repository root, run `./02-first-sandbox/code/policy-lab.sh` (in PowerShell, `02-first-sandbox\code\policy-lab.ps1`). It does Lab 1 in one go, with no AI inside: the sandbox's own Docker, a blocked site, a rule that allows it, a deny that wins, what Balanced allows, and the network log. Then it removes the sandbox. It needs `sbx` and Docker running; if you have never used `sbx`, run `sbx policy init balanced` first.
+
 ## Introduction
 
 In [lesson 01](../01-agents-act/) you saw what a plain container shares with your machine. **Docker Sandboxes** give each agent its own **microVM**, with its own kernel, filesystem, Docker daemon and network, and send every outbound connection through a policy proxy on your host.

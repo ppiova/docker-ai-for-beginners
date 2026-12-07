@@ -8,6 +8,8 @@
 
 > ~20 minutes · Docker only · No API key, no `sbx`, no agent
 
+> **Only have 5 minutes?** Do [Experiment 5](#experiment-5--a-change-that-git-does-not-show-you). It needs only Docker and Git, takes about two minutes, and shows why this course exists: a container changes your repository, `git diff` shows nothing, and your next commit runs its code on your machine.
+
 ## Introduction
 
 A workload runs the code you gave it. A coding agent **decides** what to run, what to read and what to change. As Docker put it when presenting its new direction: ["agents aren't workloads. Agents are actors."](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/)

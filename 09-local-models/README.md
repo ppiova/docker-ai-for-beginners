@@ -10,6 +10,8 @@
 >
 > **Model selection in `sbx` is experimental**: the flags and the outputs can change. Run for real on Windows 11 with `sbx` 0.55.0 and **Claude Code** on December 2, 2026, on a machine with 8 CPU threads, 32 GB of memory and **no GPU**. The outputs below are from that run, trimmed where you see `...`. Your times will differ. With Codex only one prompt was run. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 
+> **Only have 5 minutes?** The labs download a model and wait for it. Read [concept 3](#3-an-agent-sends-far-more-than-your-prompt): a prompt of six words reached the model as 17,600 tokens, and on a laptop with no GPU a one-word answer took 1 min 41 s. Then read [Lab 4](#lab-4--prove-where-the-prompt-went), which proves where the prompt went.
+
 ## Introduction
 
 In every lesson so far the model lived somewhere else. Your prompt travelled to a provider, and so did every file the agent decided to read. [Lesson 03](../03-agent-at-work/) kept the key away from the agent. It did not keep your code on your machine.

@@ -106,7 +106,7 @@ Los tres pilares, un runtime confiable, un ecosistema confiable y una supply cha
 
 ## Autor
 
-Escrito por Pablo Piovano, [Docker Captain](https://www.docker.com/contributors/pablo-piovano/). Pablo trabajó con los Cloud Advocates de Microsoft en cursos de IA para principiantes. Conectá en [LinkedIn](https://www.linkedin.com/in/ppiova/) o seguí a [@ppiova](https://github.com/ppiova) en GitHub.
+Escrito por Pablo Piovano, [Docker Captain](https://www.docker.com/contributors/pablo-piovano/) y [Microsoft MVP](https://mvp.microsoft.com/en-US/mvp/profile/33e06bb6-ccb0-ec11-983f-000d3a1017e3). Conectá en [LinkedIn](https://www.linkedin.com/in/ppiova/) o seguí a [@ppiova](https://github.com/ppiova) en GitHub.
 
 ## Licencia
 

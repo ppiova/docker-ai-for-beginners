@@ -1,15 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Docker AI for Beginners. Give a coding agent autonomy, then prove what it can and cannot do." font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="1280" height="320" fill="#123a33"/>
-  <text x="64" y="138" font-size="58" font-weight="700" fill="#f4f1e6">Docker AI for Beginners</text>
-  <text x="66" y="194" font-size="28" fill="#d7ece4">Give a coding agent autonomy.</text>
-  <text x="66" y="232" font-size="28" fill="#f7dfae">Then prove what it can and cannot do.</text>
-  <path d="M788 72v176" stroke="#2f6a5c" stroke-width="2"/>
-  <rect x="838" y="96" width="20" height="20" rx="4" fill="none" stroke="#9fd3bf" stroke-width="2.5"/><path d="M843 106l4 4 7-8" fill="none" stroke="#9fd3bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="874" y="113" font-size="24" fill="#d7ece4">What am I trusting?</text>
-  <rect x="838" y="140" width="20" height="20" rx="4" fill="none" stroke="#9fd3bf" stroke-width="2.5"/><path d="M843 150l4 4 7-8" fill="none" stroke="#9fd3bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="874" y="157" font-size="24" fill="#d7ece4">What can the agent see?</text>
-  <rect x="838" y="184" width="20" height="20" rx="4" fill="none" stroke="#9fd3bf" stroke-width="2.5"/><path d="M843 194l4 4 7-8" fill="none" stroke="#9fd3bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="874" y="201" font-size="24" fill="#d7ece4">Where can it connect?</text>
-  <rect x="838" y="228" width="20" height="20" rx="4" fill="none" stroke="#f2b84b" stroke-width="2.5"/><path d="M848 233v6M848 242.5v.6" stroke="#f2b84b" stroke-width="2.5" stroke-linecap="round"/>
-  <text x="874" y="245" font-size="24" fill="#f7dfae">What does this not protect?</text>
+  <!-- Docker symbol: the official docker-mark-ether.svg from docker.com/company/newsroom/media-resources,
+       path and color unchanged, scaled uniformly, on Docker's Canvas color. The tile is exactly the
+       required clear space (0.5x the symbol width on every side): keep everything else outside it. -->
+  <rect x="56" y="70.24" width="224" height="179.52" rx="18" fill="#F5F2EE"/>
+  <path transform="translate(112 126.24) scale(0.089475)" d="m1077.76 0c-75.81 0-137.27 61.46-137.27 137.27-.01-75.81-61.47-137.27-137.28-137.27h-173.98v110.51c0 84.77 68.72 153.49 153.49 153.49h86.97v82.26h-84.37c-131.59 0-238.28-106.66-238.28-238.25v-108.01h-323.58c-123.42 0-223.46 100.03-223.46 223.43v307.8c0 123.4 100.04 223.43 223.46 223.43h561.87c123.42 0 223.46-100.03 223.46-223.43v-267.23h89.46c84.77 0 153.49-68.72 153.49-153.49v-110.51z" fill="#101010"/>
+  <text x="316" y="140" font-size="44" font-weight="700" fill="#f4f1e6">Docker AI for Beginners</text>
+  <text x="317" y="188" font-size="24" fill="#d7ece4">Give a coding agent autonomy.</text>
+  <text x="317" y="222" font-size="24" fill="#f7dfae">Then prove what it can and cannot do.</text>
+  <path d="M856 72v176" stroke="#2f6a5c" stroke-width="2"/>
+  <rect x="888" y="96" width="20" height="20" rx="4" fill="none" stroke="#9fd3bf" stroke-width="2.5"/><path d="M893 106l4 4 7-8" fill="none" stroke="#9fd3bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="922" y="113" font-size="21" fill="#d7ece4">What am I trusting?</text>
+  <rect x="888" y="140" width="20" height="20" rx="4" fill="none" stroke="#9fd3bf" stroke-width="2.5"/><path d="M893 150l4 4 7-8" fill="none" stroke="#9fd3bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="922" y="157" font-size="21" fill="#d7ece4">What can the agent see?</text>
+  <rect x="888" y="184" width="20" height="20" rx="4" fill="none" stroke="#9fd3bf" stroke-width="2.5"/><path d="M893 194l4 4 7-8" fill="none" stroke="#9fd3bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="922" y="201" font-size="21" fill="#d7ece4">Where can it connect?</text>
+  <rect x="888" y="228" width="20" height="20" rx="4" fill="none" stroke="#f2b84b" stroke-width="2.5"/><path d="M898 233v6M898 242.5v.6" stroke="#f2b84b" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="922" y="245" font-size="21" fill="#f7dfae">What does this not protect?</text>
 </svg>

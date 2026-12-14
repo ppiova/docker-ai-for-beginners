@@ -110,4 +110,4 @@ Written by Pablo Piovano, [Docker Captain](https://www.docker.com/contributors/p
 
 ## License
 
-[MIT](LICENSE). Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other countries. This is an independent community project. It is not affiliated with, sponsored by or endorsed by Docker, Inc.
+[MIT](LICENSE). Docker and the Docker logo are trademarks or registered trademarks of Docker, Inc. in the United States and/or other countries, and the logo in the banner is used with Docker's permission. This is an independent community project. It is not affiliated with, sponsored by or endorsed by Docker, Inc.

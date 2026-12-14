@@ -110,4 +110,4 @@ Escrito por Pablo Piovano, [Docker Captain](https://www.docker.com/contributors/
 
 ## Licencia
 
-[MIT](LICENSE). Docker y el logo de Docker son marcas comerciales o marcas registradas de Docker, Inc. en Estados Unidos y/o en otros países. Este es un proyecto independiente de la comunidad. No está afiliado, patrocinado ni avalado por Docker, Inc.
+[MIT](LICENSE). Docker y el logo de Docker son marcas comerciales o marcas registradas de Docker, Inc. en Estados Unidos y/o en otros países, y el logo del banner se usa con permiso de Docker. Este es un proyecto independiente de la comunidad. No está afiliado, patrocinado ni avalado por Docker, Inc.

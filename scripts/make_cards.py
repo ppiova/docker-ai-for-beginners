@@ -228,15 +228,40 @@ SANS = "Segoe UI, Helvetica, Arial, sans-serif"
 COLOR = {"cmd": "#e6edf3", "out": "#9fb0c0", "bad": "#ff8a80", "good": "#7ee0a1", "note": "#6e8fb5"}
 
 
+# The labs run on Windows 11, so the cards wear a Windows Terminal title bar: one tab
+# with the card title, the new-tab and dropdown buttons, and the caption buttons on the
+# right. An SVG cannot measure text, so the tab width comes from an average character
+# width: 0.48 em, the widest any title below measures in Segoe UI or Arial.
+TAB_FS, TAB_CHAR_W = 13, 6.2
+CHROME = 'fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"'
+
+
+def window_bar(title):
+    x0, top, r = 8, 7, 8
+    x1 = round(x0 + 34 + len(title) * TAB_CHAR_W + 36)
+    cy = (top + BAR) / 2
+    tx = x1 - 16  # the tab's close button
+    return [
+        f'  <path d="M{x0} {BAR} V{top + r} a{r} {r} 0 0 1 {r} -{r} H{x1 - r} a{r} {r} 0 0 1 {r} {r} V{BAR} Z" fill="#0d1117"/>',
+        f'  <g {CHROME} stroke="#c8d2dc"><rect x="19" y="{cy - 6:g}" width="14" height="12" rx="2"/>'
+        f'<path d="M22 {cy - 2.5:g} l2.5 2.5 l-2.5 2.5 M26.5 {cy + 2.5:g} h4"/></g>',
+        f'  <text x="42" y="{cy + 4.5:g}" font-family="{SANS}" font-size="{TAB_FS}" fill="#e6edf3">{escape(title)}</text>',
+        f'  <path d="M{tx - 4} {cy - 4:g} l8 8 M{tx + 4} {cy - 4:g} l-8 8" {CHROME} stroke="#96a0ac"/>',
+        f'  <path d="M{x1 + 20} {cy - 5:g} v10 M{x1 + 15} {cy:g} h10" {CHROME} stroke="#aab4be"/>',
+        f'  <path d="M{x1 + 46} {cy - 2:g} l4 4 l4 -4" {CHROME} stroke="#aab4be"/>',
+        f'  <g {CHROME} stroke="#dce1e6"><path d="M{W - 120} 20 h10"/>'
+        f'<rect x="{W - 74}" y="15" width="10" height="10" rx="1"/>'
+        f'<path d="M{W - 28} 15 l10 10 M{W - 18} 15 l-10 10"/></g>',
+    ]
+
+
 def draw(lines, title, caption, lang):
     height = BAR + PAD + sum(LH // 2 if k == "gap" else LH for k, _ in lines) + PAD + 34
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" role="img" aria-label="{escape(title)}">',
          f'  <rect width="{W}" height="{height}" rx="12" fill="#0d1117"/>',
          f'  <rect width="{W}" height="{BAR}" rx="12" fill="#161b22"/>',
          f'  <rect y="{BAR - 12}" width="{W}" height="12" fill="#161b22"/>']
-    for i, c in enumerate(("#ff5f57", "#febc2e", "#28c840")):
-        o.append(f'  <circle cx="{24 + i * 20}" cy="{BAR // 2}" r="6" fill="{c}"/>')
-    o.append(f'  <text x="{W // 2}" y="{BAR // 2 + 5}" text-anchor="middle" font-family="{SANS}" font-size="14" fill="#9fb0c0">{escape(title)}</text>')
+    o += window_bar(title)
     y = BAR + PAD + FS
     for kind, text in lines:
         if kind == "gap":

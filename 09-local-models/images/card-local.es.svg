@@ -2,10 +2,13 @@
   <rect width="1040" height="563" rx="12" fill="#0d1117"/>
   <rect width="1040" height="44" rx="12" fill="#161b22"/>
   <rect y="32" width="1040" height="12" fill="#161b22"/>
-  <circle cx="24" cy="22" r="6" fill="#ff5f57"/>
-  <circle cx="44" cy="22" r="6" fill="#febc2e"/>
-  <circle cx="64" cy="22" r="6" fill="#28c840"/>
-  <text x="520" y="27" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9fb0c0">Lección 09 · un modelo local trabaja con su proveedor bloqueado</text>
+  <path d="M8 44 V15 a8 8 0 0 1 8 -8 H461 a8 8 0 0 1 8 8 V44 Z" fill="#0d1117"/>
+  <g fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="#c8d2dc"><rect x="19" y="19.5" width="14" height="12" rx="2"/><path d="M22 23 l2.5 2.5 l-2.5 2.5 M26.5 28 h4"/></g>
+  <text x="42" y="30" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#e6edf3">Lección 09 · un modelo local trabaja con su proveedor bloqueado</text>
+  <path d="M449 21.5 l8 8 M457 21.5 l-8 8" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="#96a0ac"/>
+  <path d="M489 20.5 v10 M484 25.5 h10" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="#aab4be"/>
+  <path d="M515 23.5 l4 4 l4 -4" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="#aab4be"/>
+  <g fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="#dce1e6"><path d="M920 20 h10"/><rect x="966" y="15" width="10" height="10" rx="1"/><path d="M1012 15 l10 10 M1022 15 l-10 10"/></g>
   <text x="28" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
   <text x="48" y="88" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">sbx exec helpdesk-local -- printenv ANTHROPIC_BASE_URL ANTHROPIC_MODEL ANTHROPIC_API_KEY</text>
   <text x="28" y="114" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve">http://host.docker.internal:17434</text>

@@ -334,6 +334,13 @@ def picto(n, ox, oy):
         return out
     if n == 11:
         return clipboard(ox + 95, oy + 35)
+    if n == 12:
+        out = laptop(ox + 110, oy + 175, 1.2)
+        out += chip(ox + 110, oy + 120, 0.75)
+        out += terminal(ox + 210, oy + 70, 120, 100)
+        out += path(f"M{ox+170} {oy+120}h36", MINT, 3, dash="6 7")
+        out += check(ox + 240, oy + 125, 1.0)
+        return out
     return ""
 
 
@@ -405,6 +412,15 @@ LESSONS = [
      {"en": "Write what you believe about an agent as claims with checks, prove them, and break them on purpose", "es": "Escribir lo que creés sobre un agente como afirmaciones con comprobaciones, probarlas y romperlas a propósito"}),
 ]
 
+# Extra lessons come after the capstone: they get a cover, and stay off the course map.
+EXTRAS = [
+    ("12-app-local-model", "ecosystem", "free",
+     {"en": "Your app on a local model", "es": "Tu app con un modelo local"},
+     {"en": "Your App on a Local Model", "es": "Tu app con un modelo local"},
+     {"en": "Give the sample app a model on your machine with Compose, and check who else can call it", "es": "Darle a la app de ejemplo un modelo en tu máquina con Compose, y comprobar quién más lo puede llamar"}),
+]
+ALL_LESSONS = LESSONS + EXTRAS
+
 WORD = {
     "lesson": {"en": "LESSON", "es": "LECCIÓN"},
     "you_will": {"en": "You will:", "es": "Vas a:"},
@@ -419,7 +435,7 @@ def chip_label(x, y, label, color, size=17):
 
 
 def cover(i, lang):
-    folder, pillar, needs, _short, title, will = LESSONS[i]
+    folder, pillar, needs, _short, title, will = ALL_LESSONS[i]
     W, H = 1280, 400
     body = rect(0, 0, 8, H, PILLARS[pillar][1], rx=0)
     size = 46
@@ -575,7 +591,7 @@ def main():
     for lang, suffix in (("en", ""), ("es", ".es")):
         write(f"images/how-it-works{suffix}.svg", how_it_works(lang))
         write(f"images/course-map{suffix}.svg", course_map(lang))
-        for i, lesson in enumerate(LESSONS):
+        for i, lesson in enumerate(ALL_LESSONS):
             write(f"{lesson[0]}/images/cover{suffix}.svg", cover(i, lang))
     write("images/social-preview.svg", social())
 

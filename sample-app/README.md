@@ -7,6 +7,7 @@ The running example for **Docker AI for Beginners**. One small app that grows wi
 | 00 | You run it and its tests |
 | 02 | It is the workspace of your first sandbox |
 | 03–07 | Coding agents improve it from inside sandboxes |
+| 12 | A service next to it answers its FAQs with a model on your machine |
 
 Today it's deliberately simple: a FastAPI service that answers questions with keyword matching over [`data/faqs.json`](data/faqs.json).
 

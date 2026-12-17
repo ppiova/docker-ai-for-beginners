@@ -83,6 +83,12 @@ Follow them in order; 06 and 07 are optional. The whole course takes about 7 hou
 | 10 | [Tools with MCP](10-tools-mcp/) | Give an agent a tool without giving it the token, and choose which tools a sandbox gets | Ecosystem | 45 min | `sbx`, Docker, no API key |
 | 11 | [Capstone: Your Trust Contract](11-capstone/) | Write what you believe about an agent as claims with checks, prove them, and break them on purpose | All three | 40 min | `sbx`, Docker, no API key |
 
+**Extra, after the capstone.** The lessons above are about the agent; this one is about your app.
+
+| # | Lesson | You will | Pillar | Time | Needs |
+|---|---|---|---|---|---|
+| 12 | [Your App on a Local Model](12-app-local-model/) | Give the sample app a model on your machine with Compose, and check who else can call it | Ecosystem | 45 min | Docker Desktop with Model Runner, 5 GB of disk, no API key |
+
 The three pillars, a trusted runtime, a trusted ecosystem and a trusted supply chain, come from [Docker's own description](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/) of trust for agents. What may come later is in the [roadmap](ROADMAP.md).
 
 ## Is this for you?

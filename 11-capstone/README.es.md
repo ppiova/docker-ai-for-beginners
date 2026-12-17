@@ -718,4 +718,4 @@ No lo sabés. El reporte habla de un sandbox, un día y una versión de <code>sb
 
 ## Próxima lección
 
-Esta es la última lección. El [roadmap](../ROADMAP.md) dice qué puede venir después. Si escribiste un contrato para tu propio agente, [abrí un issue](https://github.com/ppiova/docker-ai-for-beginners/issues) y contanos qué afirmación te sorprendió.
+Esta es la última lección sobre el agente. Una extra, [12 · Tu app con un modelo local](../12-app-local-model/README.es.md), le da un modelo local a la app de ejemplo. El [roadmap](../ROADMAP.md) dice qué puede venir después. Si escribiste un contrato para tu propio agente, [abrí un issue](https://github.com/ppiova/docker-ai-for-beginners/issues) y contanos qué afirmación te sorprendió.

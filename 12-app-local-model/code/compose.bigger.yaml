@@ -1,0 +1,5 @@
+# Lab 6: the same service on the model that did the agent's task in lesson 09.
+#   docker compose -f compose.yaml -f compose.bigger.yaml up -d
+models:
+  chat:
+    model: ai/gpt-oss@sha256:008cd4c511a1a06903eb0f12dad45acd574ef21aef5476de2bf3aff2c90912aa # 20b

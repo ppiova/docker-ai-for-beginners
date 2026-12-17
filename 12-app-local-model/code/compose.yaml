@@ -1,0 +1,40 @@
+name: helpdesk-answers
+
+services:
+  answers:
+    build:
+      context: .
+      additional_contexts:
+        faqs: ../../sample-app/data
+    ports:
+      # Loopback only: the service is for this machine, not for your network.
+      - "127.0.0.1:8080:8080"
+    environment:
+      # How close the closest FAQ must be before the chat model is asked. Lab 4.
+      THRESHOLD: ${THRESHOLD:-0.76}
+    # Healthy once the port answers, so `docker compose up --wait` returns when /ask works.
+    # It opens a socket and asks no model.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8080), 2)"]
+      interval: 2s
+      retries: 15
+    # The locked-down run of lesson 08: no writes, no capabilities.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Compose asks Docker Model Runner for these models and puts their addresses
+    # in the environment. No API key: there is none to give.
+    models:
+      chat:
+        endpoint_var: LLM_URL
+        model_var: LLM_MODEL
+      embed:
+        endpoint_var: EMBED_URL
+        model_var: EMBED_MODEL
+
+models:
+  # Pinned by digest, as the base image was in lesson 08: a tag is a name that moves.
+  chat:
+    model: ai/gemma4@sha256:6cc1cac5af40f8196143b8732a663ec9373ad6bfc2a093346a9c271c4d62c241 # e2b-qat
+  embed:
+    model: ai/embeddinggemma-2@sha256:8154244a79535558564d4621eb028a2a0088000eb020a98c48151a245ddde481 # latest

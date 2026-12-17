@@ -90,6 +90,23 @@ jobs:
           case $out in *"no claims"*) ;; *) exit 1 ;; esac
       - run: shellcheck 11-capstone/code/prove.sh
 
+  answer-service:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tests, on the Python the service runs on, against a fake model server
+        run: |
+          IMAGE="$(sed -n 's/^FROM \(python:[^ ]*\)$/\1/p' 12-app-local-model/code/Dockerfile)"
+          test -n "$IMAGE"
+          docker run --rm -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD/12-app-local-model/code:/w:ro" "$IMAGE" \
+            python -m unittest discover -s /w
+      - name: The image builds (the runner has no Model Runner, so it is not started)
+        working-directory: 12-app-local-model/code
+        run: docker build --build-context faqs=../../sample-app/data -t answers-ci .
+
   docs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

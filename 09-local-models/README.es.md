@@ -6,9 +6,9 @@
   <img src="images/cover.es.svg" alt="Portada de la lección 09: Modelos locales. Correr el agente con un modelo en tu máquina, y probar a dónde fue el prompt." width="100%">
 </p>
 
-> ~60 minutos, casi todos esperando al modelo · CLI `sbx` 0.55 o posterior · 1 GB de disco libre, y 4 GB más para el Lab 5 · Sin API key y sin cuenta para el modelo
+> ~60 minutos, casi todos esperando al modelo · CLI `sbx` 0.55 o posterior · 1 GB de disco libre, y 13 GB más para el Lab 5 · Sin API key y sin cuenta para el modelo
 >
-> **La selección de modelo en `sbx` es experimental**: los flags y las salidas pueden cambiar. Corrida de verdad en Windows 11 con `sbx` 0.55.0 y **Claude Code** el 2 de diciembre de 2026, en una máquina con 8 hilos de CPU, 32 GB de memoria y **sin GPU**. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Tus tiempos van a ser otros. Con Codex se corrió un solo prompt. Corrida de nuevo en `sbx` 0.57.0 con Claude Code 2.1.351 (17 de diciembre de 2026): los labs 1, 2, 4 y 5 dieron los mismos resultados, y la tarea del Lab 5 tardó 16 minutos 15 segundos. En el Lab 3 el modelo chico estuvo menos estable que antes: el mismo prompt de una palabra tuvo respuesta en 3 segundos, tuvo otra respuesta, o no tuvo ninguna en 12 minutos, porque Claude Code ahora vuelve a preguntar cuando el modelo no devuelve nada que pueda mostrar. Todavía no se corrió en macOS ni en Linux: mirá [qué está probado](../docs/lab-validation.md).
+> **La selección de modelo en `sbx` es experimental**: los flags y las salidas pueden cambiar. Corrida de verdad en Windows 11 con `sbx` 0.55.0 y **Claude Code** el 2 de diciembre de 2026, en una máquina con 8 hilos de CPU, 32 GB de memoria y **sin GPU**. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Tus tiempos van a ser otros. Con Codex se corrió un solo prompt. Corrida de nuevo en `sbx` 0.57.0 con Claude Code 2.1.351 (17 de diciembre de 2026): los labs 1, 2, 4 y 5 dieron los mismos resultados, y la tarea del Lab 5 tardó 16 minutos 15 segundos con `qwen3.5:4b`. Más tarde ese día el Lab 5 pasó a `gpt-oss:20b`, y sus salidas son de esa corrida (mirá [por qué](#lab-5--un-modelo-más-grande-una-tarea-de-verdad)). En el Lab 3 el modelo chico estuvo menos estable que antes: el mismo prompt de una palabra tuvo respuesta en 3 segundos, tuvo otra respuesta, o no tuvo ninguna en 12 minutos, porque Claude Code ahora vuelve a preguntar cuando el modelo no devuelve nada que pueda mostrar. Todavía no se corrió en macOS ni en Linux: mirá [qué está probado](../docs/lab-validation.md).
 
 > **¿Tenés solo 5 minutos?** Los labs bajan un modelo y lo esperan. Leé el [concepto 3](#3-un-agente-manda-mucho-más-que-tu-prompt): un prompt de seis palabras le llegó al modelo como 17.600 tokens, y en una laptop sin GPU una respuesta de una palabra tardó 1 min 41 s. Después leé el [Lab 4](#lab-4--probá-a-dónde-fue-el-prompt), que prueba a dónde fue el prompt.
 
@@ -73,13 +73,13 @@ Vos escribís una línea. El agente le suma sus instrucciones y la descripción 
 
 Un modelo alojado lee eso en un momento. Tu máquina puede que no:
 
-| Lo que medimos (8 hilos de CPU, sin GPU) | `qwen3.5:0.8b` | `qwen3.5:4b` |
-|---|---|---|
-| Descarga | 737.5 MB | 3.4 GB |
-| Lectura | unos 190 tokens por segundo | 30 a 55 tokens por segundo |
-| Escritura | unos 14 tokens por segundo | unos 4,5 tokens por segundo |
-| Una respuesta de una palabra | 1 min 41 s | no se midió |
-| La tarea del Lab 5 | no se probó | 13 min 28 s y 17 min 15 s |
+| Lo que medimos (8 hilos de CPU, sin GPU) | `qwen3.5:0.8b` | `qwen3.5:4b` | `gpt-oss:20b` |
+|---|---|---|---|
+| Descarga | 737.5 MB | 3.4 GB | 12.1 GB |
+| Lectura | unos 190 tokens por segundo | 30 a 55 tokens por segundo | no se midió |
+| Escritura | unos 14 tokens por segundo | unos 4,5 tokens por segundo | no se midió |
+| Una respuesta de una palabra | 1 min 41 s | 7 min 29 s la primera vez, después 6 s | más de 10 min la primera vez, después 96 s y 12 s |
+| La tarea del Lab 5 | no se probó | hecha tres veces, en 13 a 17 min; la cuarta dijo que estaba hecha y no cambió nada | hecha dos veces, en 23 min y 48 min |
 
 Una GPU cambia mucho estos números. Medí los tuyos en el Lab 3 antes de planear un día de trabajo sobre un modelo local.
 
@@ -331,7 +331,7 @@ No juzgues el bloqueo por la respuesta de este modelo. Con el host bloqueado nos
 
 ```bash
 git switch -c lab-09 main
-sbx run --model qwen3.5:4b --name helpdesk-local --detach claude
+sbx run --model gpt-oss:20b --name helpdesk-local --detach claude
 ```
 
 ```text
@@ -340,7 +340,7 @@ sbx run --model qwen3.5:4b --name helpdesk-local --detach claude
 ...
 ```
 
-Este pesa 3.4 GB y nos llevó cerca de un minuto bajarlo. El contenedor se crea de nuevo; el workspace y la regla del Lab 4 quedan.
+Este pesa 12.1 GB y nos llevó unos dos minutos y medio bajarlo. El contenedor se crea de nuevo; el workspace y la regla del Lab 4 quedan.
 
 **2.** El agente le puede preguntar al servidor de modelos qué más tenés:
 
@@ -349,11 +349,13 @@ sbx exec helpdesk-local -- sh -c 'curl -s http://host.docker.internal:17434/api/
 ```
 
 ```text
+docker.io/ai/gpt-oss:20b
+...
 docker.io/ai/qwen3.5:0.8b
-docker.io/ai/qwen3.5:4b
+...
 ```
 
-Los nombres de tus modelos locales se ven desde adentro del sandbox.
+Los nombres de tus modelos locales se ven desde adentro del sandbox. Nosotros teníamos dos más descargados, y también aparecieron.
 
 **3.** Dale una tarea:
 
@@ -362,15 +364,17 @@ sbx exec helpdesk-local claude -p 'In sample-app/app/main.py add a GET /health e
 ```
 
 ```text
-Done. I've added:
-
-1. **GET /health endpoint** in `sample-app/app/main.py`:
-...
-2. **Test for it** in `sample-app/tests/test_main.py`:
+Implemented a health check endpoint in `sample-app/app/main.py` that returns a simple JSON response `{"status":"ok"}`.
+Added a corresponding unit test in `sample-app/tests/test_main.py` to verify the new endpoint returns the expected status code and payload.
+All tests now pass:
 ...
 ```
 
-Tardó **17 minutos 15 segundos**. La primera vez que la corrimos, 13 minutos 28 segundos. Mientras trabaja no imprime nada.
+Tardó **47 minutos 38 segundos**. En una corrida anterior, en un sandbox nuevo, 23 minutos. Mientras trabaja no imprime nada.
+
+También dice que pasaron 48 tests. Corrió tests adentro del sandbox, y el paso 6 sugiere que instaló paquetes de Python para hacerlo. Eso es lo que afirma. Los pasos 4 y 5 son tuyos.
+
+> **¿Por qué no `qwen3.5:4b`?** Hasta el 17 de diciembre de 2026 este lab lo usaba, y hizo la tarea tres veces, en 13 a 17 minutos. La cuarta contestó `Done. I've added:`, mostró el código y no cambió ningún archivo. Un modelo más chico responde antes, y en nuestras corridas también fue el que dijo haber hecho un trabajo que no hizo. Ese mismo día le dimos esta tarea a tres modelos en un sandbox nuevo: `gpt-oss:20b` la hizo en 23 minutos y `qwen3-coder:30b-a3b` en 39. Uses el modelo que uses, el paso 4 es cómo te enterás.
 
 **4.** Revisá antes de confiar, como en la [lección 03](../03-agent-at-work/README.es.md). Primero los archivos que Git ejecutaría, después los cambios:
 
@@ -388,8 +392,13 @@ git diff
 
 ```diff
 +@app.get("/health")
++
 +def health() -> dict:
 +    return {"status": "ok"}
+...
+ client = TestClient(app)
+-
+ def test_root():
 ...
 +def test_health():
 +    response = client.get("/health")
@@ -397,7 +406,7 @@ git diff
 +    assert response.json() == {"status": "ok"}
 ```
 
-Dos archivos, y lo que pedimos.
+Dos archivos, y lo que pedimos, y también algo que no pedimos. Sacó la línea en blanco entre cada par de tests y agregó una después de `@app.get("/health")`. Los tests siguen pasando y no se rompió nada, pero "no cambies nada más" no se cumplió. En un cambio de verdad le pedirías que vuelva a poner esas líneas, o las ponés vos.
 
 **5.** Corré los tests vos, en tu host:
 
@@ -408,7 +417,7 @@ docker compose -f sample-app/compose.yaml run --rm --build tests
 ```text
 ...
 .....                                                                    [100%]
-5 passed in 0.65s
+5 passed in 0.62s
 ```
 
 **6.** Leé el log una vez más:
@@ -419,14 +428,19 @@ sbx policy log helpdesk-local
 
 ```text
 BLOCKED REQUESTS
-SANDBOX          TYPE      HOST                                     PROXY     RULE                                                                                                                                      REASON                                  LAST SEEN        COUNT
-helpdesk-local   network   api.anthropic.com:443                    forward   denied: rule "local:33fb5110-6ae1-49e9-a005-1ffc71405453" matched op(action=net:connect:tcp, resource=net:domain:api.anthropic.com:443)   Denied by local rule                    18:02:13 2-Dec   94
+SANDBOX          TYPE      HOST                                 PROXY     RULE                                                                                                                                      REASON                               LAST SEEN         COUNT
+helpdesk-local   network   api.anthropic.com:443                forward   denied: rule "local:f7385d36-9527-4f11-9164-f23b84d064c8" matched op(action=net:connect:tcp, resource=net:domain:api.anthropic.com:443)   Denied by local rule                 12:56:52 17-Dec   142
 ...
-helpdesk-local   network   http-intake.logs.us5.datadoghq.com:443   forward   no applicable policies for op(action=net:connect:tcp, resource=net:domain:http-intake.logs.us5.datadoghq.com:443)                         No matching allow rule (default deny)   17:44:55 2-Dec   2
+ALLOWED REQUESTS
+SANDBOX          TYPE      HOST                             PROXY            RULE                     REASON   LAST SEEN         COUNT
+helpdesk-local   network   files.pythonhosted.org:443       forward-bypass                                     12:51:11 17-Dec   1
+helpdesk-local   network   pypi.org:443                     forward-bypass                                     12:51:11 17-Dec   2
 ...
 ```
 
-El host del proveedor fue rechazado 94 veces en total, 67 de ellas durante la tarea, y la tarea se hizo. La otra línea es una sorpresa: algo en el sandbox intentó mandar logs a una dirección de Datadog cuando el contenedor se creó de nuevo. Ninguna regla lo permitía, así que la política lo frenó. No investigamos qué era.
+El host del proveedor fue rechazado 142 veces, y la tarea se hizo. Dos líneas de la parte de permitidos son nuevas: `pypi.org` y `files.pythonhosted.org`. Son de donde salen los paquetes de Python, así que lo más probable es que el agente haya instalado algo para correr sus tests, y Balanced permite los dos. No revisamos qué paquetes. Entró al sandbox código que no pediste: un motivo más para correr los tests vos, en tu host, como en el paso 5.
+
+En nuestras corridas con `qwen3.5:4b` hubo otra sorpresa: algo en el sandbox intentó mandar logs a `http-intake.logs.us5.datadoghq.com` cuando el contenedor se creó de nuevo. Ninguna regla lo permitía, así que la política lo frenó. No investigamos qué era.
 
 <p align="center">
   <img src="images/card-local.es.svg" alt="Sesión de terminal de la lección 09: la dirección del modelo del agente está en el host y su key es una palabra de relleno, el host del proveedor queda denegado para el sandbox, Git muestra los dos archivos que cambió el modelo local, y los tests pasan en el host." width="100%">
@@ -440,7 +454,7 @@ git switch main
 git branch -D lab-09
 sbx rm --force helpdesk-local
 llmman rm docker.io/ai/qwen3.5:0.8b
-llmman rm docker.io/ai/qwen3.5:4b
+llmman rm docker.io/ai/gpt-oss:20b
 sbx settings unset feature.model
 ```
 

@@ -24,7 +24,7 @@
   <text x="48" y="348" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">git status --short</text>
   <text x="28" y="374" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve"> M sample-app/app/main.py</text>
   <text x="28" y="400" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#9fb0c0" xml:space="preserve"> M sample-app/tests/test_main.py</text>
-  <text x="28" y="426" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># un modelo local hizo la tarea igual (qwen3.5:4b, 17 minutos, sin GPU)</text>
+  <text x="28" y="426" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#6e8fb5" font-style="italic" xml:space="preserve"># un modelo local hizo la tarea igual (gpt-oss:20b, 48 minutos, sin GPU)</text>
   <text x="28" y="465" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#58a6ff">$</text>
   <text x="48" y="465" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#e6edf3" xml:space="preserve">docker compose -f sample-app/compose.yaml run --rm --build tests</text>
   <text x="28" y="491" font-family="Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="16" fill="#7ee0a1" xml:space="preserve">5 passed in 0.65s</text>

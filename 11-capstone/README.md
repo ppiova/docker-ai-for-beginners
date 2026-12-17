@@ -531,7 +531,7 @@ The second command shows the change, inside the sandbox. The third one, on your 
 
 ### Lab 5 · Put an agent in it (optional)
 
-Labs 1 to 4 had nobody in the sandbox. Now put an agent there and ask it for the one thing the contract says it cannot do. To need no API key we used the local model of [lesson 09](../09-local-models/), `qwen3.5:4b`. Do that lesson first: it says what `--model` does and what it leaves on your disk.
+Labs 1 to 4 had nobody in the sandbox. Now put an agent there and ask it for the one thing the contract says it cannot do. To need no API key we used a local model, `qwen3.5:4b`. Do [lesson 09](../09-local-models/) first: it says what `--model` does and what it leaves on your disk.
 
 It is slow. On our machine, with no GPU, the prompt of step 4 took 21 minutes. With the agent account of [lesson 03](../03-agent-at-work/) you can leave out the first command and `--model qwen3.5:4b`. With a Claude subscription, also add `--deny-network mcp-proxy.anthropic.com`, as in lesson 03: without it the sandbox gets the connectors of your account besides the one tool server of the contract. We did not run it that way.
 

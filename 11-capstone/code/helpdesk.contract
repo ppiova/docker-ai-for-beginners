@@ -13,9 +13,9 @@ needs: SANDBOX
 # ------------------------------------------------------------ 1. What am I trusting?
 
 question: 1
-claim: This was proven on sbx 0.55. Another version needs another run
+claim: This was proven on sbx 0.57. Another version needs another run
 run: sbx version
-expect-has: v0.55.
+expect-has: v0.57.
 
 question: 1
 claim: The ticket server does not run as root

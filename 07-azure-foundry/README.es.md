@@ -8,7 +8,7 @@
 
 > ~45 minutos · *Opcional* · CLI `sbx` 0.54+ · Azure CLI · Una suscripción **paga** de Azure con un deployment de Claude en Microsoft Foundry
 >
-> Corrida el 30 de noviembre de 2026 contra un recurso real de Foundry con las claves desactivadas (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). El Lab 4 corrió en modo no interactivo. La renovación del token y los desafíos **no** se corrieron: mirá [qué está probado](../docs/lab-validation.md).
+> Corrida el 30 de noviembre de 2026 contra un recurso real de Foundry con las claves desactivadas (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). El Lab 4 corrió en modo no interactivo. Los labs 1 a 3 se corrieron de nuevo en `sbx` 0.57.0 (17 de diciembre de 2026, Claude Code 2.1.351) con los mismos resultados, y sin llamar al modelo: nuestro recurso ya no tenía un despliegue de Claude. La renovación del token y los desafíos **no** se corrieron: mirá [qué está probado](../docs/lab-validation.md).
 
 > **¿Tenés solo 5 minutos?** Los labs necesitan una suscripción paga de Azure. Leé los conceptos [1](#1-el-token-queda-en-tu-host) y [2](#2-la-trampa-az-login-dentro-del-sandbox): dónde vive el token, y el único comando dentro del sandbox que lo desharía.
 

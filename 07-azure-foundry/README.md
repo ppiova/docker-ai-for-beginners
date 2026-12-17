@@ -8,7 +8,7 @@
 
 > ~45 minutes · *Optional* · `sbx` CLI 0.54+ · Azure CLI · A **paid** Azure subscription with a Claude deployment in Microsoft Foundry
 >
-> Run on November 30, 2026 against a real Foundry resource with keys disabled (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). Lab 4 ran non-interactively. Token renewal and the challenges have **not** been run: see [what has been tested](../docs/lab-validation.md).
+> Run on November 30, 2026 against a real Foundry resource with keys disabled (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). Lab 4 ran non-interactively. Labs 1 to 3 were run again on `sbx` 0.57.0 (December 17, 2026, Claude Code 2.1.351) with the same results, and with no model call: our resource no longer had a Claude deployment. Token renewal and the challenges have **not** been run: see [what has been tested](../docs/lab-validation.md).
 
 > **Only have 5 minutes?** The labs need a paid Azure subscription. Read concepts [1](#1-the-token-stays-on-your-host) and [2](#2-the-trap-az-login-inside-the-sandbox): where the token lives, and the one command inside the sandbox that would undo it.
 

@@ -8,7 +8,7 @@
 
 > ~40 minutos · Docker Desktop, o Docker Engine con la CLI de Scout · Una cuenta gratis de Docker, con sesión iniciada (`docker login`) · Sin `sbx`, sin API key
 >
-> Corrida de verdad en Windows 11 con Docker Desktop 4.78 (Engine 29.5.3, CLI de Scout 1.21.0) el 2 de diciembre de 2026. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. **Los resultados de un escaneo cambian todos los días**: tus números van a ser otros, y la forma de leerlos no. Todavía no se corrió en macOS ni en Linux: mirá [qué está probado](../docs/lab-validation.md).
+> Corrida de verdad en Windows 11 con Docker Desktop 4.78 (Engine 29.5.3, CLI de Scout 1.21.0) el 2 de diciembre de 2026. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. **Los resultados de un escaneo cambian todos los días**: tus números van a ser otros, y la forma de leerlos no. Corrimos los labs de nuevo el 17 de diciembre de 2026 (Engine 29.10.2, CLI de Scout 1.28.0): las mismas respuestas, y otros números, que están en el Lab 4. Todavía no se corrió en macOS ni en Linux: mirá [qué está probado](../docs/lab-validation.md).
 
 > **¿Tenés solo 5 minutos?** Hacé los pasos 1 y 2 del [Lab 2](#lab-2--etapas-y-un-usuario): construí la imagen que trae el curso y preguntale con qué usuario corre y qué lleva. Después compará con la respuesta del primer borrador en el [Lab 1](#lab-1--medí-el-primer-borrador), paso 3: `root`. Esta parte solo necesita Docker.
 
@@ -304,6 +304,16 @@ Lo que encontramos al seguir cada lista:
 - **La misma librería, dos calificaciones.** Las dos imágenes parten de SQLite `3.46.1-7+deb13u2` (la endurecida le agrega su propio sufijo). Para el mismo CVE el reporte dice *baja* en el paquete de Debian y *alta* en el endurecido. Las dos parten de OpenSSL `3.5.9-1~deb13u1`, y los dos hallazgos altos de OpenSSL no aparecen en el reporte de la slim. Los paquetes vienen de dos publicadores, cada uno con su propia lista de avisos.
 
 Ese último punto es el concepto 4. Las dos columnas de números no miden lo mismo, así que "16 contra 6" no te dice cuál imagen es más segura.
+
+> **Dos semanas después.** Construimos y escaneamos de nuevo las tres imágenes el 17 de diciembre de 2026:
+>
+> | Imagen | Paquetes | Críticas | Altas | Medias | Bajas |
+> |---|---|---|---|---|---|
+> | `helpdesk:first-draft` | 663 | 2 | 24 | 76 | 252 |
+> | `helpdesk:slim` | 167 | 2 | 3 | 6 | 29 |
+> | `helpdesk:hardened` | 113 | 0 | 12 | 26 | 14 |
+>
+> El cuadro se movió. Las dos críticas ahora están en la imagen slim, las dos en `perl` y sin arreglo, y la hardened no tiene ninguna. La hardened sigue teniendo más altas que la slim, 12 contra 3. La respuesta del paso 3 no cambió: un solo hallazgo con arreglo, `setuptools` 70.3.0. Nadie tocó estos Dockerfiles en el medio. Cambiaron las listas de vulnerabilidades conocidas, y también las imágenes base detrás de los tags.
 
 **3.** Hacé la pregunta que te da trabajo para hacer: ¿cuáles de estos tienen arreglo?
 

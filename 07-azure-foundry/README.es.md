@@ -8,7 +8,7 @@
 
 > ~45 minutos · *Opcional* · CLI `sbx` 0.54+ · Azure CLI · Una suscripción **paga** de Azure con un deployment de Claude en Microsoft Foundry
 >
-> Corrida el 30 de noviembre de 2026 contra un recurso real de Foundry con las claves desactivadas (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). El Lab 4 corrió en modo no interactivo. Los labs 1 a 3 se corrieron de nuevo en `sbx` 0.57.0 (17 de diciembre de 2026, Claude Code 2.1.351) con los mismos resultados, y sin llamar al modelo: nuestro recurso ya no tenía un despliegue de Claude. La renovación del token y los desafíos **no** se corrieron: mirá [qué está probado](../docs/lab-validation.md).
+> Corrida el 30 de noviembre de 2026 contra un recurso real de Foundry con las claves desactivadas (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). Corrida de nuevo el 17 de diciembre de 2026, labs 1 a 4 y la limpieza, en `sbx` 0.57.0 con Claude Code 2.1.351 y Claude Haiku 4.5 (Haiku 5.5 ya no estaba en el catálogo de Foundry de nuestras regiones). El Lab 4 corrió en modo no interactivo las dos veces. La renovación del token y los desafíos **no** se corrieron: mirá [qué está probado](../docs/lab-validation.md).
 
 > **¿Tenés solo 5 minutos?** Los labs necesitan una suscripción paga de Azure. Leé los conceptos [1](#1-el-token-queda-en-tu-host) y [2](#2-la-trampa-az-login-dentro-del-sandbox): dónde vive el token, y el único comando dentro del sandbox que lo desharía.
 
@@ -88,13 +88,14 @@ Los deployments de Claude en Foundry son ["hosted on Azure" o "hosted on Anthrop
 - Microsoft [no admite](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/configure-claude-code) Claude en suscripciones que solo usan créditos (estudiantes, prueba gratis, patrocinadas). **Si hay una tarjeta cargada, se cobra a la tarjeta en lugar de los créditos.**
 - Un presupuesto en Azure manda alertas. No frena el gasto.
 - Elegí un modelo chico para este lab. Los deployments de Claude se cobran por token y no cuestan nada sin uso.
+- Crear un deployment de Claude pide tu industria, el nombre de tu organización y tu país. Azure se los pasa a Anthropic. `az cognitiveservices account deployment create` no tiene un flag para eso, así que creamos el nuestro con `az rest` y `properties.modelProviderData`.
 
 ### Lab 1 · Un recurso, un rol
 
 ```bash
 RESOURCE=my-foundry-resource    # el nombre del recurso, no la URL
 GROUP=my-resource-group
-DEPLOYMENT=claude-haiku-5-5     # el nombre de tu deployment
+DEPLOYMENT=claude-haiku-4-5     # el nombre de tu deployment
 az login                        # en tu host, nunca en el sandbox
 az account show --query name -o tsv
 ```
@@ -113,12 +114,11 @@ az cognitiveservices account show -n "$RESOURCE" -g "$GROUP" --query properties.
 az role assignment list --assignee "$(az ad signed-in-user show --query id -o tsv)" --scope "$(az cognitiveservices account show -n "$RESOURCE" -g "$GROUP" --query id -o tsv)" --include-inherited --include-groups --query "[].roleDefinitionName" -o tsv
 ```
 
-El agente necesita **Foundry User** (o Cognitive Services User) en este recurso y nada más. Esto obtuvimos nosotros:
+El agente necesita **Foundry User** (o Cognitive Services User) en este recurso y nada más. `Owner` solo no alcanza, y `Cognitive Services OpenAI User` tampoco, porque cubre solo los modelos de OpenAI. Con esos dos el Lab 3 igual pasa, porque nunca llama al modelo, y el Lab 4 falla con `401 Principal does not have access to API/Operation`, después de unos tres minutos de reintentos. Nos pasó. Esto obtuvimos después de agregar el rol:
 
 ```text
 Owner
-Owner
-Foundry User
+Cognitive Services OpenAI User
 Cognitive Services User
 ```
 
@@ -202,19 +202,20 @@ Adentro, `/status` debería decir que el proveedor de API es Microsoft Foundry. 
 sbx policy log foundry
 ```
 
-Los pedidos al modelo van a tu recurso, y a ningún otro lado. Vas a ver también un pedido **permitido** a `api.anthropic.com`, del momento en que se crea el sandbox. Apareció cada vez que miramos, aun con la regla deny en el mismo comando, y no sabemos qué es. Desde ahí ese destino responde `403`.
+Los pedidos al modelo van a tu recurso, y a ningún otro lado. `api.anthropic.com` aparece solo entre los pedidos bloqueados. En `sbx` 0.54.1 vimos además un pedido **permitido** a ese destino en el momento en que se creaba el sandbox, cada vez que miramos, y nunca supimos qué era. En 0.57.0 no apareció.
 
-Pedimos esa explicación solo con herramientas de lectura. Tardó 5 segundos y Claude Code estimó el costo en US$ 0,0024. Compará sus números con los de Azure:
+Pedimos esa explicación solo con herramientas de lectura. Tardó 2 turnos y 7 segundos, y Claude Code estimó el costo en US$ 0,043. Compará sus números con las métricas de tu recurso en Azure (tardaron unos 10 minutos en aparecer):
 
 ```text
-                    Claude Code    Azure metrics
-requests                      -                2
-input tokens                  4                4
-output tokens               450              450
-cache tokens              31480        not shown
+                    Claude Code    Azure metric               Azure
+requests                      -    ModelRequests                  2
+input tokens                 18    InputTokens                   18
+cache writes              30162    ephemeral5mInputTokens     30162
+cache reads               29608    cacheReadInputTokens       29608
+output tokens               393    OutputTokens                 393
 ```
 
-**La métrica de entrada de Azure (`InputTokens`) dejó afuera los tokens en caché**, que eran casi toda la entrada. No estimes tu factura solo con ese gráfico.
+**`InputTokens` y `TotalTokens` dejan afuera los tokens en caché**, que eran casi toda la entrada y la mayor parte del costo. Sumá las dos métricas de caché antes de estimar tu factura.
 
 Antes de confiar en cualquier cambio, revisá `.git` y `sbxenv.yaml` como en la [lección 03](../03-agent-at-work/README.es.md), Lab 2.
 
@@ -227,7 +228,7 @@ sbx secret ls
 git switch main
 ```
 
-Si `sbx secret ls` todavía muestra el secreto, borralo con `sbx secret rm --sandbox foundry --placeholder` seguido de su placeholder. Tus recursos de Azure quedan como estaban.
+En `sbx` 0.57.0, `sbx rm` también borró el secreto custom del sandbox. Si `sbx secret ls` todavía lo muestra, borralo con `sbx secret rm --sandbox foundry --placeholder` seguido de su placeholder. Tus recursos de Azure quedan como estaban.
 
 ---
 

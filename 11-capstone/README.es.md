@@ -712,6 +712,7 @@ No lo sabés. El reporte habla de un sandbox, un día y una versión de <code>sb
 
 - [Documentación de Docker Sandboxes](https://docs.docker.com/ai/sandboxes/): la [política de red](https://docs.docker.com/ai/sandboxes/security/policy/), las [credenciales](https://docs.docker.com/ai/sandboxes/configuration/credentials/) y el [MCP gateway](https://docs.docker.com/ai/sandboxes/mcp-gateway/), de donde sale cada comprobación de esta lección
 - [Qué se probó](../docs/lab-validation.md) en este curso, y qué no: la misma idea, aplicada a las lecciones
+- [Prove your AI agent guardrails work](https://www.docker.com/blog/prove-your-ai-agent-guardrails-work/) (blog de Docker, 25 de noviembre de 2026): la misma idea con políticas de organización y eventos de auditoría
 
 ## Próxima lección
 

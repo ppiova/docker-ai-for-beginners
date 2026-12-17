@@ -193,6 +193,7 @@ Git does not track the contents of `.git/`. Hooks and local configuration live t
 ## Resources
 
 - [Meet the New Docker: Built to Run on Trust](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/) (Docker blog, November 19, 2026)
+- [Docker Sandboxes vs. Containers: Key Differences](https://www.docker.com/blog/docker-sandboxes-vs-containers/) (Docker blog, November 5, 2026)
 - [Docker Sandboxes security model](https://docs.docker.com/ai/sandboxes/security/)
 
 ## Next lesson

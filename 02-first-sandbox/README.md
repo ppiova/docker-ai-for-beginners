@@ -341,6 +341,7 @@ The log is kept by sandbox name and survives `sbx rm`. The rules scoped to the s
 - [Docker Sandboxes documentation](https://docs.docker.com/ai/sandboxes/)
 - [Get started with local sandboxes](https://docs.docker.com/ai/sandboxes/get-started/)
 - [Architecture](https://docs.docker.com/ai/sandboxes/architecture/) and [security model](https://docs.docker.com/ai/sandboxes/security/)
+- [Why MicroVMs: The Architecture Behind Docker Sandboxes](https://www.docker.com/blog/why-microvms-the-architecture-behind-docker-sandboxes/) (Docker blog, April 16, 2026): the hypervisor each operating system uses
 - [Local network policy](https://docs.docker.com/ai/governance/local/)
 - [Manage credentials](https://docs.docker.com/ai/sandboxes/configuration/credentials/)
 - [`sbx` CLI reference](https://docs.docker.com/reference/cli/sbx/)

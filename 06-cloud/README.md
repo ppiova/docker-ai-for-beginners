@@ -80,7 +80,8 @@ stateDiagram-v2
     note right of Stopped: No compute charge<br/>while stopped
 ```
 
-- Default TTL: **1 hour**. Extend with `sbx --cloud ttl +30m <name>`, up to **24 h** from creation.
+- Default TTL: **1 hour**. Extend with `sbx --cloud ttl +30m <name>`. The service sets how far you can extend: at launch it was **24 h** from creation, and `sbx --cloud ttl --help` shows the limit today.
+- Since `sbx` 0.57.0, `--ttl none` at creation gives a sandbox with no deadline. A running sandbox is billed until you stop or remove it, so use it with care.
 - If you don't pick `--on-timeout`, the server **stops** sandboxes that can be resumed and **deletes** the rest. When your work matters, set `--on-timeout stop` explicitly.
 
 ### 3. Sizes and cost
@@ -94,6 +95,8 @@ stateDiagram-v2
 | xl | 16 | 32 GiB | $1.12 | ~223 |
 
 \* *Launch prices (September 2026). Compute is metered **per second**; stopped sandboxes, volumes and egress are free. Your LLM provider bills model usage separately. Check [current pricing](https://www.docker.com/blog/introducing-cloud-sandboxes-start-on-your-laptop-finish-in-the-cloud/).*
+
+Since `sbx` 0.57.0 you pick a size by name with `--type`, for example `sbx --cloud create --type medium --name helpdesk-cloud claude`. Use `--type` or explicit CPU and memory, not both. This comes from the [0.57.0 release notes](https://github.com/docker/sbx-releases/releases/tag/v0.57.0); we have not run it.
 
 Estimate your own scenario with [`code/cost.py`](code/cost.py):
 

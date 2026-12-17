@@ -80,7 +80,8 @@ stateDiagram-v2
     note right of Frenado: Sin costo de cómputo<br/>mientras está frenado
 ```
 
-- TTL por defecto: **1 hora**. Lo extendés con `sbx --cloud ttl +30m <nombre>`, hasta **24 h** desde la creación.
+- TTL por defecto: **1 hora**. Lo extendés con `sbx --cloud ttl +30m <nombre>`. El servicio define hasta cuánto: en el lanzamiento eran **24 h** desde la creación, y `sbx --cloud ttl --help` muestra el límite de hoy.
+- Desde `sbx` 0.57.0, `--ttl none` al crear da un sandbox sin vencimiento. Un sandbox corriendo se cobra hasta que lo frenás o lo borrás, así que usalo con cuidado.
 - Si no elegís `--on-timeout`, el servidor **frena** los sandboxes que se pueden retomar y **borra** el resto. Cuando tu trabajo importa, poné `--on-timeout stop` explícitamente.
 
 ### 3. Tamaños y costo
@@ -94,6 +95,8 @@ stateDiagram-v2
 | xl | 16 | 32 GiB | USD 1,12 | ~223 |
 
 \* *Precios de lanzamiento (septiembre 2026). El cómputo se mide **por segundo**; los sandboxes frenados, los volúmenes y el tráfico de salida no se cobran. Tu proveedor de LLM cobra el uso del modelo por separado. Revisá los [precios actuales](https://www.docker.com/blog/introducing-cloud-sandboxes-start-on-your-laptop-finish-in-the-cloud/).*
+
+Desde `sbx` 0.57.0 elegís el tamaño por nombre con `--type`, por ejemplo `sbx --cloud create --type medium --name helpdesk-cloud claude`. Usá `--type` o CPU y memoria explícitas, no las dos cosas. Esto sale de las [notas de la versión 0.57.0](https://github.com/docker/sbx-releases/releases/tag/v0.57.0); no lo corrimos.
 
 Estimá tu propio escenario con [`code/cost.py`](code/cost.py):
 

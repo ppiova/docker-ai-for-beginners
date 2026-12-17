@@ -110,7 +110,7 @@ This happened to us. The sign-in is fine, but `sbx` withholds the token because 
 Note: no binding authorizes anthropic — the credential was not injected.
 ```
 
-`sbx` can ask for the approval in a terminal, but neither `sbx run` nor `sbx create` asked us. [Docker's documentation](https://docs.docker.com/ai/sandboxes/configuration/credentials/) lets you write it yourself, in `%APPDATA%\sbx\credentials.yaml` on Windows or `~/.config/sbx/credentials.yaml` elsewhere:
+`sbx` can ask for the approval in a terminal, but neither `sbx run` nor `sbx create` asked us on 0.54.1. (On 0.57.0, `sbx create` with the `shell-credentials` kit did ask, for an API key: see the Aider notes in [lesson 05](../05-your-editor/).) [Docker's documentation](https://docs.docker.com/ai/sandboxes/configuration/credentials/) lets you write it yourself, in `%APPDATA%\sbx\credentials.yaml` on Windows or `~/.config/sbx/credentials.yaml` elsewhere:
 
 ```yaml
 bindings:

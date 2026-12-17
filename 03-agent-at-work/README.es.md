@@ -110,7 +110,7 @@ Nos pasó. El inicio de sesión está bien, pero `sbx` retiene el token porque l
 Note: no binding authorizes anthropic — the credential was not injected.
 ```
 
-`sbx` puede pedir la aprobación en una terminal, pero a nosotros no nos la pidió ni `sbx run` ni `sbx create`. La [documentación de Docker](https://docs.docker.com/ai/sandboxes/configuration/credentials/) permite escribirla a mano, en `%APPDATA%\sbx\credentials.yaml` en Windows o `~/.config/sbx/credentials.yaml` en los demás:
+`sbx` puede pedir la aprobación en una terminal, pero a nosotros no nos la pidió ni `sbx run` ni `sbx create` en la 0.54.1. (En la 0.57.0, `sbx create` con el kit `shell-credentials` sí la pidió, para una API key: mirá las notas de Aider en la [lección 05](../05-your-editor/README.es.md).) La [documentación de Docker](https://docs.docker.com/ai/sandboxes/configuration/credentials/) permite escribirla a mano, en `%APPDATA%\sbx\credentials.yaml` en Windows o `~/.config/sbx/credentials.yaml` en los demás:
 
 ```yaml
 bindings:

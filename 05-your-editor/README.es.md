@@ -21,7 +21,7 @@ Hay dos patrones, y esta lección enseña los dos:
 
 Es una de las preguntas que más se repite entre quienes usan Docker: cómo combinar Sandboxes con Zed, Cline y Aider. Esta lección responde las tres.
 
-> ⚠️ **Lección experimental: ningún agente terminó la tarea acá todavía.** Las conexiones andan y las credenciales funcionan, pero tomá los labs como notas de campo hasta que exista una corrida completa. Corrida en parte el 1 de diciembre de 2026 (Windows 11, `sbx` 0.54.1): SSH; Zed 1.30.2 en modo remoto con el reenvío de puerto; VS Code con Remote-SSH y la extensión de Cline; el CLI de Cline y el kit de Aider. **Ningún agente terminó la tarea**: nuestro modelo de Azure rechazó los pedidos de Cline y de Aider (mirá los Labs 2 y 3), y el Agent Panel de Zed no se corrió. Mirá [qué está probado](../docs/lab-validation.md).
+> ⚠️ **Lección experimental: ningún agente terminó la tarea completa acá todavía.** Las conexiones andan y las credenciales funcionan, pero tomá los labs como notas de campo hasta que exista una corrida completa. Corrida en parte el 1 de diciembre de 2026 (Windows 11, `sbx` 0.54.1): SSH; Zed 1.30.2 en modo remoto con el reenvío de puerto; VS Code con Remote-SSH y la extensión de Cline; el CLI de Cline y el kit de Aider. **Ningún agente terminó la tarea** ese día: nuestro modelo de Azure rechazó los pedidos de Cline y de Aider (mirá los Labs 2 y 3), y el Agent Panel de Zed no se corrió. El 16 de diciembre de 2026 (`sbx` 0.57.0) Aider hizo la parte de código de la tarea, los puntos 1 a 3, con un modelo de OpenAI: una sola corrida, no interactiva, y sin la corrida de tests con Docker del punto 4 (mirá el Lab 3). Mirá [qué está probado](../docs/lab-validation.md).
 
 ## Contrato de confianza
 
@@ -268,7 +268,7 @@ Nosotros obtuvimos Node 20 y Cline 3.0.76. npm puede avisar que salteó los scri
 
 Aider no es un agente integrado, pero Docker publica un **kit** de la comunidad para él en [docker/sbx-kits-contrib](https://github.com/docker/sbx-kits-contrib/tree/main/aider): una imagen con Aider preinstalado y la inyección de credenciales ya configurada para OpenAI, Gemini y otros proveedores.
 
-**1.** Guardá tu key de OpenAI como secret de servicio normal (el kit lo asocia a `api.openai.com`). Al crear el sandbox del kit, `sbx` avisó `no binding authorizes anthropic, gemini, openai`. No teníamos ninguna key guardada, así que no pudimos ver si una key guardada pasa; si Aider recibe un 401, mirá la nota del binding en la [lección 03](../03-agent-at-work/README.es.md).
+**1.** Guardá tu key de OpenAI como secret de servicio normal (el kit lo asocia a `api.openai.com`). Con guardar la key no alcanza: también aprobás, una vez y en una terminal, que los sandboxes la usen. Sin ninguna key guardada, el sandbox del kit avisó `no binding authorizes anthropic, gemini, openai`. En `sbx` 0.57.0, con una key guardada y ya aprobada para otro sandbox, el sandbox del kit recibió la key sin preguntar, y el aviso nombró solo `anthropic, gemini`. Si Aider recibe un 401, mirá la nota del binding en la [lección 03](../03-agent-at-work/README.es.md).
 
 ```bash
 sbx secret set openai
@@ -297,11 +297,20 @@ git log --oneline -5
 git show HEAD
 ```
 
-Esos commits llevan **tu** nombre y email: `sbx` copia tu identidad global de Git al sandbox. Y Aider cambia el workspace aun antes de llamar al modelo: en nuestra corrida agregó `.aider*` al `.gitignore` y escribió archivos `.aider.*`, entre ellos el historial del chat.
+Esos commits llevan **tu** nombre y email: `sbx` copia tu identidad global de Git al sandbox. (En un host sin identidad global, nuestro commit quedó firmado como `Your Name`.) Y Aider cambia el workspace aun antes de llamar al modelo: en nuestra corrida agregó `.aider*` al `.gitignore` y escribió archivos `.aider.*`, entre ellos el historial del chat.
 
-> **¿Usás Azure OpenAI con el kit?** El `OPENAI_API_KEY` propio del kit (un marcador `proxy-managed`) tapa a un custom secret con el mismo nombre, así que usá `AIDER_OPENAI_API_KEY` y `AIDER_OPENAI_API_BASE`. Nuestro pedido llegó a Azure con un token válido, pero `gpt-6-luna` rechazó el `temperature` 0 que Aider manda a los modelos que no conoce.
+> **¿Usás Azure OpenAI con el kit?** El `OPENAI_API_KEY` propio del kit (un marcador `proxy-managed`) tapa a un custom secret con el mismo nombre, así que usá `AIDER_OPENAI_API_KEY` y `AIDER_OPENAI_API_BASE`. Nuestro pedido llegó a Azure con un token válido, pero `gpt-6-luna` rechazó el `temperature` 0 que Aider manda a los modelos que no conoce. La nota de abajo tiene un arreglo que funcionó con OpenAI; con Azure no lo probamos.
 
-> **Otro camino, del blog de Docker.** [How to Use Docker Sandboxes with Aider](https://www.docker.com/blog/docker-sandboxes-aider/) (8 de diciembre de 2026) no usa este kit. Instala Aider en un sandbox `shell` con el kit `shell-credentials`, en clone mode, con un modelo de Anthropic. También trae un arreglo que no probamos para un error de `temperature` como el de arriba: un archivo de configuración del modelo con `use_temperature: false`. El post se escribió en macOS con `sbx` 0.51.0. En Windows con `sbx` 0.57.0 lo corrimos una vez con un modelo de OpenAI: lo creamos desde una terminal para aprobar solo la credencial de `openai`, Aider agregó un endpoint y un test y los commiteó en el sandbox, y nada llegó a nuestro repositorio hasta el `git fetch`. Creado sin terminal, el sandbox no recibe la credencial, como avisa el post.
+> **¿Un modelo que Aider no conoce?** Aider 0.86.2 manda `temperature` 0, y algunos modelos nuevos lo rechazan: `'temperature' does not support 0 with this model. Only the default (1) value is supported.` El arreglo sale del post de Docker de abajo: un archivo llamado `.aider.model.settings.yml` en la carpeta home del sandbox, con el mismo nombre de modelo que le pasás a `--model`:
+>
+> ```yaml
+> - name: openai/gpt-6-luna
+>   use_temperature: false
+> ```
+>
+> Lo corrimos en `sbx` 0.57.0 (16 de diciembre de 2026) con este kit y `--model openai/gpt-6-luna`, en clone mode. Sin el archivo: el error, y ningún cambio. Con el archivo: Aider hizo los puntos 1 a 3 de la tarea en 13 segundos por US$ 0,0005, y los 5 tests pasaron en nuestro host después del `git fetch`. Fue una sola corrida, no interactiva: creamos el sandbox con `sbx create`, escribimos el archivo con `sbx exec` y corrimos Aider con `--message` por `sbx exec`. El archivo vive en el sandbox, así que se va con él.
+
+> **Otro camino, del blog de Docker.** [How to Use Docker Sandboxes with Aider](https://www.docker.com/blog/docker-sandboxes-aider/) (8 de diciembre de 2026) no usa este kit. Instala Aider en un sandbox `shell` con el kit `shell-credentials`, en clone mode, con un modelo de Anthropic. De ahí sale el arreglo de `temperature` de la nota de arriba. El post se escribió en macOS con `sbx` 0.51.0. En Windows con `sbx` 0.57.0 lo corrimos dos veces con modelos de OpenAI, `gpt-4.1-mini` y después `gpt-6-luna` con el arreglo: lo creamos desde una terminal para aprobar solo la credencial de `openai`, Aider agregó un endpoint y un test y los commiteó en el sandbox, y nada llegó a nuestro repositorio hasta el `git fetch`. Creado sin terminal antes de esa aprobación, el sandbox no recibió la credencial, como avisa el post. Después, un sandbox nuevo recibió la key sin preguntar.
 
 > ¿Querés que los commits queden aislados hasta revisarlos? Usá clone mode: agregá `--clone` al `sbx run` y traelos con `git fetch sandbox-helpdesk-aider` (ver [lección 04 · Lab 1](../04-review-its-work/README.es.md#lab-1--dos-agentes-un-repo-clone-mode)).
 

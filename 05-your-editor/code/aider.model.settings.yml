@@ -1,0 +1,5 @@
+# Aider model settings for lesson 05, Lab 3.
+# Aider 0.86.2 sends temperature 0 to models it does not know,
+# and gpt-6-luna refuses it. This turns that off for this model.
+- name: openai/gpt-6-luna
+  use_temperature: false

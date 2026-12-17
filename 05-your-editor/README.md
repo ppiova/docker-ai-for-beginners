@@ -21,7 +21,7 @@ There are two patterns, and this lesson teaches both:
 
 Docker users keep asking how to combine Sandboxes with Zed, Cline and Aider. This lesson answers all three.
 
-> ⚠️ **Experimental lesson: no agent has finished the whole task here yet.** The setups connect and the credentials work, but treat the labs as field notes until one full run exists. Partly run on December 1, 2026 (Windows 11, `sbx` 0.54.1): SSH; Zed 1.30.2 remote with the port forward; VS Code Remote-SSH with the Cline extension; the Cline CLI and the Aider kit. **No agent finished the task** that day: our Azure model rejected the requests of Cline and Aider (see Labs 2 and 3), and Zed's Agent Panel was not run. On December 16, 2026 (`sbx` 0.57.0) Aider did the code part of the task, items 1 to 3, with an OpenAI model: one run, not interactive, and without the Docker test run of item 4 (see Lab 3). See [what has been tested](../docs/lab-validation.md).
+> ⚠️ **Experimental lesson: treat the labs as field notes.** Partly run on December 1, 2026 (Windows 11, `sbx` 0.54.1): SSH; Zed 1.30.2 remote with the port forward; VS Code Remote-SSH with the Cline extension; the Cline CLI and the Aider kit. That day no agent finished the task: our Azure model rejected the requests of Cline and Aider (see Labs 2 and 3). On December 16, 2026 (`sbx` 0.57.0, OpenAI's `gpt-6-luna`) two agents did, each once and not interactively: the Cline CLI did the whole task, the tests with Docker included, and Aider did the code part (it said it could not run commands, so we ran the tests). Still not run: Zed's Agent Panel, the Cline extension with a model, and an interactive session. See [what has been tested](../docs/lab-validation.md).
 
 ## Trust contract
 
@@ -254,11 +254,13 @@ Then, inside the sandbox:
 ```bash
 sudo apt-get update && sudo apt-get install -y nodejs npm
 sudo npm install -g cline
-cline auth --provider openai-native --apikey "$OPENAI_API_KEY" --modelid gpt-5   # stores the placeholder, not your key
+cline auth --provider openai-native --apikey "$OPENAI_API_KEY" --modelid gpt-6-luna   # stores the placeholder, not your key
 cline --yolo "$(cat 05-your-editor/code/AGENT_TASK.md)"
 ```
 
-We got Node 20 and Cline 3.0.76. npm may warn that it skipped Cline's install scripts, and Cline prints `hostname: not found`; neither stopped it. (Node's official build did not start: the image has no `libatomic`.)
+We got Node 20 and Cline 3.0.77. npm may warn that it skipped Cline's install scripts, and Cline prints `hostname: not found`; neither stopped it. (Node's official build did not start: the image has no `libatomic`.)
+
+On December 16, 2026 (`sbx` 0.57.0) Cline finished the whole task with `gpt-6-luna` in 57 seconds: it changed the two files, built the image and ran the tests with Docker inside the sandbox, and left the changes uncommitted in the workspace. The 5 tests also passed on our host. Two things were not as written. The key came from the `shell-credentials` kit (`OPENAI_API_KEY` was `proxy-managed`), not from the custom secret of section 3. And we ran Cline through `sbx exec`, with no terminal: there, Cline 3.0.77 refuses a folder it does not trust, until you set `CLINE_TRUST_WORKSPACE=1`.
 
 `--yolo` auto-approves the agent's tools. Cline's own help describes it as *"DANGEROUS: use only in sandboxed environments"*. That's exactly where you are.
 
@@ -274,11 +276,13 @@ Aider isn't a built-in agent, but Docker publishes a community **kit** for it in
 sbx secret set openai
 ```
 
-**2.** From the **repository root**, start Aider in a new sandbox. The kit defaults to another provider's model, so pick an OpenAI model with Aider's own `--model` flag after `--`:
+**2.** From the **repository root**, start Aider in a new sandbox. The kit defaults to another provider's model, so pick an OpenAI model with Aider's own `--model` flag after `--`. We use `gpt-6-luna`, the cheapest on OpenAI's price list in December 2026. Aider 0.86.2 does not know it, so the second flag loads [two lines of settings](code/aider.model.settings.yml) for it (the note below says why):
 
 ```bash
-sbx run --name helpdesk-aider docker.io/sbx/aider-kit:latest -- --model gpt-4o
+sbx run --name helpdesk-aider docker.io/sbx/aider-kit:latest -- --model openai/gpt-6-luna --model-settings-file 05-your-editor/code/aider.model.settings.yml
 ```
+
+In a terminal, `sbx` first asked us to approve the kit's credentials for the providers we had not stored, `anthropic` and `gemini`. The default answer, `3`, is to start without them.
 
 > The kit is a *sandbox kit* (a full agent), so its reference goes where the agent name goes. `--kit` is only for *mixins* that add tools to a built-in agent. (The kit's own README still shows an older `--kit … aider` form.)
 
@@ -301,14 +305,9 @@ Those commits carry **your** name and email: `sbx` copies your global Git identi
 
 > **Using Azure OpenAI with the kit?** The kit's own `OPENAI_API_KEY` (a `proxy-managed` marker) hides a custom secret with the same name, so use `AIDER_OPENAI_API_KEY` and `AIDER_OPENAI_API_BASE`. Our request reached Azure with a valid token, but `gpt-6-luna` rejected the `temperature` 0 that Aider sends to models it does not know. The note below has a fix that worked with OpenAI; we have not tried it with Azure.
 
-> **A model Aider does not know?** Aider 0.86.2 sends `temperature` 0, and some newer models refuse it: `'temperature' does not support 0 with this model. Only the default (1) value is supported.` The fix comes from Docker's post below: a file named `.aider.model.settings.yml` in the home folder of the sandbox, with the same model name you give to `--model`:
+> **Why the settings file?** Aider 0.86.2 sends `temperature` 0 to models it does not know, and `gpt-6-luna` refuses it: `'temperature' does not support 0 with this model. Only the default (1) value is supported.` The file says `use_temperature: false` for that model, under the same name you give to `--model`. The fix comes from Docker's post below. For another model, change the name in both places.
 >
-> ```yaml
-> - name: openai/gpt-6-luna
->   use_temperature: false
-> ```
->
-> We ran it on `sbx` 0.57.0 (December 16, 2026) with this kit and `--model openai/gpt-6-luna`, in clone mode. Without the file: the error, and no change. With the file: Aider did items 1 to 3 of the task in 13 seconds for US$ 0.0005, and the 5 tests passed on our host after `git fetch`. It was one run, not interactive: we created the sandbox with `sbx create`, wrote the file with `sbx exec`, and ran Aider with `--message` through `sbx exec`. The file lives in the sandbox, so it goes away with it.
+> We ran this on `sbx` 0.57.0 (December 16, 2026). Without the file: the error, and no change. With it, and the whole task: Aider changed the two files and committed them in 25 seconds for US$ 0.0015. It did not do item 4: Aider answered that it could not run commands, and the kit's sandbox has no Docker engine. We ran that command on our host, and the 5 tests passed. It was one run, not interactive (`--message-file`, through `sbx exec`).
 
 > **Another way, from Docker's blog.** [How to Use Docker Sandboxes with Aider](https://www.docker.com/blog/docker-sandboxes-aider/) (December 8, 2026) does not use this kit. It installs Aider in a `shell` sandbox with the `shell-credentials` kit, in clone mode, with an Anthropic model. The `temperature` fix of the note above comes from it. The post was written on macOS with `sbx` 0.51.0. On Windows with `sbx` 0.57.0 we ran it twice with OpenAI models, `gpt-4.1-mini` and then `gpt-6-luna` with the fix: created from a terminal so we could approve only the `openai` credential, Aider added an endpoint and a test and committed them in the sandbox, and nothing reached our repository until `git fetch`. Created without a terminal before that approval, the sandbox got no credential, as the post warns. After it, a new sandbox got the key with no question.
 

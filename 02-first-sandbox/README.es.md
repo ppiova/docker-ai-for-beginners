@@ -8,7 +8,7 @@
 
 > ~25 minutos · CLI `sbx` · Docker corriendo (paso 4) · Sin API key
 >
-> Corrida de verdad en Windows 11 con `sbx` 0.54.1 (30 de noviembre de 2026) y de nuevo con 0.55.0 (2 de diciembre de 2026). Las salidas son de la segunda corrida, recortadas donde ves `...` y con rutas acortadas. Falta en macOS y Linux: mirá [qué está probado](../docs/lab-validation.md).
+> Corrida de verdad en Windows 11 con `sbx` 0.54.1 (30 de noviembre de 2026) de nuevo con 0.55.0 (2 de diciembre de 2026), y otra vez con 0.57.0 (16 de diciembre de 2026), con los mismos resultados. Las salidas son de la segunda corrida, con las dos líneas que cambian en 0.57.0 puestas al día, recortadas donde ves `...` y con rutas acortadas. Falta en macOS y Linux: mirá [qué está probado](../docs/lab-validation.md).
 
 > **¿Tenés solo 5 minutos?** Desde la raíz del repositorio, corré `./02-first-sandbox/code/policy-lab.sh` (en PowerShell, `02-first-sandbox\code\policy-lab.ps1`). Hace el Lab 1 de una vez, sin IA adentro: el Docker propio del sandbox, un sitio bloqueado, una regla que lo permite, un deny que gana, lo que permite Balanced y el log de red. Después borra el sandbox. Necesita `sbx` y Docker corriendo; si nunca usaste `sbx`, corré antes `sbx policy init balanced`.
 
@@ -120,6 +120,8 @@ sbx create --name policy-demo shell .
 ```
 
 ```text
+info: "shell" now ships as a kit; resolving docker.io/sbx/shell:latest
+
 SANDBOX
   Name:       policy-demo
   Agent:      shell
@@ -144,7 +146,7 @@ sbx exec policy-demo -- sh -c 'pwd; echo $HOME; id -un; ls -la ~/.ssh'
 ```
 
 ```text
-7.0.14-sailor.8-x86_64-4k
+7.0.14-sailor.15-x86_64-4k
 /c/Users/<user>/.../docker-ai-for-beginners/sample-app
 /home/agent
 agent

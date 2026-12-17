@@ -8,7 +8,7 @@
 
 > ~30 minutos · CLI `sbx` · Una cuenta para el agente
 >
-> Corrida el 30 de noviembre de 2026 con **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced), y el 6 de diciembre de 2026 con **Codex** 0.174.0 (`sbx` 0.55.0): la tarea, la revisión y el Lab 3. OpenCode **no** se corrió: mirá [qué está probado](../docs/lab-validation.md). No se muestran salidas de pasos que nadie corrió.
+> Corrida el 30 de noviembre de 2026 con **Claude Code** (Windows 11, `sbx` 0.54.1, Balanced), y el 6 de diciembre de 2026 con **Codex** 0.174.0 (`sbx` 0.55.0): la tarea, la revisión y el Lab 3. Codex 0.177.4 hizo las tres cosas de nuevo en `sbx` 0.57.0 (16 de diciembre de 2026), con los mismos resultados. OpenCode **no** se corrió: mirá [qué está probado](../docs/lab-validation.md). No se muestran salidas de pasos que nadie corrió.
 
 > **¿Tenés solo 5 minutos?** Guardá la credencial de tu agente ([Lab 1](#lab-1--credenciales-para-tu-agente-de-forma-segura)) y hacé los pasos 1 y 2 del [Lab 2](#lab-2--dejá-que-un-agente-mejore-el-helpdesk-assistant): creá el sandbox y buscá tu clave adentro. Vas a encontrar un marcador, `proxy-managed`, no tu clave. Dale la tarea al agente cuando tengas los 30 minutos, o borrá el sandbox como en [Limpieza](#limpieza).
 
@@ -188,7 +188,7 @@ sbx exec helpdesk -- printenv OPENAI_API_KEY
 proxy-managed
 ```
 
-El mismo marcador está en `~/.codex/auth.json`. En nuestras corridas (Codex 0.172.0 y 0.174.0 con una API key, `sbx` 0.55.0) el log de la política mostró a Codex llegando a `chatgpt.com` al arrancar, antes de su primera llamada a `api.openai.com`, y también a `github.com` y `ab.chatgpt.com`. No investigamos qué manda ahí.
+El mismo marcador está en `~/.codex/auth.json`. En nuestras corridas (Codex 0.172.0 y 0.174.0 con una API key, `sbx` 0.55.0) el log de la política mostró a Codex llegando a `chatgpt.com` al arrancar, antes de su primera llamada a `api.openai.com`, y también a `github.com` y `ab.chatgpt.com`. No investigamos qué manda ahí. En `sbx` 0.57.0, Codex 0.177.4 llegó a los mismos cuatro hosts.
 
 Ahora pasale al agente la tarea de [`code/AGENT_TASK.md`](code/AGENT_TASK.md). Copiala y pegala en el agente. En resumen: agregar los endpoints `/health` y `/faqs`, escribir tests y **correr los tests con Docker dentro del sandbox**.
 

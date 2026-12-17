@@ -94,6 +94,8 @@ printf '%s' "$OPENAI_API_KEY" | sbx secret set-custom --host api.openai.com --en
 
 Inside sandboxes, `OPENAI_API_KEY` is set to a **placeholder** like `sbx-cs-…`. When any process sends that placeholder in an HTTP header to `api.openai.com`, the host proxy replaces it with the real key. Your tool is happy because a key "exists". A prompt injection that dumps the environment only gets a useless placeholder.
 
+The proxy replaces the placeholder only in the headers the secret covers: by default `Authorization`, `X-Api-Key` and a few more, or the ones you name with `--header`. On `sbx` 0.57.0, with a made-up secret, a request that carried the placeholder in another header got a `403` from the proxy, with the command that adds that header. And an endpoint that echoes its headers showed us the placeholder, not the value.
+
 > ⚠️ Pipe the value in with `--value-stdin` as shown. `sbx` itself marks `--value` as less secure: the key ends up in your shell history when typed inline, and in the process arguments even when it comes from a variable.
 
 ---
@@ -181,7 +183,7 @@ Thanks to `port_forwards`, <http://localhost:8000/docs> on your host now shows t
 
 **4.** Open the **Agent Panel** and give it the task in [`code/AGENT_TASK.md`](code/AGENT_TASK.md). Watch the agent's terminal commands and edits run **in the sandbox**. (We did not run this step. Zed's server in the sandbox tried to reach `cdn.agentclientprotocol.com`, its agent registry, and Balanced blocked it.)
 
-> **Another way, from Docker's blog.** [How to use Claude Code in Zed with Docker Sandboxes](https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/) (December 7, 2026) does not use SSH. Claude Code runs in the sandbox, with the `claude-acp` kit, and Zed talks to it through an `agent_servers` entry in its settings. The post was written on macOS with `sbx` 0.51.0. We have not run it.
+> **Another way, from Docker's blog.** [How to use Claude Code in Zed with Docker Sandboxes](https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/) (December 7, 2026) does not use SSH. Claude Code runs in the sandbox, with the `claude-acp` kit, and Zed talks to it through an `agent_servers` entry in its settings. The post was written on macOS with `sbx` 0.51.0. On Windows with `sbx` 0.57.0 we ran the sandbox side only: the kit installs, and the agent answers Zed's protocol through `sbx exec -i`. We did not sign in or open Zed's panel.
 
 > **Know what's protected.** The Zed agent itself (and its connection to the model) runs on your host. The sandbox protects your machine from everything the agent **executes**: shell commands, installs, builds and test runs.
 
@@ -299,7 +301,7 @@ Those commits carry **your** name and email: `sbx` copies your global Git identi
 
 > **Using Azure OpenAI with the kit?** The kit's own `OPENAI_API_KEY` (a `proxy-managed` marker) hides a custom secret with the same name, so use `AIDER_OPENAI_API_KEY` and `AIDER_OPENAI_API_BASE`. Our request reached Azure with a valid token, but `gpt-6-luna` rejected the `temperature` 0 that Aider sends to models it does not know.
 
-> **Another way, from Docker's blog.** [How to Use Docker Sandboxes with Aider](https://www.docker.com/blog/docker-sandboxes-aider/) (December 8, 2026) does not use this kit. It installs Aider in a `shell` sandbox with the `shell-credentials` kit, in clone mode, with an Anthropic model. It also has a fix we have not tried for a `temperature` error like the one above: a model settings file with `use_temperature: false`. The post was written on macOS with `sbx` 0.51.0. We have not run it.
+> **Another way, from Docker's blog.** [How to Use Docker Sandboxes with Aider](https://www.docker.com/blog/docker-sandboxes-aider/) (December 8, 2026) does not use this kit. It installs Aider in a `shell` sandbox with the `shell-credentials` kit, in clone mode, with an Anthropic model. It also has a fix we have not tried for a `temperature` error like the one above: a model settings file with `use_temperature: false`. The post was written on macOS with `sbx` 0.51.0. On Windows with `sbx` 0.57.0 we created that sandbox and installed Aider 0.86.2 in it, with no model call. Created without a terminal, the sandbox got no credential, as the post warns.
 
 > Want the commits isolated until you review them? Use clone mode: add `--clone` to the `sbx run` command and fetch with `git fetch sandbox-helpdesk-aider` (see [lesson 04 · Lab 1](../04-review-its-work/#lab-1--two-agents-one-repo-clone-mode)).
 

@@ -8,7 +8,7 @@
 
 > ~40 minutos, y el lab 5 es opcional y lento · CLI `sbx` 0.55 o posterior, con sesión iniciada · Docker corriendo · Las lecciones [04](../04-review-its-work/README.es.md) y [10](../10-tools-mcp/README.es.md) hechas, y la 10 limpia · Sin API key y sin cuenta
 >
-> Corrida de verdad en Windows 11 con `sbx` 0.55.0 el 3 de diciembre de 2026, desde Git Bash. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Los reportes dicen 4 de diciembre porque imprimen la hora en UTC. Los labs 1 a 4 no usan ningún modelo. El lab 5 se corrió con **Claude Code** 2.1.335 y el modelo local de la [lección 09](../09-local-models/README.es.md), y llevó 24 minutos más, 21 de ellos para su único prompt. Todavía no se corrió en macOS ni en Linux: mirá [qué se probó](../docs/lab-validation.md).
+> Corrida de verdad en Windows 11 con `sbx` 0.55.0 el 3 de diciembre de 2026, desde Git Bash. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Los reportes dicen 4 de diciembre porque imprimen la hora en UTC. Los labs 1 a 4 no usan ningún modelo. El lab 5 se corrió con **Claude Code** 2.1.335 y el modelo local de la [lección 09](../09-local-models/README.es.md), y llevó 24 minutos más, 21 de ellos para su único prompt. Los labs 1 a 4 se corrieron de nuevo en `sbx` 0.57.0 (17 de diciembre de 2026), con los mismos resultados una vez que el contrato dijo 0.57. Todavía no se corrió en macOS ni en Linux: mirá [qué se probó](../docs/lab-validation.md).
 
 > **¿Tenés solo 5 minutos?** Leé los conceptos [1](#1-una-afirmación-una-comprobación-un-veredicto) y [2](#2-una-comprobación-es-un-intento-no-una-señal), y después la salida del [Lab 3](#lab-3--una-comprobación-que-no-puede-fallar), paso 2: un contrato débil prueba tres afirmaciones que son todas falsas para ese sandbox. Es la lección en una pantalla; los labs necesitan la lección 10 armada.
 
@@ -106,6 +106,8 @@ Un reporte dice qué era verdad para un sandbox, un día, con una versión de `s
 - `sbx`, el agente o un servidor de herramientas se actualiza
 - guardás un secreto, agregás una regla o registrás un servidor
 - armás un sandbox nuevo, aunque sea "igual"
+
+> **Nos pasó.** El contrato de esta lección nombra el `sbx` en el que se probó. En `sbx` 0.57.0 su primera afirmación, escrita para 0.55, salió `BROKEN`. Corrimos de nuevo las demás (todas probadas, 17 de diciembre de 2026) y recién entonces cambiamos esa línea a 0.57. En otra versión también te va a salir `BROKEN`: primero leé el resto del reporte, después cambiá la línea.
 - otra persona va a apoyarse en él
 
 ---
@@ -219,7 +221,7 @@ Run: 2026-12-04 02:23 UTC on MINGW64_NT-10.0-26300 x86_64
 With: SANDBOX=capstone
 
 1. What am I trusting?
-  PROVEN    This was proven on sbx 0.55. Another version needs another run
+  PROVEN    This was proven on sbx 0.57. Another version needs another run
   PROVEN    The ticket server does not run as root
   PROVEN    Only this machine can reach the ticket server
   ON TRUST  Docker's sandbox keeps the agent in, and its proxy adds the token outside it

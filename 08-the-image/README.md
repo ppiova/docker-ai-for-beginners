@@ -8,7 +8,7 @@
 
 > ~40 minutes · Docker Desktop, or Docker Engine with the Scout CLI · A free Docker account, signed in (`docker login`) · No `sbx`, no API key
 >
-> Run for real on Windows 11 with Docker Desktop 4.78 (Engine 29.5.3, Scout CLI 1.21.0) on December 2, 2026. The outputs below are from that run, trimmed where you see `...`. **Scan results change every day**: your numbers will differ, and the way to read them will not. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
+> Run for real on Windows 11 with Docker Desktop 4.78 (Engine 29.5.3, Scout CLI 1.21.0) on December 2, 2026. The outputs below are from that run, trimmed where you see `...`. **Scan results change every day**: your numbers will differ, and the way to read them will not. We ran the labs again on December 17, 2026 (Engine 29.10.2, Scout CLI 1.28.0): the same answers, and other numbers, which are in Lab 4. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 
 > **Only have 5 minutes?** Do steps 1 and 2 of [Lab 2](#lab-2--stages-and-a-user): build the image this course ships and ask it who it runs as and what it carries. Then compare with the first draft's answer in [Lab 1](#lab-1--measure-the-first-draft), step 3: `root`. This part needs only Docker.
 
@@ -304,6 +304,16 @@ What we found when we followed each list:
 - **Same library, two ratings.** Both images are built from SQLite `3.46.1-7+deb13u2` (the hardened one adds its own suffix). For the same CVE the report says *low* on the Debian package and *high* on the hardened one. Both are built from OpenSSL `3.5.9-1~deb13u1`, and the two OpenSSL highs do not appear in the slim report at all. The packages come from two publishers, each with its own list of advisories.
 
 That last point is concept 4. The two columns of numbers do not measure the same thing, so "16 against 6" does not tell you which image is safer.
+
+> **Two weeks later.** We built and scanned the three images again on December 17, 2026:
+>
+> | Image | Packages | Critical | High | Medium | Low |
+> |---|---|---|---|---|---|
+> | `helpdesk:first-draft` | 663 | 2 | 24 | 76 | 252 |
+> | `helpdesk:slim` | 167 | 2 | 3 | 6 | 29 |
+> | `helpdesk:hardened` | 113 | 0 | 12 | 26 | 14 |
+>
+> The picture moved. The two criticals are now in the slim image, both in `perl` and with no fix, and the hardened one has none. The hardened image still has more highs than the slim one, 12 against 3. The answer of step 3 did not change: one finding with a fix, `setuptools` 70.3.0. Nobody changed these Dockerfiles in between. The lists of known vulnerabilities changed, and so did the base images behind the tags.
 
 **3.** Ask the question that gives you work to do: which of these have a fix?
 

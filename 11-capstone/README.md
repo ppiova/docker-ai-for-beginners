@@ -8,7 +8,7 @@
 
 > ~40 minutes, and Lab 5 is optional and slow · `sbx` CLI 0.55 or later, signed in · Docker running · Lessons [04](../04-review-its-work/) and [10](../10-tools-mcp/) done, and lesson 10 cleaned up · No API key and no account
 >
-> Run for real on Windows 11 with `sbx` 0.55.0 on December 3, 2026, from Git Bash. The outputs below are from that run, trimmed where you see `...`. The reports say December 4 because they print the time in UTC. Labs 1 to 4 use no model at all. Lab 5 was run with **Claude Code** 2.1.335 on the local model of [lesson 09](../09-local-models/), and took 24 minutes more, 21 of them for its one prompt. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
+> Run for real on Windows 11 with `sbx` 0.55.0 on December 3, 2026, from Git Bash. The outputs below are from that run, trimmed where you see `...`. The reports say December 4 because they print the time in UTC. Labs 1 to 4 use no model at all. Lab 5 was run with **Claude Code** 2.1.335 on the local model of [lesson 09](../09-local-models/), and took 24 minutes more, 21 of them for its one prompt. Labs 1 to 4 were run again on `sbx` 0.57.0 (December 17, 2026), with the same results once the contract said 0.57. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 
 > **Only have 5 minutes?** Read concepts [1](#1-a-claim-a-check-a-verdict) and [2](#2-a-check-is-an-attempt-not-a-sign), then the output of [Lab 3](#lab-3--a-check-that-cannot-fail), step 2: a weak contract proves three claims that are all false for that sandbox. That is the lesson in one screen; the labs need lesson 10 set up.
 
@@ -106,6 +106,8 @@ A report says what was true for one sandbox, on one day, with one version of `sb
 - `sbx`, the agent or a tool server gets an update
 - you store a secret, add a rule or register a server
 - you make a new sandbox, even "the same way"
+
+> **It happened to us.** The contract of this lesson names the `sbx` it was proven on. On `sbx` 0.57.0 its first claim, written for 0.55, came out `BROKEN`. We ran the other claims again (all proven, December 17, 2026) and only then changed that line to 0.57. On another version it will be `BROKEN` for you too: read the rest of the report first, then change the line.
 - somebody else is going to rely on it
 
 ---
@@ -219,7 +221,7 @@ Run: 2026-12-04 02:23 UTC on MINGW64_NT-10.0-26300 x86_64
 With: SANDBOX=capstone
 
 1. What am I trusting?
-  PROVEN    This was proven on sbx 0.55. Another version needs another run
+  PROVEN    This was proven on sbx 0.57. Another version needs another run
   PROVEN    The ticket server does not run as root
   PROVEN    Only this machine can reach the ticket server
   ON TRUST  Docker's sandbox keeps the agent in, and its proxy adds the token outside it

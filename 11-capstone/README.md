@@ -712,6 +712,7 @@ You do not know. The report is about one sandbox, one day and one version of <co
 
 - [Docker Sandboxes documentation](https://docs.docker.com/ai/sandboxes/): the [network policy](https://docs.docker.com/ai/sandboxes/security/policy/), [credentials](https://docs.docker.com/ai/sandboxes/configuration/credentials/) and the [MCP gateway](https://docs.docker.com/ai/sandboxes/mcp-gateway/), which is where every check of this lesson comes from
 - [What has been tested](../docs/lab-validation.md) in this course, and what has not: the same idea, applied to the lessons
+- [Prove your AI agent guardrails work](https://www.docker.com/blog/prove-your-ai-agent-guardrails-work/) (Docker blog, November 25, 2026): the same idea with organization policies and audit events
 
 ## Next lesson
 

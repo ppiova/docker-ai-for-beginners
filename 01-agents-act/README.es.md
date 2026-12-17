@@ -193,6 +193,7 @@ Git no versiona el contenido de `.git/`. Ahí viven los hooks y la configuració
 ## Recursos
 
 - [Meet the New Docker: Built to Run on Trust](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/) (blog de Docker, 19 de noviembre de 2026)
+- [Docker Sandboxes vs. Containers: Key Differences](https://www.docker.com/blog/docker-sandboxes-vs-containers/) (blog de Docker, 5 de noviembre de 2026)
 - [Modelo de seguridad de Docker Sandboxes](https://docs.docker.com/ai/sandboxes/security/)
 
 ## Próxima lección

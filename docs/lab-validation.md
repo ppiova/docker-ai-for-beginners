@@ -4,6 +4,8 @@ What has been checked, how, and what nobody has run yet.
 
 > ⚠️ **Lessons 01 to 04 and 07 to 11 have been run on Windows. 04 and 07 used a real Microsoft Foundry resource. 05 has been run in part, and 06 has not been run at all.**
 
+> The outputs in the lessons come from `sbx` 0.54.1 and 0.55.0. Releases 0.55.2, 0.56.0 and 0.57.0 came out after those runs, and nobody has run the labs on them yet. CI checks every `sbx` command of the course against the newest release.
+
 ## Run for real
 
 | What | Where | When |

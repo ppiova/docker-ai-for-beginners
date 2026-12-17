@@ -181,6 +181,8 @@ Gracias a `port_forwards`, <http://localhost:8000/docs> en tu host muestra la AP
 
 **4.** Abrí el **Agent Panel** y pasale la tarea de [`code/AGENT_TASK.md`](code/AGENT_TASK.md). Vas a ver que los comandos de terminal y las ediciones del agente corren **en el sandbox**. (Este paso no lo corrimos. El servidor de Zed en el sandbox intentó llegar a `cdn.agentclientprotocol.com`, su registro de agentes, y Balanced lo bloqueó.)
 
+> **Otro camino, del blog de Docker.** [How to use Claude Code in Zed with Docker Sandboxes](https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/) (7 de diciembre de 2026) no usa SSH. Claude Code corre en el sandbox, con el kit `claude-acp`, y Zed le habla por una entrada `agent_servers` en su configuración. El post se escribió en macOS con `sbx` 0.51.0. No lo corrimos.
+
 > **Sabé qué está protegido.** El agente de Zed (y su conexión con el modelo) corre en tu host. El sandbox protege tu máquina de todo lo que el agente **ejecuta**: comandos de shell, instalaciones, builds y tests.
 
 <details>
@@ -297,6 +299,8 @@ Esos commits llevan **tu** nombre y email: `sbx` copia tu identidad global de Gi
 
 > **¿Usás Azure OpenAI con el kit?** El `OPENAI_API_KEY` propio del kit (un marcador `proxy-managed`) tapa a un custom secret con el mismo nombre, así que usá `AIDER_OPENAI_API_KEY` y `AIDER_OPENAI_API_BASE`. Nuestro pedido llegó a Azure con un token válido, pero `gpt-6-luna` rechazó el `temperature` 0 que Aider manda a los modelos que no conoce.
 
+> **Otro camino, del blog de Docker.** [How to Use Docker Sandboxes with Aider](https://www.docker.com/blog/docker-sandboxes-aider/) (8 de diciembre de 2026) no usa este kit. Instala Aider en un sandbox `shell` con el kit `shell-credentials`, en clone mode, con un modelo de Anthropic. También trae un arreglo que no probamos para un error de `temperature` como el de arriba: un archivo de configuración del modelo con `use_temperature: false`. El post se escribió en macOS con `sbx` 0.51.0. No lo corrimos.
+
 > ¿Querés que los commits queden aislados hasta revisarlos? Usá clone mode: agregá `--clone` al `sbx run` y traelos con `git fetch sandbox-helpdesk-aider` (ver [lección 04 · Lab 1](../04-review-its-work/README.es.md#lab-1--dos-agentes-un-repo-clone-mode)).
 
 ### Limpieza
@@ -361,8 +365,10 @@ Arrancar el sandbox de Aider en **clone mode** (`--clone`): los commits quedan e
 - [Integraciones con editores y apps (SSH)](https://docs.docker.com/ai/sandboxes/integrations/) y [VS Code](https://docs.docker.com/ai/sandboxes/integrations/vscode/)
 - [Custom secrets](https://docs.docker.com/ai/sandboxes/configuration/credentials/#custom-secrets)
 - [Desarrollo remoto en Zed](https://zed.dev/docs/remote-development)
+- [How to use Claude Code in Zed with Docker Sandboxes](https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/) (blog de Docker, 7 de diciembre de 2026)
 - [CLI de Cline](https://github.com/cline/cline/tree/main/apps/cli)
 - [Kit de Aider](https://github.com/docker/sbx-kits-contrib/tree/main/aider) · [Docs de Aider](https://aider.chat/docs/)
+- [How to Use Docker Sandboxes with Aider](https://www.docker.com/blog/docker-sandboxes-aider/) (blog de Docker, 8 de diciembre de 2026)
 - [Kits de la comunidad (sbx-kits-contrib)](https://github.com/docker/sbx-kits-contrib)
 
 ## Próxima lección

@@ -95,6 +95,7 @@ The three pillars, a trusted runtime, a trusted ecosystem and a trusted supply c
 ## Resources
 
 - [Docker Sandboxes documentation](https://docs.docker.com/ai/sandboxes/) and [releases](https://github.com/docker/sbx-releases)
+- From the Docker blog: [Docker Sandboxes vs. Containers](https://www.docker.com/blog/docker-sandboxes-vs-containers/) and [Why MicroVMs](https://www.docker.com/blog/why-microvms-the-architecture-behind-docker-sandboxes/)
 - [Docker for Local AI Development](https://www.linkedin.com/learning/docker-for-local-ai-app-development-build-lightweight-containerized-ai-applications) by [Rami Krispin](https://www.linkedin.com/in/rami-krispin/) (LinkedIn Learning)
 - [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) and [MCP for Beginners](https://github.com/microsoft/mcp-for-beginners) by Microsoft, which inspired the format of this course
 

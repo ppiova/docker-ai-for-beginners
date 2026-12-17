@@ -537,7 +537,7 @@ Only the gateway's own two tools are left, and `mcp-add` is not one of them. A s
 
 ### Lab 6 · An agent uses the tool (optional)
 
-Labs 1 to 5 used no model, so what you saw is what any program in the sandbox can do. Now put an agent there. To keep this lesson free of API keys we used the local model of [lesson 09](../09-local-models/), `qwen3.5:4b`. Do that lesson first: it says what `--model` does and what it leaves on your disk.
+Labs 1 to 5 used no model, so what you saw is what any program in the sandbox can do. Now put an agent there. To keep this lesson free of API keys we used a local model, `qwen3.5:4b`. Do [lesson 09](../09-local-models/) first: it says what `--model` does and what it leaves on your disk.
 
 It is slow. On our machine, with no GPU, the two prompts below took 20 and 26 minutes. With the agent account of [lesson 03](../03-agent-at-work/) you can leave out the first command and `--model qwen3.5:4b`. With a Claude subscription, also add `--deny-network mcp-proxy.anthropic.com`, as in lesson 03: without it the sandbox gets the connectors of your account besides this one server. We did not run it that way.
 

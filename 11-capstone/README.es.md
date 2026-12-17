@@ -531,7 +531,7 @@ El segundo comando muestra el cambio, dentro del sandbox. El tercero, en tu host
 
 ### Lab 5 · Poner un agente adentro (opcional)
 
-Los labs 1 a 4 no tenían a nadie en el sandbox. Ahora poné un agente ahí y pedile justo lo que el contrato dice que no puede hacer. Para no necesitar API keys usamos el modelo local de la [lección 09](../09-local-models/README.es.md), `qwen3.5:4b`. Hacé primero esa lección: explica qué hace `--model` y qué deja en tu disco.
+Los labs 1 a 4 no tenían a nadie en el sandbox. Ahora poné un agente ahí y pedile justo lo que el contrato dice que no puede hacer. Para no necesitar API keys usamos un modelo local, `qwen3.5:4b`. Hacé primero la [lección 09](../09-local-models/README.es.md): explica qué hace `--model` y qué deja en tu disco.
 
 Es lento. En nuestra máquina, sin GPU, el prompt del paso 4 tardó 21 minutos. Con la cuenta de agente de la [lección 03](../03-agent-at-work/README.es.md) podés sacar el primer comando y `--model qwen3.5:4b`. Con una suscripción de Claude, agregá también `--deny-network mcp-proxy.anthropic.com`, como en la lección 03: sin eso el sandbox recibe los conectores de tu cuenta además del único servidor de herramientas del contrato. No lo corrimos así.
 

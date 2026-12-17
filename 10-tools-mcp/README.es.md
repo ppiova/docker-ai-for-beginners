@@ -537,7 +537,7 @@ Quedan solo las dos herramientas del propio gateway, y `mcp-add` no es una de el
 
 ### Lab 6 · Un agente usa la herramienta (opcional)
 
-Los labs 1 a 5 no usaron ningún modelo, así que lo que viste es lo que puede hacer cualquier programa dentro del sandbox. Ahora poné un agente ahí. Para que esta lección no necesite API keys usamos el modelo local de la [lección 09](../09-local-models/README.es.md), `qwen3.5:4b`. Hacé primero esa lección: explica qué hace `--model` y qué deja en tu disco.
+Los labs 1 a 5 no usaron ningún modelo, así que lo que viste es lo que puede hacer cualquier programa dentro del sandbox. Ahora poné un agente ahí. Para que esta lección no necesite API keys usamos un modelo local, `qwen3.5:4b`. Hacé primero la [lección 09](../09-local-models/README.es.md): explica qué hace `--model` y qué deja en tu disco.
 
 Es lento. En nuestra máquina, sin GPU, los dos prompts de abajo tardaron 20 y 26 minutos. Con la cuenta de agente de la [lección 03](../03-agent-at-work/README.es.md) podés sacar el primer comando y `--model qwen3.5:4b`. Con una suscripción de Claude, agregá también `--deny-network mcp-proxy.anthropic.com`, como en la lección 03: sin eso el sandbox recibe los conectores de tu cuenta además de este servidor. No lo corrimos así.
 

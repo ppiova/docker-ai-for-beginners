@@ -11,6 +11,8 @@
 > Run for real on Windows 11 with `sbx` 0.54.1: clone mode with the `shell` agent and with Claude Haiku 5.5 on Microsoft Foundry ([lesson 07](../07-azure-foundry/)), and `sbx env`. Not run yet: an interactive session, `sbx env run` attached to the agent, and direct mode with a real coding agent. See [what has been tested](../docs/lab-validation.md).
 >
 > The outputs in the labs are from a later run on `sbx` 0.55.0 (December 2, 2026) with the `shell` agent: we made the commit by hand inside the sandbox instead of asking an agent, so the diff you see is ours. Output is trimmed where you see `...` and paths are shortened.
+>
+> Run again on `sbx` 0.57.0 (December 16, 2026) with Codex 0.177.4: Lab 1 in clone mode gave the same outputs, the first `git fetch` brought the agent's commit, and 12 tests passed on our host. The hook test of concept 2 gave the same results in both modes. `sbx env plan` printed the same plan; `sbx env run` was not run in a terminal.
 
 > **Only have 5 minutes?** No agent account needed. From the repository root, create a clone-mode sandbox with the `shell` agent and try to write to your repository from inside it:
 >

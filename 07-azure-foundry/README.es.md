@@ -8,7 +8,7 @@
 
 > ~45 minutos · *Opcional* · CLI `sbx` 0.54+ · Azure CLI · Una suscripción **paga** de Azure con un deployment de Claude en Microsoft Foundry
 >
-> Corrida el 30 de noviembre de 2026 contra un recurso real de Foundry con las claves desactivadas (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). Corrida de nuevo el 17 de diciembre de 2026, labs 1 a 4 y la limpieza, en `sbx` 0.57.0 con Claude Code 2.1.351 y Claude Haiku 4.5 (Haiku 5.5 ya no estaba en el catálogo de Foundry de nuestras regiones). El Lab 4 corrió en modo no interactivo las dos veces. La renovación del token y los desafíos **no** se corrieron: mirá [qué está probado](../docs/lab-validation.md).
+> Corrida el 30 de noviembre de 2026 contra un recurso real de Foundry con las claves desactivadas (Claude Haiku 5.5, Windows 11, Git Bash, `sbx` 0.54.1, Claude Code 2.1.332). Corrida de nuevo el 17 de diciembre de 2026, labs 1 a 4 y la limpieza, en `sbx` 0.57.0 con Claude Code 2.1.351 y Claude Haiku 4.5 (Haiku 5.5 ya no estaba en el catálogo de Foundry de nuestras regiones). El Lab 4 corrió en modo no interactivo las dos veces, y en 0.57.0 también como sesión interactiva con `/status`. La renovación del token y los desafíos **no** se corrieron: mirá [qué está probado](../docs/lab-validation.md).
 
 > **¿Tenés solo 5 minutos?** Los labs necesitan una suscripción paga de Azure. Leé los conceptos [1](#1-el-token-queda-en-tu-host) y [2](#2-la-trampa-az-login-dentro-del-sandbox): dónde vive el token, y el único comando dentro del sandbox que lo desharía.
 
@@ -196,13 +196,22 @@ De acá en adelante **pagás los tokens**. Arrancá el agente y pedile algo chic
 sbx run --name foundry
 ```
 
-Adentro, `/status` debería decir que el proveedor de API es Microsoft Foundry. Después mirá el tráfico desde tu host:
+La sesión arranca con *bypass permissions* activado: el límite es el sandbox. Adentro, `/status` debería mostrar Foundry y tu deployment. Entre otras líneas obtuvimos:
+
+```text
+  API provider:                Microsoft Foundry
+  Microsoft Foundry resource:  my-foundry-resource
+  Model:                       Default (claude-haiku-4-5)
+  MCP servers:                 1 connected · /mcp
+```
+
+Después mirá el tráfico desde tu host:
 
 ```bash
 sbx policy log foundry
 ```
 
-Los pedidos al modelo van a tu recurso, y a ningún otro lado. `api.anthropic.com` aparece solo entre los pedidos bloqueados. En `sbx` 0.54.1 vimos además un pedido **permitido** a ese destino en el momento en que se creaba el sandbox, cada vez que miramos, y nunca supimos qué era. En 0.57.0 no apareció.
+Los pedidos al modelo van a tu recurso, y a ningún otro lado. `api.anthropic.com` aparece solo entre los pedidos bloqueados. En `sbx` 0.54.1 vimos además un pedido **permitido** a ese destino en el momento en que se creaba el sandbox, cada vez que miramos, y nunca supimos qué era. En 0.57.0 no apareció. La sesión interactiva además llegó a `downloads.claude.ai` y `raw.githubusercontent.com`, que Balanced permite: Claude Code se actualizó solo en el sandbox, de 2.1.351 a 2.1.352.
 
 Pedimos esa explicación solo con herramientas de lectura. Tardó 2 turnos y 7 segundos, y Claude Code estimó el costo en US$ 0,043. Compará sus números con las métricas de tu recurso en Azure (tardaron unos 10 minutos en aparecer):
 
@@ -216,6 +225,8 @@ output tokens               393    OutputTokens                 393
 ```
 
 **`InputTokens` y `TotalTokens` dejan afuera los tokens en caché**, que eran casi toda la entrada y la mayor parte del costo. Sumá las dos métricas de caché antes de estimar tu factura.
+
+La misma pregunta en la sesión interactiva costó casi lo mismo (US$ 0,0434 en `/cost`, con 951 tokens de entrada en lugar de 18), pero tardó 1 minuto 19 segundos en lugar de 7.
 
 Antes de confiar en cualquier cambio, revisá `.git` y `sbxenv.yaml` como en la [lección 03](../03-agent-at-work/README.es.md), Lab 2.
 

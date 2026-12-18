@@ -10,7 +10,7 @@
 >
 > **An extra lesson, after the capstone.** Lessons 00 to 11 are about the agent. This one is about your app: the agent of [lesson 09](../09-local-models/) ran on a local model; here the HelpDesk app does. Run for real on Windows 11 with Docker Desktop 4.103.0, Docker Model Runner 1.2.11 and Compose 5.8.1, on December 17, 2026, on a machine with 8 CPU threads, 32 GB of memory and **no GPU**. The outputs below are from that run, trimmed where you see `...`. Your times will differ. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 
-> **Only have 5 minutes?** Read [concept 2](#2-pick-the-model-for-the-job-not-the-biggest-one): the model that did the agent's task in lesson 09 took 14 to 18 seconds per answer here, and a model a third of its size took 2 to 4. Then read [Lab 5](#lab-5--who-else-can-talk-to-it): any container on your machine can call the model, with no key.
+> **Only have 5 minutes?** Read [concept 2](#2-pick-the-model-for-the-job-not-the-biggest-one): the model that did the agent's task in lesson 09 took 14 to 18 seconds per answer here, and a model a third of its size took 2 to 4. Then read [Lab 5](#lab-5--any-container-can-call-the-model-and-it-keeps-the-prompts): any container on your machine can call the model, with no key.
 
 ## Introduction
 
@@ -39,7 +39,7 @@ Here the app itself answers from a local model. Docker Model Runner serves the m
 
 ## Concepts
 
-### 1. Who serves the model
+### 1. Docker Model Runner serves the model, Compose hands it to your app
 
 Docker Model Runner is part of Docker Desktop. It pulls models from Docker Hub like images, and serves them with llama.cpp, on your CPU or your GPU. It speaks the OpenAI API, so most app code needs only an address and a model name.
 
@@ -81,7 +81,7 @@ The app first turns the question into numbers with an embedding model and finds 
 
 The line between "close enough" and "too far" is a number you measure, not one you guess. Lab 4 measures it.
 
-### 4. Thinking costs time
+### 4. Turn thinking off for short answers
 
 Many new models write hidden reasoning before the answer. For a one-FAQ answer that is only waiting. The app turns it off, and Lab 2 shows the difference.
 
@@ -164,7 +164,7 @@ ready
 
 31 seconds, most of them loading the model. Before the word, the model wrote a plan for it. Lab 2 turns that off.
 
-### Lab 2 · The API on your machine
+### Lab 2 · Call the model like the OpenAI API, and turn thinking off
 
 **1.** Model Runner answers on `localhost:12434` with the OpenAI API:
 
@@ -200,9 +200,9 @@ curl -s http://localhost:12434/engines/v1/chat/completions -H 'Content-Type: app
 {"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"ready"}}],...,"usage":{"completion_tokens":2,"prompt_tokens":16,"total_tokens":18,...
 ```
 
-Two tokens, every time we tried. On the FAQ questions of Lab 3 this took an answer from 13 to 16 seconds down to 3 to 8. `chat_template_kwargs` is passed to the model's template; `gpt-oss:20b` ignored it in our runs.
+Two tokens, every time we tried. In our first tries, on the FAQ questions of Lab 3, this took an answer from 13 to 16 seconds down to 3 to 8; the finished service answered in 2 to 4 ([concept 2](#2-pick-the-model-for-the-job-not-the-biggest-one)). `chat_template_kwargs` is passed to the model's template; `gpt-oss:20b` ignored it in our runs.
 
-### Lab 3 · Your app, wired with `models:`
+### Lab 3 · Give the HelpDesk app a model with `models:`
 
 The service is in [`code/`](code/): [`server.py`](code/server.py) (standard library only), its [`Dockerfile`](code/Dockerfile) and [`compose.yaml`](code/compose.yaml). The FAQs are the sample app's.
 
@@ -262,7 +262,7 @@ curl -s "http://127.0.0.1:8080/ask?q=C%C3%B3mo%20cambio%20mi%20contrase%C3%B1a"
 
 The first took 20 seconds, loading both models; the same question again took 2. The phone number got "I don't know" in under a second, with no model asked (`"model": null`). The question in Spanish was answered in Spanish, from an English FAQ.
 
-### Lab 4 · Where "close enough" ends
+### Lab 4 · Choose when the app says "I don't know"
 
 **1.** `score` is how close the closest FAQ was. Ask two questions the FAQ answers, in other words, and two it does not:
 
@@ -301,7 +301,7 @@ The model got the FAQ about passwords, and said it did not know. Good. But the r
 docker compose -f 12-app-local-model/code/compose.yaml up -d --wait
 ```
 
-### Lab 5 · Who else can talk to it?
+### Lab 5 · Any container can call the model, and it keeps the prompts
 
 **1.** The model server keeps what it was asked:
 
@@ -347,7 +347,7 @@ docker model inspect ai/gemma4:e2b-qat
 
 Before Lab 3 this model had one tag. Pulling it by digest added `gemma4:latest`. On Docker Hub, `ai/gemma4:latest` was another model that day (digest `sha256:0223c5ed...`, 7.3 GB). On your machine, `ai/gemma4:latest` now means the small one. The digest in `compose.yaml` is what you can trust, as in lesson 08.
 
-### Lab 6 · A bigger model, the same job
+### Lab 6 · A bigger model: five times slower, no better answers
 
 **1.** [`compose.bigger.yaml`](code/compose.bigger.yaml) swaps the chat model for `gpt-oss:20b`, the model of lesson 09's agent. Start the service with it:
 
@@ -355,7 +355,7 @@ Before Lab 3 this model had one tag. Pulling it by digest added `gemma4:latest`.
 docker compose -f 12-app-local-model/code/compose.yaml -f 12-app-local-model/code/compose.bigger.yaml up -d --wait
 ```
 
-If you do not have it, Compose downloads 12.11 GB first: 3 minutes 26 seconds for us.
+Compose downloads 12.11 GB first, even if you pulled `gpt-oss:20b` with `llmman` in lesson 09 (the two do not share files): 3 minutes 26 seconds for us.
 
 **2.** Ask the same questions:
 
@@ -394,8 +394,10 @@ Models stay loaded for a few minutes after their last request. The embedding mod
 ```bash
 docker compose -f 12-app-local-model/code/compose.yaml down
 docker model unload --all
-docker model rm ai/gpt-oss:20b
+docker model rm ai/gpt-oss:latest
 ```
+
+A model pulled by digest gets the `latest` tag (Lab 5), so that is the name to remove. If you also pulled `ai/gpt-oss:20b` yourself, remove that tag too. `docker model ls` should not list `gpt-oss` any more.
 
 Keep `gemma4` and `embeddinggemma-2` if you will do the challenges. `docker model df` is not a good guide to what is left: it said 38.50 GB while the model folder held 18 GB.
 

@@ -48,8 +48,10 @@ def post(url, body):
 
 
 def cosine(a, b):
-    dot = sum(x * y for x, y in zip(a, b))
-    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
+    norm = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))
+    if norm == 0:  # an all-zero vector is close to nothing
+        return 0.0
+    return sum(x * y for x, y in zip(a, b)) / norm
 
 
 class Helpdesk:
@@ -105,6 +107,8 @@ def make_handler(helpdesk):
                 return self.reply(200, helpdesk.ask(q))
             except OSError as exc:  # the model server is down or unreachable
                 return self.reply(502, {"error": f"model server: {exc}"})
+            except (ValueError, LookupError, TypeError) as exc:  # it answered something else
+                return self.reply(502, {"error": f"model server: unexpected answer ({exc!r})"})
 
         def reply(self, status, body):
             data = json.dumps(body).encode()

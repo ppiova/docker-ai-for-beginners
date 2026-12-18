@@ -10,7 +10,7 @@
 >
 > **Una lección extra, después del capstone.** Las lecciones 00 a 11 tratan del agente. Esta trata de tu app: el agente de la [lección 09](../09-local-models/README.es.md) corrió con un modelo local; acá lo hace la app HelpDesk. Corrida de verdad en Windows 11 con Docker Desktop 4.103.0, Docker Model Runner 1.2.11 y Compose 5.8.1, el 17 de diciembre de 2026, en una máquina con 8 hilos de CPU, 32 GB de memoria y **sin GPU**. Las salidas de abajo son de esa corrida, recortadas donde ves `...`. Tus tiempos van a ser otros. Todavía no se corrió en macOS ni en Linux: mirá [qué está probado](../docs/lab-validation.md).
 
-> **¿Tenés solo 5 minutos?** Leé el [concepto 2](#2-elegí-el-modelo-para-el-trabajo-no-el-más-grande): el modelo que hizo la tarea del agente en la lección 09 tardó acá 14 a 18 segundos por respuesta, y uno de un tercio de su tamaño tardó 2 a 4. Después leé el [Lab 5](#lab-5--quién-más-le-puede-hablar): cualquier contenedor de tu máquina puede llamar al modelo, sin key.
+> **¿Tenés solo 5 minutos?** Leé el [concepto 2](#2-elegí-el-modelo-para-el-trabajo-no-el-más-grande): el modelo que hizo la tarea del agente en la lección 09 tardó acá 14 a 18 segundos por respuesta, y uno de un tercio de su tamaño tardó 2 a 4. Después leé el [Lab 5](#lab-5--cualquier-contenedor-puede-llamar-al-modelo-y-el-modelo-guarda-los-prompts): cualquier contenedor de tu máquina puede llamar al modelo, sin key.
 
 ## Introducción
 
@@ -39,7 +39,7 @@ Acá la que responde con un modelo local es la app. Docker Model Runner sirve el
 
 ## Conceptos
 
-### 1. Quién sirve el modelo
+### 1. Docker Model Runner sirve el modelo, Compose se lo da a tu app
 
 Docker Model Runner es parte de Docker Desktop. Baja modelos de Docker Hub como imágenes, y los sirve con llama.cpp, en tu CPU o en tu GPU. Habla la API de OpenAI, así que la mayoría del código de una app solo necesita una dirección y un nombre de modelo.
 
@@ -81,7 +81,7 @@ La app primero convierte la pregunta en números con un modelo de embeddings, y 
 
 La línea entre "suficientemente cerca" y "demasiado lejos" es un número que se mide, no que se adivina. El Lab 4 lo mide.
 
-### 4. Pensar cuesta tiempo
+### 4. Apagá el razonamiento para respuestas cortas
 
 Muchos modelos nuevos escriben un razonamiento oculto antes de la respuesta. Para responder con una FAQ eso es solo espera. La app lo apaga, y el Lab 2 muestra la diferencia.
 
@@ -164,7 +164,7 @@ ready
 
 31 segundos, casi todos cargando el modelo. Antes de la palabra, el modelo escribió un plan para decirla. El Lab 2 lo apaga.
 
-### Lab 2 · La API en tu máquina
+### Lab 2 · Llamá al modelo como a la API de OpenAI, y apagá el razonamiento
 
 **1.** Model Runner responde en `localhost:12434` con la API de OpenAI:
 
@@ -200,9 +200,9 @@ curl -s http://localhost:12434/engines/v1/chat/completions -H 'Content-Type: app
 {"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"ready"}}],...,"usage":{"completion_tokens":2,"prompt_tokens":16,"total_tokens":18,...
 ```
 
-Dos tokens, todas las veces que probamos. Con las preguntas de la FAQ del Lab 3 esto bajó una respuesta de 13 a 16 segundos a 3 a 8. `chat_template_kwargs` se le pasa a la plantilla del modelo; `gpt-oss:20b` lo ignoró en nuestras corridas.
+Dos tokens, todas las veces que probamos. En nuestras primeras pruebas, con las preguntas de la FAQ del Lab 3, esto bajó una respuesta de 13 a 16 segundos a 3 a 8; el servicio terminado respondió en 2 a 4 ([concepto 2](#2-elegí-el-modelo-para-el-trabajo-no-el-más-grande)). `chat_template_kwargs` se le pasa a la plantilla del modelo; `gpt-oss:20b` lo ignoró en nuestras corridas.
 
-### Lab 3 · Tu app, conectada con `models:`
+### Lab 3 · Dale un modelo a la app HelpDesk con `models:`
 
 El servicio está en [`code/`](code/): [`server.py`](code/server.py) (solo biblioteca estándar), su [`Dockerfile`](code/Dockerfile) y [`compose.yaml`](code/compose.yaml). Las FAQs son las de la app de ejemplo.
 
@@ -262,7 +262,7 @@ curl -s "http://127.0.0.1:8080/ask?q=C%C3%B3mo%20cambio%20mi%20contrase%C3%B1a"
 
 La primera tardó 20 segundos, cargando los dos modelos; la misma pregunta otra vez tardó 2. El teléfono recibió "no sé" en menos de un segundo, sin preguntarle a ningún modelo (`"model": null`). La pregunta en español se respondió en español, con una FAQ en inglés.
 
-### Lab 4 · Dónde termina "suficientemente cerca"
+### Lab 4 · Elegí cuándo la app dice "no sé"
 
 **1.** `score` es qué tan cerca estaba la FAQ más cercana. Hacé dos preguntas que la FAQ responde, con otras palabras, y dos que no:
 
@@ -301,7 +301,7 @@ El modelo recibió la FAQ de contraseñas, y dijo que no sabía. Bien. Pero la r
 docker compose -f 12-app-local-model/code/compose.yaml up -d --wait
 ```
 
-### Lab 5 · ¿Quién más le puede hablar?
+### Lab 5 · Cualquier contenedor puede llamar al modelo, y el modelo guarda los prompts
 
 **1.** El servidor de modelos guarda lo que le preguntaron:
 
@@ -347,7 +347,7 @@ docker model inspect ai/gemma4:e2b-qat
 
 Antes del Lab 3 este modelo tenía un tag. Bajarlo por digest le sumó `gemma4:latest`. En Docker Hub, `ai/gemma4:latest` era ese día otro modelo (digest `sha256:0223c5ed...`, 7,3 GB). En tu máquina, `ai/gemma4:latest` ahora quiere decir el chico. Lo confiable es el digest de `compose.yaml`, como en la lección 08.
 
-### Lab 6 · Un modelo más grande, el mismo trabajo
+### Lab 6 · Un modelo más grande: cinco veces más lento, respuestas no mejores
 
 **1.** [`compose.bigger.yaml`](code/compose.bigger.yaml) cambia el modelo de chat por `gpt-oss:20b`, el modelo del agente de la lección 09. Arrancá el servicio con él:
 
@@ -355,7 +355,7 @@ Antes del Lab 3 este modelo tenía un tag. Bajarlo por digest le sumó `gemma4:l
 docker compose -f 12-app-local-model/code/compose.yaml -f 12-app-local-model/code/compose.bigger.yaml up -d --wait
 ```
 
-Si no lo tenés, Compose baja primero 12,11 GB: 3 minutos 26 segundos para nosotros.
+Compose baja primero 12,11 GB, aunque hayas bajado `gpt-oss:20b` con `llmman` en la lección 09 (no comparten archivos): 3 minutos 26 segundos para nosotros.
 
 **2.** Hacé las mismas preguntas:
 
@@ -394,8 +394,10 @@ Los modelos quedan cargados unos minutos después de su último pedido. El model
 ```bash
 docker compose -f 12-app-local-model/code/compose.yaml down
 docker model unload --all
-docker model rm ai/gpt-oss:20b
+docker model rm ai/gpt-oss:latest
 ```
+
+Un modelo bajado por digest recibe la etiqueta `latest` (Lab 5), así que ese es el nombre que hay que borrar. Si además bajaste `ai/gpt-oss:20b` vos, borrá también esa etiqueta. `docker model ls` ya no debería mostrar `gpt-oss`.
 
 Quedate con `gemma4` y `embeddinggemma-2` si vas a hacer los desafíos. `docker model df` no es una buena guía de lo que queda: dijo 38,50 GB cuando la carpeta de modelos ocupaba 18 GB.
 

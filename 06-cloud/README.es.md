@@ -6,9 +6,11 @@
   <img src="images/cover.es.svg" alt="Portada de la lección 06: Cloud Sandboxes. Empezar en tu laptop y terminar en la nube." width="100%">
 </p>
 
-> ~45 minutos · CLI `sbx` 0.54+ · Docker Agentic Platform (pago por uso) · Cualquier agente soportado
+> ~45 minutos · CLI `sbx` 0.54+ · Docker Agentic Platform (plan pago) · Cualquier agente soportado
+>
+> Corrida el 17 de diciembre de 2026, labs 0 a 4 y la limpieza, en Windows 11 con Git Bash, `sbx` 0.57.0 y Codex 0.177.4 con una API key, en el plan **sbx flex**. El agente corrió en modo no interactivo (`codex exec` a través de `sbx exec`), así que conectarse, desconectarse con `Ctrl+\` y el desafío **no** se corrieron: mirá [qué está probado](../docs/lab-validation.md).
 
-> **USD 250 de crédito gratis en Cloud Sandboxes.** Las altas nuevas hasta el **31 de enero de 2027** reciben USD 250 de crédito de cómputo, uno por cuenta. **Piden tarjeta de crédito al registrarte y cobran lo que exceda el crédito.** Son aproximadamente **más de 1.700 horas** del tamaño de sandbox por defecto. Pedilo en **[docker.com/c/sbx-promo](https://www.docker.com/c/sbx-promo/)** antes de arrancar esta lección.
+> **Crédito para arrancar.** En diciembre de 2026 la consola ofrecía dos planes: **sbx flex** (sin cuota mensual, pagás lo que usás, USD 50 de crédito de cómputo por única vez) y **sbx +** (USD 20 por mes, USD 250 de crédito de cómputo por única vez, un sandbox en la nube corriendo 24/7 y USD 30 de crédito de inferencia por mes). **Los dos piden tarjeta de crédito y cobran lo que exceda el crédito.** Las altas nuevas hasta el **31 de enero de 2027** también pueden pedir USD 250 de crédito de cómputo en **[docker.com/c/sbx-promo](https://www.docker.com/c/sbx-promo/)**. Toda nuestra corrida de los labs usó unas 2,6 horas del tamaño por defecto, unos USD 0,40 a precio de lista.
 
 > **¿Tenés solo 5 minutos?** Los labs necesitan la cuenta paga. Leé [Local vs nube de un vistazo](#1-local-vs-nube-de-un-vistazo) y [¿Local o nube?](#local-o-nube) para decidir si la necesitás.
 
@@ -22,8 +24,6 @@ Los sandboxes locales (lecciones [02](../02-first-sandbox/README.es.md) a [05](.
 - Querés **compartir una preview funcionando** con alguien del equipo mediante una URL.
 
 **Cloud Sandboxes** corre las mismas microVMs en **infraestructura administrada por Docker**. El mismo CLI `sbx`, solo agregás `--cloud`. Y con `sbx move`, un sandbox puede **viajar** entre tu laptop y la nube.
-
-> ⚠️ Todavía no se corrió de punta a punta en un sandbox real: mirá [qué está probado](../docs/lab-validation.md).
 
 ## Contrato de confianza
 
@@ -57,7 +57,7 @@ Al terminar esta lección vas a poder:
 | Workspace | Monta carpetas del host (direct o clone mode) | **Sin acceso al host**: cloná un repo o usá `sbx --cloud cp` |
 | Puertos | `localhost:<puerto>` en tu máquina | Una **URL HTTPS pública** |
 | Secrets | Store local (`sbx secret …`) | Store **separado** en la nube (`sbx --cloud secret …`) |
-| Política de red | Reglas locales, más la política de tu cuenta | La política de tu cuenta más reglas por sandbox (sin reglas por método/ruta HTTP). **La política de la cuenta también se aplica a los sandboxes locales** |
+| Política de red | Reglas locales, más la política de tu cuenta | La política de tu cuenta, o **solo** las reglas propias del sandbox cuando tiene alguna (mirá el Lab 1). Docker dice que **la política de la cuenta también se aplica a los sandboxes locales** |
 | Duración | Hasta que lo borrás | **Expira** (1 hora por defecto, extensible hasta 24 h) |
 | Costo | Gratis | Pago por uso, por segundo |
 
@@ -124,7 +124,7 @@ flowchart LR
 | Se mueve | No se mueve |
 |---|---|
 | Archivos del filesystem del sandbox (por ejemplo `/home/agent/workspace`) | Workspaces montados del host y volúmenes de clone mode |
-| Paquetes, herramientas e imágenes de Docker dentro del sandbox | Procesos corriendo, memoria, sockets abiertos |
+| Paquetes, herramientas e imágenes de Docker dentro del sandbox (en nuestro move de nube → local, la imagen de Docker no volvió) | Procesos corriendo, memoria, sockets abiertos |
 | Credenciales que un agente guardó en archivos ⚠️ | Secrets administrados, reglas de red locales |
 
 > ⚠️ Como las carpetas del host no se mueven, un sandbox que pensás mover tiene que tener el código **adentro** (un sandbox *sin montaje* con el repo clonado). Eso es lo que armás en el Lab 3.
@@ -135,7 +135,7 @@ flowchart LR
 
 ### Lab 0 · Activá el acceso a la nube
 
-**1.** Pedí el crédito en [docker.com/c/sbx-promo](https://www.docker.com/c/sbx-promo/), después abrí la [consola de Docker Agentic Platform](https://agentic-platform.docker.com/) y activá el plan **pay-as-you-go** con tu cuenta **personal** de Docker.
+**1.** Si te corresponde, pedí el crédito en [docker.com/c/sbx-promo](https://www.docker.com/c/sbx-promo/). Después abrí la [consola de Docker Agentic Platform](https://agentic-platform.docker.com/) con tu cuenta **personal** de Docker y elegí un plan en Usage & billing. Nosotros usamos **sbx flex**.
 
 **2.** Asegurate de tener un `sbx` reciente (0.54+), iniciá sesión con la **misma** cuenta y verificá el acceso:
 
@@ -145,13 +145,15 @@ sbx login
 sbx --cloud diagnose
 ```
 
+El último chequeo, `Cloud entitlement`, tiene que decir `subscribed`. Sin plan dice `no Docker Agentic Platform subscription`. En nuestra corrida el plan apareció en `sbx` enseguida, sin un `sbx login` nuevo.
+
 **3.** Definí una política de red por defecto razonable para tus sandboxes en la nube (servicios comunes de desarrollo permitidos, el resto bloqueado):
 
 ```bash
 sbx --cloud policy init balanced
 ```
 
-> ⚠️ **Esto cambia más que la nube.** Los comandos `sbx --cloud policy` a nivel de cuenta editan tu política de gobernanza de Docker, y la [documentación](https://docs.docker.com/ai/sandboxes/cloud/network-policy/) de Docker dice que esa política también se aplica a los sandboxes locales. Este paso no lo corrimos. Después de hacerlo, revisá tus reglas locales con `sbx policy ls`.
+> ⚠️ **Esto cambia más que la nube.** Los comandos `sbx --cloud policy` a nivel de cuenta editan tu política de gobernanza de Docker, y la [documentación](https://docs.docker.com/ai/sandboxes/cloud/network-policy/) de Docker dice que esa política también se aplica a los sandboxes locales. En 0.57.0 tardó 2 segundos: la política de la cuenta pasó de permitir todo a bloquear por defecto, con 196 reglas allow (proveedores de agentes, GitHub, Docker Hub, PyPI, npm y más). En nuestra máquina `sbx policy ls` mostró las mismas reglas locales antes y después. Revisá las tuyas.
 
 ### Lab 1 · Tu primer sandbox en la nube
 
@@ -164,14 +166,17 @@ sbx --cloud secret set openai --oauth
 sbx --cloud secret set openai
 ```
 
-**2.** Creá un sandbox **sin conectarte**. Dale un TTL de 2 horas que **frene** (no borre) al expirar, y permití GitHub para clonar el repo:
+**2.** Creá un sandbox **sin conectarte**. Dale un TTL de 2 horas que **frene** (no borre) al expirar. La política `balanced` del Lab 0 ya permite GitHub, Docker Hub y PyPI, que la tarea necesita:
 
 ```bash
 sbx --cloud create --name helpdesk-cloud \
   --ttl 2h --on-timeout stop \
-  --allow-network github.com:443 \
   "$AGENT"
 ```
+
+En nuestra corrida tardó 7 segundos.
+
+> ⚠️ **No agregues `--allow-network` acá.** Un sandbox en la nube con reglas de red propias recibe **solo** esas, más las de su agente, y no la política de la cuenta. Probamos con `--allow-network github.com:443`: el clone funcionó, pero `docker compose` recibió `Forbidden` de Docker Hub y los tests nunca corrieron. `sbx --cloud policy ls helpdesk-cloud` muestra las reglas que tiene de verdad un sandbox, y `sbx --cloud policy log helpdesk-cloud` qué bloqueó.
 
 **3.** Los sandboxes en la nube no ven tu disco, así que cloná el repo del curso **adentro**:
 
@@ -181,6 +186,8 @@ sbx --cloud exec helpdesk-cloud git clone \
   /home/agent/workspace/docker-ai-for-beginners
 ```
 
+> En Windows, corré primero `export MSYS_NO_PATHCONV=1` en Git Bash. Sin eso, Git Bash reescribe `/home/agent/...` y el repositorio termina en `C:/Program Files/Git/home/agent/workspace/...` dentro del sandbox.
+
 **4.** Conectate al agente y pegá la tarea de [`code/AGENT_TASK.md`](code/AGENT_TASK.md) (un rate limiter para `/ask`, con tests corridos en Docker):
 
 ```bash
@@ -188,6 +195,8 @@ sbx --cloud attach helpdesk-cloud
 ```
 
 **5.** Y ahora la magia: apretá **`Ctrl+\`** para **desconectarte**. El agente sigue trabajando en la nube. Si querés, cerrá la laptop.
+
+En nuestra corrida no nos conectamos: Codex recibió la tarea con `codex exec`, lanzado con `sbx --cloud exec` en la carpeta del repositorio. Tardó 44 segundos y unos 15.000 tokens, agregó `app/rate_limit.py` y su test, y los tests dieron `6 passed` con Docker dentro del sandbox en la nube.
 
 **6.** Revisalo más tarde:
 
@@ -198,6 +207,12 @@ sbx --cloud ttl +30m helpdesk-cloud    # ¿necesitás más tiempo? extendelo
 sbx --cloud attach helpdesk-cloud      # volvé a entrar
 ```
 
+`sbx --cloud ttl` responde así:
+
+```text
+Expires in 1h59m (MAX remaining: 23h59m).
+```
+
 **7.** Cuando termine, traé el resultado como un patch y aplicalo en una rama limpia (un patch hecho desde `main` puede no aplicar sobre los cambios de las lecciones 03 y 05):
 
 ```bash
@@ -205,7 +220,10 @@ git switch -c lab-06 main
 sbx --cloud cp helpdesk-cloud:/home/agent/workspace/changes.patch ./changes.patch
 git apply --check changes.patch && git apply changes.patch
 git diff --stat
+git status --short
 ```
+
+`git diff --stat` lista solo los archivos modificados; `git status --short` muestra también los nuevos. En nuestra corrida el patch aplicó, y `docker compose run --rm --build tests` en `sample-app` dio `6 passed` también en el host.
 
 > **Limitación conocida:** dentro de los sandboxes en la nube, `docker exec`, `docker compose exec` y los **healthchecks** pueden apuntar al filesystem de la VM del sandbox en vez del contenedor. Por eso la tarea usa `docker compose run` (el comando principal del contenedor), que funciona bien. Ver [Docker exec and healthchecks](https://docs.docker.com/ai/sandboxes/cloud/usage/#docker-exec-and-healthchecks).
 
@@ -221,13 +239,15 @@ git diff --stat
 sbx --cloud port publish helpdesk-cloud 8000
 ```
 
-El comando muestra una **URL HTTPS pública**. Abrí `<url>/docs` y compartila con alguien del equipo.
+El comando muestra una **URL HTTPS pública**, como `https://8000-<sandbox-id>.sbx.sandboxes-cloud.docker.com`. Abrí `<url>/docs` y compartila con alguien del equipo. En nuestra corrida `/`, `/docs` y `/ask` respondieron desde el host en unos 0,3 segundos sin iniciar sesión, y el rate limiter del Lab 1 respondió `429` después de 30 pedidos.
 
 **3.** Tratá esa URL como **pública**: cualquiera con el link puede entrar. Sacala cuando termines:
 
 ```bash
 sbx --cloud port unpublish helpdesk-cloud 8000
 ```
+
+Después de eso, la misma URL respondió `404`.
 
 ### Lab 3 · Empezá en tu laptop, terminá en la nube
 
@@ -252,7 +272,7 @@ sbx run --name helpdesk-mobile
 sbx move helpdesk-mobile --to cloud --ttl 4h --on-timeout stop
 ```
 
-El CLI te avisa qué no se traslada (reglas de red locales, secrets administrados). ¡Leé los avisos!
+El CLI te avisa qué no se traslada (reglas de red locales, secrets administrados). ¡Leé los avisos! En nuestra corrida el move tardó 83 segundos, avisó que iba a aplicar las **reglas de red del kit** al sandbox en la nube, frenó el sandbox local sin borrarlo y dejó un **template** en la nube (`sbx --cloud template ls`). La limpieza borra los dos.
 
 **4.** Buscá tu sandbox en la nube (el destino se llama `moved-helpdesk-mobile` más un sufijo único corto) y seguí:
 
@@ -261,7 +281,14 @@ sbx --cloud ls
 sbx --cloud attach <nombre-del-sandbox-en-la-nube>
 ```
 
-Los archivos, las herramientas instaladas y las imágenes de Docker están todos ahí. Solo se reinician los procesos.
+Los archivos están: en nuestra corrida, los dos archivos modificados y la configuración del agente en `~/.codex` (su `auth.json` tenía solo el placeholder `proxy-managed`). Codex usó el secret de la nube del Lab 1. Solo se reinician los procesos.
+
+> ⚠️ **El sandbox movido recibe las reglas de red de su kit, no la política de tu cuenta.** En nuestra corrida Docker Hub y PyPI quedaron bloqueados, así que los tests no podían construirse. Permitilos para ese sandbox y dale unos minutos al cambio (unos 4 en nuestra corrida). Después los tests dieron `5 passed`.
+
+```bash
+sbx --cloud policy allow network --sandbox <nombre-del-sandbox-en-la-nube> \
+  "**.docker.io,**.docker.com,pypi.org,files.pythonhosted.org"
+```
 
 **5.** ¿Volviste a tu casa? Traelo de vuelta a tu laptop:
 
@@ -269,6 +296,8 @@ Los archivos, las herramientas instaladas y las imágenes de Docker están todos
 sbx move <nombre-del-sandbox-en-la-nube> --to local --name helpdesk-back
 sbx run --name helpdesk-back
 ```
+
+En una terminal, el move de vuelta te pide confirmar (`--force` saltea la pregunta). En nuestra corrida tardó 80 segundos y frenó el sandbox en la nube sin borrarlo. Los archivos volvieron y los tests pasaron, pero la imagen de Docker construida en la nube no: `docker images` estaba vacío hasta que los tests la construyeron de nuevo.
 
 > ⚠️ **Ojo con:**
 > - **Arquitectura:** un move no convierte entre `amd64` y `arm64`. Moverlo desde una Mac con Apple silicon requiere `arm64` en tu cuenta de la nube. Para nube → local, creá los sandboxes en la nube con un `--platform` que coincida con tu máquina.
@@ -288,20 +317,25 @@ sbx --cloud env create --ttl 2h --on-timeout delete ~/helpdesk-cloud.sbxenv.yaml
 sbx --cloud env run    ~/helpdesk-cloud.sbxenv.yaml
 ```
 
+`env create` muestra el plan y pregunta `Approve this plan? (y/N)`, porque el archivo le da al sandbox tu secret `openai` de la nube. Después **hornea** un template para el agente (unos 20 segundos) y crea el sandbox. `env run` necesita una terminal interactiva, o `--detach`. En nuestra corrida el sandbox de `env create` se borró al vencer su TTL de 2 horas, como se pidió; `env run` creó entonces uno nuevo con el TTL por defecto de 1 hora, `APP_ENV=cloud` y 2 vCPU. `env rm` borró el sandbox pero no el template horneado.
+
 ### Limpieza (y dejá de pagar)
 
 ```bash
 sbx --cloud ls                         # ¿qué sigue corriendo?
 sbx --cloud stop helpdesk-cloud        # pausar: sin costo de cómputo mientras está frenado
-sbx --cloud rm helpdesk-cloud          # borrar definitivamente
-sbx --cloud stop <nombre-del-sandbox-en-la-nube>
+sbx --cloud rm helpdesk-cloud          # borrar definitivamente, cuando ls ya no dice "stopping"
 sbx --cloud rm <nombre-del-sandbox-en-la-nube>
 sbx stop helpdesk-mobile helpdesk-back   # sbx rm rechaza un sandbox local que sigue corriendo
 sbx rm helpdesk-mobile helpdesk-back
 sbx --cloud env rm ~/helpdesk-cloud.sbxenv.yaml
+sbx --cloud template ls                # sbx move y sbx --cloud env dejan templates
+sbx --cloud template rm <nombre-del-template>
 sbx --cloud secret rm openai           # la credencial guardada en el lab 1
-rm changes.patch && git switch main     # el patch y la rama del lab 2
+rm changes.patch && git switch main     # el patch y la rama del lab 1
 ```
+
+`sbx --cloud rm` funciona con un sandbox corriendo. Justo después de `stop` falla con `Deletion during a lifecycle transition is not supported` hasta que termina de frenar (unos 30 segundos en nuestra corrida). En una terminal, `rm` te pide confirmar.
 
 Después revisá tu consumo y el crédito restante en la consola: [Usage & billing](https://agentic-platform.docker.com/usage) (puede tardar hasta 48 h en actualizarse).
 
@@ -357,6 +391,12 @@ No. El cómputo se mide por segundo **mientras corre**. Los sandboxes frenados, 
 <summary>5. ¿Por qué usar <code>docker compose run</code> en vez de <code>docker compose exec</code> en un sandbox en la nube?</summary>
 
 Por una limitación conocida: los comandos basados en `docker exec` (incluidos `compose exec` y los healthchecks) pueden llegar al filesystem de la VM del sandbox en vez del contenedor. El comando principal de un contenedor, como el que arranca `run`, funciona bien.
+</details>
+
+<details>
+<summary>6. Creaste un sandbox en la nube con <code>--allow-network github.com:443</code>. ¿Por qué <code>docker compose</code> no puede bajar imágenes ahí?</summary>
+
+Un sandbox en la nube con reglas propias recibe solo esas, más las de su agente, y no la política de tu cuenta. Docker Hub no está en esa lista. Crealo sin el flag, o permití los hosts para ese sandbox con `sbx --cloud policy allow network --sandbox`.
 </details>
 
 ## Contale a Docker qué te pareció

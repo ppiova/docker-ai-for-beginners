@@ -10,7 +10,7 @@
 >
 > **Model selection in `sbx` is experimental**: the flags and the outputs can change. Run for real on Windows 11 with `sbx` 0.55.0 and **Claude Code** on December 2, 2026, on a machine with 8 CPU threads, 32 GB of memory and **no GPU**. The outputs below are from that run, trimmed where you see `...`. Your times will differ. With Codex only one prompt was run. Run again on `sbx` 0.57.0 with Claude Code 2.1.351 (December 17, 2026): Labs 1, 2, 4 and 5 gave the same results, and the task of Lab 5 took 16 minutes 15 seconds with `qwen3.5:4b`. Later that day Lab 5 moved to `gpt-oss:20b`, and its outputs are from that run (see [why](#lab-5--a-bigger-model-a-real-task)). In Lab 3 the small model was less steady than before: the same one-word prompt was answered in 3 seconds, answered with something else, or not answered at all in 12 minutes, because Claude Code now asks again when the model returns nothing it can show. Not yet run on macOS or Linux: see [what has been tested](../docs/lab-validation.md).
 
-> **Only have 5 minutes?** The labs download a model and wait for it. Read [concept 3](#3-an-agent-sends-far-more-than-your-prompt): a prompt of six words reached the model as 17,600 tokens, and on a laptop with no GPU a one-word answer took 1 min 41 s. Then read [Lab 4](#lab-4--prove-where-the-prompt-went), which proves where the prompt went.
+> **Only have 5 minutes?** The labs download a model and wait for it. Read [concept 3](#3-an-agent-sends-far-more-than-your-prompt): a prompt of six words reached the model as 17,600 tokens, and on a machine with no GPU a one-word answer took 1 min 41 s. Then read [Lab 4](#lab-4--prove-where-the-prompt-went), which proves where the prompt went.
 
 ## Introduction
 

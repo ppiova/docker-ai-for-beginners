@@ -16,7 +16,7 @@
 
 En la lección 09 el agente corrió con un modelo en tu máquina. La app sobre la que trabajaba seguía respondiendo por palabras clave: con una palabra en común alcanza, así que "What is your phone number?" recibía la respuesta sobre cómo cambiar tu email.
 
-Acá la que responde con un modelo local es la app. Docker Model Runner sirve el modelo, Compose se lo conecta a la app, y nada necesita una key. Medimos lo que cuesta en una laptop sin GPU, elegimos el modelo para el trabajo, y comprobamos quién más llega a él.
+Acá la que responde con un modelo local es la app. Docker Model Runner sirve el modelo, Compose se lo conecta a la app, y nada necesita una key. Medimos lo que cuesta en una máquina sin GPU, elegimos el modelo para el trabajo, y comprobamos quién más llega a él.
 
 ## Contrato de confianza
 

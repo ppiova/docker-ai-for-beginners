@@ -79,7 +79,7 @@ Follow them in order; 06 and 07 are optional. The whole course takes about 7 hou
 | 06 | [Cloud Sandboxes](06-cloud/) *(optional)* | Start on your laptop, finish in the cloud | Runtime | 45 min | A **paid** service: credit card required |
 | 07 | [Your Model in Azure, Without Keys](07-azure-foundry/) *(optional)* | Run the agent on a model in Microsoft Foundry, with Entra ID and no API key | Ecosystem | 45 min | A **paid** Azure subscription |
 | 08 | [The Image](08-the-image/) | Measure three images of the same app, and read a vulnerability scan as a list instead of a score | Supply chain | 40 min | Docker, a free Docker account |
-| 09 | [Local Models](09-local-models/) *(experimental)* | Run the agent on a model on your machine, and prove where the prompt went | Ecosystem | 60 min | `sbx`, 5 GB of disk, no API key |
+| 09 | [Local Models](09-local-models/) *(experimental)* | Run the agent on a model on your machine, and prove where the prompt went | Ecosystem | 60 min | `sbx`, 1 GB of disk and 13 GB more for Lab 5, no API key |
 | 10 | [Tools with MCP](10-tools-mcp/) | Give an agent a tool without giving it the token, and choose which tools a sandbox gets | Ecosystem | 45 min | `sbx`, Docker, no API key |
 | 11 | [Capstone: Your Trust Contract](11-capstone/) | Write what you believe about an agent as claims with checks, prove them, and break them on purpose | All three | 40 min | `sbx`, Docker, no API key |
 
@@ -87,7 +87,7 @@ Follow them in order; 06 and 07 are optional. The whole course takes about 7 hou
 
 | # | Lesson | You will | Pillar | Time | Needs |
 |---|---|---|---|---|---|
-| 12 | [Your App on a Local Model](12-app-local-model/) | Give the sample app a model on your machine with Compose, and check who else can call it | Ecosystem | 45 min | Docker Desktop with Model Runner, 5 GB of disk, no API key |
+| 12 | [Your App on a Local Model](12-app-local-model/) | Give the sample app a model on your machine with Compose, and check who else can call it | Ecosystem | 45 min | Docker Desktop with Model Runner, 5 GB of disk and 12 GB more for Lab 6, no API key |
 
 The three pillars, a trusted runtime, a trusted ecosystem and a trusted supply chain, come from [Docker's own description](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/) of trust for agents. What may come later is in the [roadmap](ROADMAP.md).
 
@@ -96,7 +96,7 @@ The three pillars, a trusted runtime, a trusted ecosystem and a trusted supply c
 - You use, or want to use, coding agents, and you are comfortable with a terminal and Git.
 - You don't need to know Docker in depth. If containers are new to you, do the [official Get Started](https://docs.docker.com/get-started/) first.
 - You can choose your agent: lesson 03 was run with Claude Code and Codex, lesson 04 with Claude Code. OpenCode has not been run yet.
-- The labs were run on Windows 11: lessons 01 to 04 and 07 to 11 for real, 05 in part, and 06 not yet. See [what has been tested](docs/lab-validation.md). Runs on macOS and Linux are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+- The labs were run on Windows 11: lessons 01 to 04, 06 to 11 and the extra lesson 12 for real, 05 in part. Lesson 06 ran on a paid plan. See [what has been tested](docs/lab-validation.md). Runs on macOS and Linux are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Resources
 

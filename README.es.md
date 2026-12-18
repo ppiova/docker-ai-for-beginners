@@ -79,7 +79,7 @@ Seguilas en orden; la 06 y la 07 son opcionales. El curso completo lleva unas 7 
 | 06 | [Cloud Sandboxes](06-cloud/README.es.md) *(opcional)* | Empezar en tu laptop y terminar en la nube | Runtime | 45 min | Un servicio **pago**: piden tarjeta |
 | 07 | [Tu modelo en Azure, sin claves](07-azure-foundry/README.es.md) *(opcional)* | Correr el agente con un modelo en Microsoft Foundry, con Entra ID y sin API key | Ecosistema | 45 min | Una suscripción **paga** de Azure |
 | 08 | [La imagen](08-the-image/README.es.md) | Medir tres imágenes de la misma app, y leer un escaneo de vulnerabilidades como una lista y no como un puntaje | Supply chain | 40 min | Docker, una cuenta gratis de Docker |
-| 09 | [Modelos locales](09-local-models/README.es.md) *(experimental)* | Correr el agente con un modelo en tu máquina, y probar a dónde fue el prompt | Ecosistema | 60 min | `sbx`, 5 GB de disco, sin API key |
+| 09 | [Modelos locales](09-local-models/README.es.md) *(experimental)* | Correr el agente con un modelo en tu máquina, y probar a dónde fue el prompt | Ecosistema | 60 min | `sbx`, 1 GB de disco y 13 GB más para el Lab 5, sin API key |
 | 10 | [Herramientas con MCP](10-tools-mcp/README.es.md) | Darle una herramienta a un agente sin darle el token, y elegir qué herramientas recibe un sandbox | Ecosistema | 45 min | `sbx`, Docker, sin API key |
 | 11 | [Capstone: tu contrato de confianza](11-capstone/README.es.md) | Escribir lo que creés sobre un agente como afirmaciones con comprobaciones, probarlas y romperlas a propósito | Los tres | 40 min | `sbx`, Docker, sin API key |
 
@@ -87,7 +87,7 @@ Seguilas en orden; la 06 y la 07 son opcionales. El curso completo lleva unas 7 
 
 | # | Lección | Vas a | Pilar | Tiempo | Necesita |
 |---|---|---|---|---|---|
-| 12 | [Tu app con un modelo local](12-app-local-model/README.es.md) | Darle a la app de ejemplo un modelo en tu máquina con Compose, y comprobar quién más lo puede llamar | Ecosistema | 45 min | Docker Desktop con Model Runner, 5 GB de disco, sin API key |
+| 12 | [Tu app con un modelo local](12-app-local-model/README.es.md) | Darle a la app de ejemplo un modelo en tu máquina con Compose, y comprobar quién más lo puede llamar | Ecosistema | 45 min | Docker Desktop con Model Runner, 5 GB de disco y 12 GB más para el Lab 6, sin API key |
 
 Los tres pilares, un runtime confiable, un ecosistema confiable y una supply chain confiable, salen de [cómo describe Docker](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/) la confianza para agentes. Lo que puede venir después está en el [roadmap](ROADMAP.md).
 
@@ -96,7 +96,7 @@ Los tres pilares, un runtime confiable, un ecosistema confiable y una supply cha
 - Usás, o querés usar, agentes de código, y te manejás con la terminal y Git.
 - No hace falta saber Docker en profundidad. Si los contenedores son nuevos para vos, hacé antes el [Get Started oficial](https://docs.docker.com/get-started/).
 - Elegís tu agente: la lección 03 se corrió con Claude Code y con Codex, la 04 con Claude Code. OpenCode todavía no se corrió.
-- Los labs se corrieron en Windows 11: las lecciones 01 a 04 y 07 a 11 de verdad, la 05 en parte, y la 06 todavía no. Mirá [qué está probado](docs/lab-validation.md). Corridas en macOS y Linux son bienvenidas: mirá [CONTRIBUTING.md](CONTRIBUTING.md).
+- Los labs se corrieron en Windows 11: las lecciones 01 a 04, 06 a 11 y la extra 12 de verdad, la 05 en parte. La 06 se corrió con un plan pago. Mirá [qué está probado](docs/lab-validation.md). Corridas en macOS y Linux son bienvenidas: mirá [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Recursos
 

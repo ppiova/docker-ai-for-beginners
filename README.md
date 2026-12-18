@@ -100,6 +100,7 @@ The three pillars, a trusted runtime, a trusted ecosystem and a trusted supply c
 
 ## Resources
 
+- The article that presents the course: [4 questions to ask before you trust a coding agent](https://www.linkedin.com/pulse/4-questions-ask-before-you-trust-coding-agent-pablo-piovano-jfjde/) (LinkedIn)
 - [Docker Sandboxes documentation](https://docs.docker.com/ai/sandboxes/) and [releases](https://github.com/docker/sbx-releases)
 - From the Docker blog: [Docker Sandboxes vs. Containers](https://www.docker.com/blog/docker-sandboxes-vs-containers/) and [Why MicroVMs](https://www.docker.com/blog/why-microvms-the-architecture-behind-docker-sandboxes/)
 - [Docker for Local AI Development](https://www.linkedin.com/learning/docker-for-local-ai-app-development-build-lightweight-containerized-ai-applications) by [Rami Krispin](https://www.linkedin.com/in/rami-krispin/) (LinkedIn Learning)

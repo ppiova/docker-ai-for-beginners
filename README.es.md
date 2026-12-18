@@ -100,6 +100,7 @@ Los tres pilares, un runtime confiable, un ecosistema confiable y una supply cha
 
 ## Recursos
 
+- El artículo que presenta el curso, en inglés: [4 questions to ask before you trust a coding agent](https://www.linkedin.com/pulse/4-questions-ask-before-you-trust-coding-agent-pablo-piovano-jfjde/) (LinkedIn)
 - [Documentación de Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) y [releases](https://github.com/docker/sbx-releases)
 - Del blog de Docker: [Docker Sandboxes vs. Containers](https://www.docker.com/blog/docker-sandboxes-vs-containers/) y [Why MicroVMs](https://www.docker.com/blog/why-microvms-the-architecture-behind-docker-sandboxes/)
 - [Docker for Local AI Development](https://www.linkedin.com/learning/docker-for-local-ai-app-development-build-lightweight-containerized-ai-applications) de [Rami Krispin](https://www.linkedin.com/in/rami-krispin/) (LinkedIn Learning)

@@ -718,4 +718,4 @@ You do not know. The report is about one sandbox, one day and one version of <co
 
 ## Next lesson
 
-This is the last lesson. The [roadmap](../ROADMAP.md) says what may come later. If you wrote a contract for your own agent, [open an issue](https://github.com/ppiova/docker-ai-for-beginners/issues) and tell us which claim surprised you.
+This is the last lesson about the agent. An extra one, [12 · Your App on a Local Model](../12-app-local-model/), gives the sample app itself a local model. The [roadmap](../ROADMAP.md) says what may come later. If you wrote a contract for your own agent, [open an issue](https://github.com/ppiova/docker-ai-for-beginners/issues) and tell us which claim surprised you.

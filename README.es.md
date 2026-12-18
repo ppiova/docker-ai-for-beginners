@@ -83,6 +83,12 @@ Seguilas en orden; la 06 y la 07 son opcionales. El curso completo lleva unas 7 
 | 10 | [Herramientas con MCP](10-tools-mcp/README.es.md) | Darle una herramienta a un agente sin darle el token, y elegir qué herramientas recibe un sandbox | Ecosistema | 45 min | `sbx`, Docker, sin API key |
 | 11 | [Capstone: tu contrato de confianza](11-capstone/README.es.md) | Escribir lo que creés sobre un agente como afirmaciones con comprobaciones, probarlas y romperlas a propósito | Los tres | 40 min | `sbx`, Docker, sin API key |
 
+**Extra, después del capstone.** Las lecciones de arriba tratan del agente; esta trata de tu app.
+
+| # | Lección | Vas a | Pilar | Tiempo | Necesita |
+|---|---|---|---|---|---|
+| 12 | [Tu app con un modelo local](12-app-local-model/README.es.md) | Darle a la app de ejemplo un modelo en tu máquina con Compose, y comprobar quién más lo puede llamar | Ecosistema | 45 min | Docker Desktop con Model Runner, 5 GB de disco, sin API key |
+
 Los tres pilares, un runtime confiable, un ecosistema confiable y una supply chain confiable, salen de [cómo describe Docker](https://www.docker.com/blog/meet-the-new-docker-built-to-run-on-trust/) la confianza para agentes. Lo que puede venir después está en el [roadmap](ROADMAP.md).
 
 ## ¿Es para vos?

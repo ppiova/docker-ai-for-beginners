@@ -16,7 +16,7 @@
 
 In lesson 09 the agent ran on a model on your machine. The app it worked on still answered questions with keyword matching: one shared word is enough, so "What is your phone number?" got the answer about changing your email.
 
-Here the app itself answers from a local model. Docker Model Runner serves the model, Compose wires it to the app, and nothing needs a key. We measure what that costs on a laptop with no GPU, pick the model for the job, and check who else can reach it.
+Here the app itself answers from a local model. Docker Model Runner serves the model, Compose wires it to the app, and nothing needs a key. We measure what that costs on a machine with no GPU, pick the model for the job, and check who else can reach it.
 
 ## Trust contract
 
